@@ -5,14 +5,12 @@ date: "2026-11-13"
 # date-modified: "2026-11-13"
 categories: [math]
 toc: true
-toc-location: left
 from: markdown-smart
 number-sections: true
 number-depth: 3
 reference-location: margin
 bibliography: sinkhorn-references.bib
 # Include the sources linked from the existing footnote wording.
-# TODO: confirm the Delalande paper. The matching paper appeared at AISTATS 2022.
 nocite: |
   @cominetti1994asymptotic,
   @carlier2022linear,
@@ -236,7 +234,7 @@ That is,
 
 In the spirit of making EOT and Sinkhorn as unconfusing as possible, let’s point out right away a slight subtlety with the dual EOT problem. Contrary to the primal problem, technically the dual problem [(D)](#eot-dual) is not strictly convex. In fact its objective function is constant along any set of the form $\left\{ (f + c {\boldsymbol{1}}_m, g - c {\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}$, as you can easily check.
 
-But this is in some sense the only obstacle to strict convexity. One way to see this is to notice that the objective only depends on $(f,g)$ through the matrix $(f_i + g_j)_{ij}$—indeed, the last two terms can be rewritten as $\left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
+But this is in some sense the only obstacle to strict convexity. One way to see this is that the objective only depends on $(f,g)$ through the matrix $(f_i + g_j)_{ij}$—indeed, the last two terms can be rewritten as $\left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
 = \sum_{ij} (f_i + g_j) \mu_i \nu_j$—and that the objective is strictly convex as a function of $(f_i + g_j)_{ij}$. In particular, the solution set of [(D)](#eot-dual) is an affine set of dimension one: it can be written as $\left\{ (f^*, g^*) + c ({\boldsymbol{1}}_m, -{\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}$ for any optimal dual solution $(f^*, g^*)$.
 
 This subtlety can make rigorous proof-writing a bit annoying, so some authors prefer to artificially add a constraint in the dual problem, to make it strictly convex. This is sometimes referred to as fixing the gauge.[^6]
@@ -638,6 +636,6 @@ Our version [(P)](#eot-primal), with the relative entropy as regularization, see
 
 [^8]: Another advantage of using the formulation [(D)](#eot-dual) for the dual is that it’s the only one that generalizes well to the case of unbalanced optimal transport (see part 4 of this blog post series).
 
-[^9]: For a study of the entropic Kantorovich functional’s properties and their implications, see, e.g., [Delalande’s single-author NeurIPS paper](#ref-delalande2022nearly), or [Chizat, Delalande, and Vaskevicius](#ref-chizat2026sharper). For the unregularized analog, see, e.g., [Delalande and Mérigot, 2023](#ref-delalande2023quantitative). Note that the sign conventions are variable from one paper to the other.
+[^9]: For a study of the entropic Kantorovich functional’s properties and their implications, see, e.g., [Delalande’s single-author 2022 paper](#ref-delalande2022nearly), or [Chizat, Delalande, and Vaskevicius](#ref-chizat2026sharper). For the unregularized analog, see, e.g., [Delalande and Mérigot, 2023](#ref-delalande2023quantitative). Note that the sign conventions are variable from one paper to the other.
 
 [^10]: I actually didn’t know that it held $S \leq \frac12 T$ before writing this blog post, I thought $S \leq T$ was sharp. The sharper bound was obtained with a LLM, GPT-6.1 Sol.

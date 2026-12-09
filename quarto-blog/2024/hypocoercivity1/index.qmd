@@ -8,7 +8,8 @@ toc: true
 # number-sections: false
 bibliography: references.bib
 reference-location: margin
-abstract: For a linear dynamical system $\dot{x}_t = -M x_t$, coercivity is when $\frac{d}{dt} \|x_t\| \leq -\alpha \|x_t\|$ for some $\alpha>0$, and hypocoercivity is when $\|x_t\| = O(e^{-\alpha t})$ even though there's no coercivity. Coercivity is relatively simple to understand, but hypocoercivity can be pretty weird, even in finite dimension. In optimization and machine learning, coercivity covers gradient descent-type situations, and hypocoercivity arises when studying min-max or accelerated gradient algorithms.
+abstract: 
+    For a linear dynamical system $\dot{x}_t = -M x_t$, coercivity is when $\frac{d}{dt} \|x_t\| \leq -\alpha \|x_t\|$ for some $\alpha>0$, and hypocoercivity is when $\|x_t\| = O(e^{-\alpha t})$ even though there's no coercivity. Coercivity is relatively simple to understand, but hypocoercivity can be pretty weird, even in finite dimension. In optimization and machine learning, coercivity covers gradient descent-type situations, and hypocoercivity arises when studying min-max or accelerated gradient algorithms.
 crossref:
     eq-prefix: "Eq."
 ---

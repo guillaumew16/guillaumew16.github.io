@@ -6,6 +6,7 @@ listing:
     - "2023"
     - "2024"
     - "2026"
+    - "2027"
   sort: "date desc"
   type: default
   categories: true
