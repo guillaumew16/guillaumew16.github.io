@@ -5,7 +5,7 @@ project:
 
 website:
   title: "Guillaume Wang's blog"
-  site-url: https://guillaumew16.github.io/quarto-blog/ ### TODO: change this to just /blog/
+  site-url: https://guillaumew16.github.io/blog/
   navbar:
     right:
       - icon: github

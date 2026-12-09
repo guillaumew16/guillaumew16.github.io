@@ -11,12 +11,12 @@ JEKYLL_ENV=production bundle exec jekyll build
 quarto render quarto-blog
 
 # Replace the generated Jekyll blog with Quarto's output.
+test -f _site/blog/index.html
 test -f quarto-blog/_site/index.html
-# rm -rf _site/blog
-# mkdir -p _site/blog
-# cp -a quarto-blog/_site/. _site/blog/
-cp -a quarto-blog/_site/. _site/quarto-blog/
-### TODO: remove this line, uncomment the above lines, simplify _pages/blog.md
+
+rm -rf _site/old-blog
+mv _site/blog _site/old-blog
+mv quarto-blog/_site _site/blog
 
 # Mark the assembled website as ready to serve.
 touch _site/.nojekyll
