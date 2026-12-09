@@ -294,7 +294,6 @@ In fact, I expect that deriving and obtaining guarantees for fast
 $\ell_1$-margin maximization is a very straightforward task, by making
 the appropriate adaptations in the proofs of that paper.
 
-------
 
 [^1]: Beyond the exponential loss, the same trick can be applied for
     other choices of surrogate loss $\ell$. A crucial condition for the

@@ -289,7 +289,6 @@ However I still find the result technically interesting and surprising.
 I never heard about it before but I'm certain it must be somewhere out
 there already -- I would be glad to know where and in what context.
 
-------
 
 [^1]: Disclaimer: the term \"symmetric tensor function\" may not be
     consistent with standard terminology, I haven't checked.

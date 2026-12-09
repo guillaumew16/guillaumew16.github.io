@@ -18,4 +18,5 @@ format:
     css: /styles.css
     toc: true
     # toc-location: left
-    
+
+reference-location: margin

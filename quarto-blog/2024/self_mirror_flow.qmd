@@ -521,7 +521,6 @@ which is precisely the statement of the main result of [8].
 
 [10] Rentian Yao, Linjun Huang, and Yun Yang. “Minimizing Convex Functionals over Space of Probability Measures via KL Divergence Gradient Flow”. In: International Conference on Artificial Intelligence and Statistics. PMLR. 2024, pp. 2530–2538.
 
-------
 
 [^1]: Actually people often look at a "continuous-space" version of this equation, where $(\mu_t[i])_i \in \Delta_N$ is replaced by $(\mu_t(x))_{x \in \mathbb{R}^d}$ in the space of probability *measures*, but the convergence behavior is the same except for regularity issues which can be treated separately.
 

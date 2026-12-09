@@ -543,7 +543,6 @@ in [2, Chapters 6-10].
 
 [2] Baldi, Paolo. [*Stochastic calculus*](https://link.springer.com/book/10.1007/978-3-319-62226-2). Springer International Publishing, 2017.
 
-------
 
 [^1]: Again, I am being extremely loose with questions of regularity: it
     doesn't make too much sense to consider $\mathcal{L}_t$ as an

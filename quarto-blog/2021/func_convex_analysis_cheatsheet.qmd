@@ -445,7 +445,6 @@ $f$ is $\mu$-strongly convex iff $f^*$ is $1/\mu$-smooth.
 
 :::
 
-------
 
 [^1]: Or rather, to the pure functional analyst there is no satisfying
     way to construct a norming functional, but to the convex analyst

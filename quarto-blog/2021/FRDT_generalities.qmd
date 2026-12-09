@@ -276,7 +276,6 @@ I hope to convince you that adopting that viewpoint is indeed very helpful
 for getting a principled understanding of those topics.
 Up next: a zoo of primal-dual methods for optimization of regularized linear models.
 
-------
 
 [^1]: Usually the dataset is denoted $(x_i, y_i)_{i \leq n}$ and the
     predictions are denoted $\hat{y}_i$. Here we chose to denote
