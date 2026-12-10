@@ -369,9 +369,9 @@ $$\forall f,g,~
 
 We saw that the objective function of [(D)](#eot-dual) is invariant to transformations of the form $(f, g) \leftrightarrow (f+c {\boldsymbol{1}}_m, g-c {\boldsymbol{1}}_n)$, for any $c \in \mathbb{R}$. The objective function of [(D’)](#eot-other-dual) satisfies the same property, but we have even more: it is invariant to transformations $(f, g) \leftrightarrow (f+c {\boldsymbol{1}}_m, g+c' {\boldsymbol{1}}_n)$, for all $c, c' \in \mathbb{R}$, as you can check for yourself.
 
-Accordingly, by reasoning carefully about the KKT conditions of both formulations, one can also show that for any fixed $(f^*, g^*) \in \operatorname*{argmin}\eqref{eq:1:dual_pb}$, we have
+Accordingly, by reasoning carefully about the KKT conditions of both formulations, one can also show that for any fixed $(f^*, g^*) \in \operatorname*{argmax}\eqref{eq:1:dual_pb}$, we have
 
-$$\operatorname*{argmin}\eqref{eq:1:other_dual_pb} = \left\{ (f^* + c {\boldsymbol{1}}_m, g^* + c' {\boldsymbol{1}}_n),~~ 
+$$\operatorname*{argmax}\eqref{eq:1:other_dual_pb} = \left\{ (f^* + c {\boldsymbol{1}}_m, g^* + c' {\boldsymbol{1}}_n),~~ 
     c, c' \in \mathbb{R}\right\},$$
 
 a two-dimensional affine set.

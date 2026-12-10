@@ -14,7 +14,7 @@ crossref:
 
 This is the continuation of my previous blog post about hypocoercivity.
 If you haven't already, I would recommend starting with the [first
-part](/posts/hypocoercivity1/).
+part](../hypocoercivity1/).
 Recall that:
 
 -   We call a matrix $M$ hypocoercive if the linear dynamical system
@@ -444,7 +444,7 @@ At the level of PDEs,
 -   OL can be viewed as a linear dynamical system
     $\partial_t \rho_t = -L^{\mathsf{OL}} \rho_t$ on
     $L^2_{\nu^x}(\mathbb{R}^d)$, with the linear operator
-    $L^{\mathsf{OL}} = \Delta - \nabla \log V \cdot \nabla$ being
+    $L^{\mathsf{OL}} = -\Delta + \nabla \log V \cdot \nabla$ being
     symmetric. In fact one can check that, formally,
     $L^{\mathsf{OL}} = \nabla^* \nabla$ where $*$ denotes adjoints in
     $L^2_{\nu^x}$, i.e., [^5]

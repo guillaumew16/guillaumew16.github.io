@@ -139,8 +139,8 @@ $V^* \partial \mathcal{L}(Vw)$ and
 $V^* \partial \widetilde{\mathcal{L}}(Vw)$, we see that we get almost
 exactly the vanilla and basic gradient steps from above; the only
 difference is that we get an extra term $- \eta_t \partial \Psi(w_t)$.
-When $\Psi = \frac{\lambda}{2} \left\lVert \cdot \right\rVert_2^2$, then
-as discussed in , a cheap heuristic for implicit regularization (i.e
+When $\Psi = \frac{\lambda}{2} \left\lVert \cdot \right\rVert_2^2$,
+a cheap heuristic for implicit regularization (i.e
 $\lambda \to 0$) is to simply remove that extra term.
 
 It looks like we didn't do anything else than write down the classical
