@@ -1,5 +1,6 @@
 ---
-title: "All blog posts"
+title: "Guillaume Wang's blog"
+subtitle: "Machine learning theory, applied mathematics, etc."
 listing:
   contents: 
     - "2021"
