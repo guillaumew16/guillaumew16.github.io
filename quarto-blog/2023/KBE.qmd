@@ -37,10 +37,10 @@ format:
 
 Most of the content here is taken or extrapolated from the recent
 book
-[1, Chapters 3 and 8], which I find strikes a nice
+[\[1, Chapters 3 and 8\]](#ref-applied-stochastic-analysis), which I find strikes a nice
 balance between concision and clarity. A more rigorous and detailed
 presentation can be found in the also very nice book
-[2, Chapters 6 and 10]. Unlike for previous posts, I
+[\[2, Chapters 6 and 10\]](#ref-baldi-stochastic-calculus). Unlike for previous posts, I
 don't include a summary of the relevant background; let me just say that
 in my experience, formal manipulations of SDEs make intuitive sense even
 without knowing any of the theory behind, except for Ito's formula which
@@ -67,8 +67,8 @@ distributions as row vectors, and test functions as column vectors; in
 particular, $\mu P^k \varphi = \mathbb{E}_{X_0 \sim \mu}[\varphi(X_k)]$.
 
 We will use the terms "diffusion process" and "solution of a SDE"
-interchangeably, following the remark of [1, Sec. 7.3].
-This is justified more rigorously by [2, Sec. 9.7-9.9].
+interchangeably, following the remark of [\[1, Sec. 7.3\]](#ref-applied-stochastic-analysis).
+This is justified more rigorously by [\[2, Sec. 9.7-9.9\]](#ref-baldi-stochastic-calculus).
 
 # Setting and statement of the equations {#sec:setting}
 
@@ -202,7 +202,7 @@ $$
 $$ 
 
  which is the desired PDE
-$\eqref{eq:setting:KBE}$. (There is a typo in [1, Sec. 8.3]:
+$\eqref{eq:setting:KBE}$. (There is a typo in [\[1, Sec. 8.3\]](#ref-applied-stochastic-analysis):
 they do not introduce a free variable $r \leq t$, and instead integrate
 the SDE followed by $u(X_\tau, \tau)$ over all of $\tau \in [s, t]$;
 then they say they differentiate w.r.t. $t$, but here $t$ was fixed
@@ -479,7 +479,7 @@ $$
 $$ 
 
 Assume the following quantities $[Q_s]_{ij}$ exist (see
-[1, Sec. 3.5, Eq. (3.11)-(3.12)] for sufficient
+[\[1, Sec. 3.5, Eq. (3.11)-(3.12)\]](#ref-applied-stochastic-analysis) for sufficient
 conditions in terms of the $p^{s,t}_{ij}$): 
 
 $$ 
@@ -532,16 +532,16 @@ in the other direction and show that a continuous Markov process with
 $\mathcal{L}_t$ as the generator (in the sense of stochastic processes)
 can be represented by a SDE with corresponding drift $b_t$ and diffusion
 $\sigma_t$ coefficients. This alternative direction is nicely presented
-in [2, Chapters 6-10].
+in [\[2, Chapters 6-10\]](#ref-baldi-stochastic-calculus).
 
----
+# References {#references}
 
-
-**References**
-
-[1] Weinan, E., Tiejun Li, and Eric Vanden-Eijnden. [*Applied stochastic analysis*](https://www.ams.org/books/gsm/199/gsm199-endmatter.pdf). Vol. 199. American Mathematical Soc., 2021.
-
-[2] Baldi, Paolo. [*Stochastic calculus*](https://link.springer.com/book/10.1007/978-3-319-62226-2). Springer International Publishing, 2017.
+1. Weinan E, Tiejun Li, and Eric Vanden-Eijnden.
+   [*Applied stochastic analysis*](https://doi.org/10.1090/gsm/199){#ref-applied-stochastic-analysis}.
+   Graduate Studies in Mathematics, vol. 199. American Mathematical Society, 2019.
+2. Paolo Baldi.
+   [*Stochastic calculus*](https://link.springer.com/book/10.1007/978-3-319-62226-2){#ref-baldi-stochastic-calculus}.
+   Springer International Publishing, 2017.
 
 
 [^1]: Again, I am being extremely loose with questions of regularity: it

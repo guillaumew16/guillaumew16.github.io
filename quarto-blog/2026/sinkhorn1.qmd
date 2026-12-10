@@ -620,6 +620,11 @@ Our version [(P)](#eot-primal), with the relative entropy as regularization, see
 **What’s next.** This concludes our systematic presentation of the EOT problem, which is the variational problem that the Sinkhorn algorithm aims to solve. Next, in part 2, we present the Sinkhorn algorithm.
 
 
+# References {#quarto-bibliography .unnumbered}
+
+::: {#refs}
+:::
+
 [^1]: Another category of readers I’m anticipating are people primarily interested in optimal transport. I expect they already know about most of the stuff presented here. But the third part of this blog post, where I discuss the convergence behavior of Sinkhorn, may be of interest to them.
 
 [^2]: In this sense, the situation we face when analyzing Sinkhorn from the convex optimization perspective is similar to that of the conjugate gradient method. (I’m not saying these two algorithms have anything else in common, to be clear.)
@@ -630,7 +635,7 @@ Our version [(P)](#eot-primal), with the relative entropy as regularization, see
 
 [^5]: Our choice of letters $f$ and $g$ to denote the Lagrangian multipliers of the EOT problem follows the usual convention in optimal transport. This choice comes from the idea that they can be viewed as real-valued functions over factory locations $\{x_i\}_{i \leq m}$ and town locations $\{y_j\}_{j \leq n}$ respectively (see the “Motivation and Interpretation” paragraph).
 
-[^6]: For example, [the paper on linear convergence of multi-marginal Sinkhorn by Carlier](#ref-carlier2022linear), as well as [the exposition paper by Nutz](#ref-nutz2022introduction), use the constraint $\left\langle g, \nu \right\rangle = 0$.
+[^6]: For example, [the paper on linear convergence of multi-marginal Sinkhorn by Carlier](#ref-carlier2022linear), as well as [the exposition paper by Nutz](#ref-nutz2022introduction), use the constraint $\left\langle f, \mu \right\rangle = 0$.
 
 [^7]: A partial exception is [Computational Optimal Transport book by Peyré and Cuturi](#ref-peyre2019computational), who mention the latter formulation in Remark 2.23.
 

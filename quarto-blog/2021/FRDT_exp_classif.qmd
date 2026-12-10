@@ -41,7 +41,7 @@ We will continue with the notation from last times, in particular:
 In a series of recent works, Ziwei Ji and Matus Telgarsky studied the
 optimization of linear models for classification with the exponential
 loss (and exponential-like losses), making use of duality arguments
-[(Ji, Srebro and Telgarsky, 2021)](http://arxiv.org/abs/2107.00595). Personally I found their
+[(Ji, Srebro and Telgarsky, 2021)](#ref-ji-srebro-telgarsky). Personally I found their
 derivations a bit heavy on duality black magic, so I spent a bit of time
 to understand what was going on. Unsurprisingly, their notion of dual
 variable is exactly the same as the variable $a$ of the dual problem
@@ -86,7 +86,7 @@ convex. [^1] [^2]
 
 It turns out that those two seemingly equivalent choices lead to
 slightly different optimization algorithms, with significantly different
-convergence speeds [(Ji and Telgarsky, 2020)](https://arxiv.org/abs/1906.04540).
+convergence speeds [(Ji and Telgarsky, 2020)](#ref-ji-telgarsky).
 
 1.  Associated with the choice of $\mathcal{L}$ is the vanilla gradient
     step 
@@ -105,7 +105,7 @@ convergence speeds [(Ji and Telgarsky, 2020)](https://arxiv.org/abs/1906.04540).
 ## Derivation of the two variants of gradient step {#derivation-of-the-two-variants-of-gradient-step}
 
 Let a convex regularizer $\Psi(w)$. Let us naively write down the update
-rules from for the saddle-point formulation of the optimization problems
+rules from [Part II](FRDT_zoo_primal_dual.qmd#saddle-point-formulation-mix-and-match-primal-and-dual-updates) for the saddle-point formulation of the optimization problems
 $\min_w \Psi(w) + \mathcal{L}(Vw)$ and
 $\min_w \Psi(w) + \widetilde{\mathcal{L}}(Vw)$. Note that:
 
@@ -126,7 +126,7 @@ $\min_w \Psi(w) + \widetilde{\mathcal{L}}(Vw)$. Note that:
             = \frac{\nabla \mathcal{R}(w)}{\mathcal{R}(w)}.
     $$
 
-Now consider using the scheme from with gradient descent steps for
+Now consider using the scheme from [Part II](FRDT_zoo_primal_dual.qmd#examples) with gradient descent steps for
 $w_{t+1}$ and fully-optimizing for $a_{t+1}$. We get the update rule
 
 $$w_{t+1}
@@ -148,7 +148,7 @@ primal gradient descent steps on the unregularized losses
 $\mathcal{L}(Vw)$ and $\widetilde{\mathcal{L}}(Vw)$. That is true. The
 advantage of invoking the dual space in this context is that it allows a
 finer convergence analysis than if we only stay in the primal
-[(Ji and Telgarsky, 2020)](https://arxiv.org/abs/1906.04540). It also leads naturally to a dual accelerated
+[(Ji and Telgarsky, 2020)](#ref-ji-telgarsky). It also leads naturally to a dual accelerated
 method, discussed next, that would otherwise appear as utter magic. It
 might even allow to divinate yet other funky update rules, by using
 other choices for the dual update, or by replacing the exponential by
@@ -156,7 +156,7 @@ some other surrogate loss.
 
 #### The dual accelerated method. {#the-dual-accelerated-method}
 
-In [(Ji, Srebro and Telgarsky, 2021)](http://arxiv.org/abs/2107.00595), they propose a dual-accelerated method for the same
+In [(Ji, Srebro and Telgarsky, 2021)](#ref-ji-srebro-telgarsky), they propose a dual-accelerated method for the same
 problem (Algorithm 1 of the paper). To present it would require a
 discussion of accelerated mirror descent, which would take us a bit far.
 Let us only say that their method is essentially just a variant of what
@@ -164,7 +164,7 @@ we called the "fully dual approach" [last time](FRDT_zoo_primal_dual.qmd#duality
 a form of accelerated mirror descent.
 
 Interestingly, their new method can also be interpreted as an instance
-of the general mix-and-match scheme of , with what seems to be an
+of the general mix-and-match scheme of [Part II](FRDT_zoo_primal_dual.qmd#saddle-point-formulation-mix-and-match-primal-and-dual-updates), with what seems to be an
 unusual form of accelerated gradient descent for $w_{t+1}$. However this
 point of view is not the one they used to derive and analyze their
 method. I find it interesting, and pretty confusing, that a method
@@ -178,7 +178,7 @@ method with acceleration in the primal.
 Consider the same optimization problem as before:
 $\min_w \Psi(w) + \widetilde{\mathcal{L}}(Vw)$, this time with the
 choice of regularizer $\Psi(w) = \lambda \left\lVert w \right\rVert_1$.
-Consider using the scheme from with fully-optimizing for $a_{t+1}$ and
+Consider using the scheme from [Part II](FRDT_zoo_primal_dual.qmd#saddle-point-formulation-mix-and-match-primal-and-dual-updates) with fully-optimizing for $a_{t+1}$ and
 proximal gradient descent for $w_{t+1}$. We get the update rule
 
 $$
@@ -229,12 +229,12 @@ $\sigma = +\infty$.
 ### AdaBoost for implicit $\ell_1$-regularized classification {#adaboost-for-implicit-ell_1-regularized-classification}
 
 It is well-known that AdaBoost results in $\ell_1$-margin maximization
-[(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)](https://arxiv.org/abs/2105.02083). In this paragraph, we heuristically recover
+[(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)](#ref-chinot-et-al). In this paragraph, we heuristically recover
 that fact, by interpreting AdaBoost as (almost) an instance of an
 algorithm previously derived in the framework of FRDT.
 
 We consider AdaBoost as stated in Algorithm 1 of
-[(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)](https://arxiv.org/abs/2105.02083). [^4] With our notation, one can check that the
+[(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)](#ref-chinot-et-al). [^4] With our notation, one can check that the
 algorithm can be formulated as: 
 
 $$\begin{aligned}
@@ -285,7 +285,7 @@ Armed with the above almost-interpretation of AdaBoost as a previously
 derived method, we may derive an accelerated version of AdaBoost. This
 would require a discussion of accelerated mirror descent, which would
 take us a bit far. Let us only point out that all the necessary
-ingredients are contained in Appendix B of [(Ji, Srebro and Telgarsky, 2021)](http://arxiv.org/abs/2107.00595). Namely, I think
+ingredients are contained in Appendix B of [(Ji, Srebro and Telgarsky, 2021)](#ref-ji-srebro-telgarsky). Namely, I think
 the only adaptation needed is to replace $-V^* a_t$ ($-Z^\top q_t$ in
 their notation) by $u_t = \partial \psi^*(-V^* a_t)$ everywhere in their
 Algorithm 1.
@@ -295,11 +295,18 @@ $\ell_1$-margin maximization is a very straightforward task, by making
 the appropriate adaptations in the proofs of that paper.
 
 
+## References {#references}
+
+- Ziwei Ji, Nathan Srebro, and Matus Telgarsky (2021). [Fast margin maximization via dual acceleration](https://arxiv.org/abs/2107.00595){#ref-ji-srebro-telgarsky}.
+- Ziwei Ji and Matus Telgarsky (2020). [Characterizing the implicit bias via a primal-dual analysis](https://arxiv.org/abs/1906.04540){#ref-ji-telgarsky}.
+- Geoffrey Chinot, Felix Kuchelmeister, Matthias Löffler, and Sara van de Geer (2021). [AdaBoost and robust one-bit compressed sensing](https://arxiv.org/abs/2105.02083){#ref-chinot-et-al}.
+- Heinz H. Bauschke and Patrick L. Combettes (2017). [*Convex Analysis and Monotone Operator Theory in Hilbert Spaces*](https://link.springer.com/book/10.1007/978-3-319-48311-5){#ref-bauschke-combettes}.
+
 [^1]: Beyond the exponential loss, the same trick can be applied for
     other choices of surrogate loss $\ell$. A crucial condition for the
     trick is that $\widetilde{\mathcal{L}}$ must be convex; additional
     desirable conditions are described in Assumption 1.2 of
-    [(Ji and Telgarsky, 2020)](https://arxiv.org/abs/1906.04540), where they also give sufficient
+    [(Ji and Telgarsky, 2020)](#ref-ji-telgarsky), where they also give sufficient
     conditions in their Lemma 5.2.
 
 [^2]: The subtlety that confused me for a while, is that choosing
@@ -308,15 +315,15 @@ the appropriate adaptations in the proofs of that paper.
     $a = \nabla \mathcal{L}(Vw)$
     vs. $\tilde{a}= \nabla \widetilde{\mathcal{L}}(Vw) = (\ell^{-1})'(\mathcal{L}(Vw))~ a$.
     I initially only had the choice of $\mathcal{L}$ in mind, so as I
-    stared at the derivations of [(Ji and Telgarsky, 2020)](https://arxiv.org/abs/1906.04540), I could not
+    stared at the derivations of [(Ji and Telgarsky, 2020)](#ref-ji-telgarsky), I could not
     understand why they considered renormalizing the stepsize by
     $(\ell^{-1})'(\mathcal{L}(Vw_t))$ in the dual.
 
-[^3]: <https://blogs.princeton.edu/imabandit/2013/04/11/orf523-ista-and-fista/>
+[^3]: See the [Princeton lecture notes on ISTA and FISTA](https://blogs.princeton.edu/imabandit/2013/04/11/orf523-ista-and-fista/).
 
 [^4]: Our discussion extends immediately to a number of variants of
     AdaBoost: logistic instead of exponential loss, and various choices
     of adaptive stepsize (see the paragraph just below Algorithm 1 in
-    [(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)](https://arxiv.org/abs/2105.02083)).
+    [(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)](#ref-chinot-et-al)).
 
-[^5]: See Example 13.8 in the book _Convex Analysis and Monotone Operator Theory in Hilbert Spaces_ by Bauschke and Combettes, 2017.
+[^5]: See Example 13.8 in the book [*Convex Analysis and Monotone Operator Theory in Hilbert Spaces*](#ref-bauschke-combettes) by Bauschke and Combettes, 2017.

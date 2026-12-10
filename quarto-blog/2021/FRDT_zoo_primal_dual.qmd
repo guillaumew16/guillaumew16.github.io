@@ -156,7 +156,7 @@ $a_{t+1} = \text{Update}_a(w_t,a_t)$.
     The well-known Chambolle-Pock algorithm
     can be interpreted as a fancier version of this scheme, whereby proximal
     gradient steps for $a_{t+1}$ are alternated with a form of accelerated
-    proximal gradient for $w_{t+1}$: [(Chambolle and Pock, 2011)](https://hal.archives-ouvertes.fr/hal-00490826/document)
+    proximal gradient for $w_{t+1}$: [(Chambolle and Pock, 2011)](#ref-chambolle-pock)
 
     $$\begin{aligned}
         a_{t+1} &= \mathrm{prox}_{\sigma \mathcal{L}^*} \left( a_t + \sigma V {\overline{w}}_t \right) \\
@@ -167,11 +167,11 @@ $a_{t+1} = \text{Update}_a(w_t,a_t)$.
     on $t$.
 
     As a second example, the proximal dual coordinate ascent algorithm
-    proposed in [(Raj and Bach, 2021)](https://arxiv.org/abs/2003.13807), and its accelerated variant, are also
+    proposed in [(Raj and Bach, 2021)](#ref-raj-bach), and its accelerated variant, are also
     instances of the scheme explained above. There, the primal variables are
     fully optimized ($w_t = \nabla \Psi^*(-V^* a_t)$), and the dual
     variables are updated by a proximal gradient step. That paper focuses on
-    the specific case of min-$\Psi$-interpolation, so $\mathcal{L}^*$
+    the specific case of min-$\Psi$-interpolation, so $\mathcal{L}$
     consists in a sum of indicator functions, and they use an explicit
     expression for $\mathrm{prox}_{\mathcal{L}^*}$.
 
@@ -305,7 +305,7 @@ $\eqref{eq:FRDT_KKT_L}$, can also be applied to other choices of the
 dual update. A crucial ingredient is that the dual update should involve
 mirror descent using $\mathcal{L}^*$. In particular, the trick can be
 applied for accelerated mirror descent in the dual: see the paragraph
-just below Lemma 3.2 in [(Ji, Srebro and Telgarsky, 2021)](http://arxiv.org/abs/2107.00595), as well as their Appendix B.
+just below Lemma 3.2 in [(Ji, Srebro and Telgarsky, 2021)](#ref-ji-srebro-telgarsky), as well as their Appendix B.
 
 ### Relation to Frank-Wolfe {#relation-to-frank-wolfe}
 
@@ -324,7 +324,7 @@ It's strongly reminiscent, though, of the Frank-Wolfe a.k.a conditional
 gradient method,[^3] since the primal update consists in setting
 $w_{t+1}$ to a convex combination of $w_t$ and $u_t$. 
 And indeed, it may be seen as a generalization of Frank-Wolfe to regularized instead of
-constrained optimization problems ([Bach 2013](http://arxiv.org/abs/1211.6302), equation (17)).
+constrained optimization problems ([Bach 2013](#ref-bach), equation (7)).
 To see this, consider the case where $\Psi(w) = \iota_\Omega(w)$ for some
 convex set $\Omega$. Then, denoting $g_t = V^* a_t$, the above method is
 equivalent to 
@@ -373,10 +373,17 @@ $$
     \equiv \max_{a'} D(a').
 $$
 
+## References {#references}
+
+- Antonin Chambolle and Thomas Pock (2011). [A first-order primal-dual algorithm for convex problems with applications to imaging](https://optimization-online.org/2010/06/2646/){#ref-chambolle-pock}.
+- Anant Raj and Francis Bach (2021). [Explicit regularization of stochastic gradient methods through duality](https://proceedings.mlr.press/v130/raj21a.html){#ref-raj-bach}.
+- Ziwei Ji, Nathan Srebro, and Matus Telgarsky (2021). [Fast margin maximization via dual acceleration](https://arxiv.org/abs/2107.00595){#ref-ji-srebro-telgarsky}.
+- Francis Bach (2013). [Duality between subgradient and conditional gradient methods](https://arxiv.org/abs/1211.6302){#ref-bach}.
+
 <!-- Unreferenced footnote definitions from the Jekyll source.
 [^1]: <https://blogs.princeton.edu/imabandit/2013/04/16/orf523-mirror-descent-part-iii/>
 
 [^2]: <https://blogs.princeton.edu/imabandit/2013/04/23/orf523-mirror-prox/>
 -->
 
-[^3]: <https://en.wikipedia.org/wiki/Frank-Wolfe_algorithm>
+[^3]: See the [Frank–Wolfe algorithm](https://en.wikipedia.org/wiki/Frank-Wolfe_algorithm).

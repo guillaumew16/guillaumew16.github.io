@@ -75,7 +75,7 @@ Fix $1 \leq p < \infty$ and $q$ its conjugate exponent, i.e., $1/p+1/q=1$.
 
 -   Let $C_0(\mathbb{R})$ be the space of vanishing continuous functions
     over $\mathbb{R}$. Its dual space is $\mathcal{M}(\mathbb{R})$, the
-    space of Radon measures.[^2]
+    space of finite Radon measures.[^2]
 
 -   Similarly define $L^p(\mathbb{R}^n)$, $L^q(\mathbb{R}^n)$,
     $C_0(\mathbb{R}^n)$ spaces of multivariate functions with $n$ scalar

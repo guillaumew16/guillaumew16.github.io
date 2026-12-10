@@ -218,7 +218,7 @@ we can give a full characterization.
 ::: proposition
 **Proposition 2**. *Let $H \in \mathbb{R}^{d \times d}$ be a symmetric
 matrix, denote its spectrum by $\{ \lambda_1, ..., \lambda_d \}$, and
-assume that $\beta \coloneqq \min_j \lambda_j >0$. Let
+assume that $\beta \mathrel{:=} \min_j \lambda_j >0$. Let
 $M = \begin{bmatrix}
         0 & -I_d \\
         H & \gamma I_d
@@ -288,7 +288,7 @@ $\lambda^j_k$.
 Gradient flow for the quadratic function $f(x) = \frac12 x^\top H x$ is
 the ODE $\dot{x}_t = -\nabla f(x_t) = -H x_t$. Let's assume, as in the
 proposition above, that the symmetric matrix $H$ is positive-definite,
-and let $\beta \coloneqq \min \mathrm{Sp}(H) >0$. By decomposing the
+and let $\beta \mathrel{:=} \min \mathrm{Sp}(H) >0$. By decomposing the
 gradient flow ODE in the eigenbasis of $H$, we see that
 $\left\lVert x_t \right\rVert = \Theta(e^{-\beta t})$. [^2]
 
@@ -327,7 +327,7 @@ stochastic process given by the SDE
 $$\mathrm{d}X_t = -\nabla V(X_t) \mathrm{d}t + \sqrt{2} \mathrm{d}B_t,$$
 with $B_t$ a Brownian motion and $X_0 \sim \mu_0$. In many settings, all
 we care about is the time-evolution of
-$\mu_t \coloneqq \mathrm{Law}(X_t)$ (rather than path-wise properties of
+$\mu_t \mathrel{:=} \mathrm{Law}(X_t)$ (rather than path-wise properties of
 the process), so in the sequel, I will refer to $(\mu_t)_t$ itself as
 the overdamped Langevin dynamics. Namely, its evolution is described by
 the PDE [^3]
@@ -359,7 +359,7 @@ natural metrics to measure the speed of convergence of OL:
 -   Convergence in $\chi^2$ refers to
     $\chi^2\left( \mu_t \middle\| \nu \right) = \int_{\mathbb{R}^d} (\frac{\mathrm{d}\mu_t}{\mathrm{d}\nu}-1)^2 \mathrm{d}\nu$
     going to $0$. This is also called $L^2$ convergence because
-    $\chi^2\left( \mu_t \middle\| \nu \right) = \left\lVert \rho_t - 1 \right\rVert_{L^2_\nu}$.
+    $\chi^2\left( \mu_t \middle\| \nu \right) = \left\lVert \rho_t - 1 \right\rVert_{L^2_\nu}^2$.
 
     -   If $\nu$ satisfies a Poincaré inequality (PI), i.e., if
         $\forall f ~\text{s.t.}~ {\int f \mathrm{d}\nu=0,} \int \left\lvert f \right\rvert^2 \mathrm{d}\nu \leq \frac{1}{c_{\mathrm{PI}}} \int \left\lVert \nabla f \right\rVert^2 \mathrm{d}\nu$
@@ -527,6 +527,11 @@ remaining, for example,
     got for the continuous-time flows, would transfer to discrete-time
     algorithms?
 
+# References {#quarto-bibliography .unnumbered}
+
+::: {#refs}
+:::
+
 [^1]: Besides this proposition, another relevant work is
     [@wang2023local], which analyzes the expected value of $\alpha(M)$
     when $Q, R$ are fixed and the entries of $P$ are i.i.d. Gaussians.
@@ -557,7 +562,7 @@ remaining, for example,
 
 [^6]: 2019 is the year that that paper appeared on arXiv.
 
-[^7]: Villani's memoir "Hypocoercivity" does give a general recipe for
+[^7]: Villani's memoir "Hypocoercivity" [-@villani2009hypocoercivity] does give a general recipe for
     analyzing hypocoercivity, but the example of the underdamped
     Langevin dynamics shows that it may not give a sharp bound on the
     convergence rate. See the discussion in [@cao2023explicit].

@@ -39,10 +39,10 @@ is a hyperparameter of the algorithm called the link function, such that
 $\nabla h: \mathbb{R}^d \to \mathbb{R}^d$ is bijective. The convergence
 analysis of mirror descent (i.e., the rate at which $f(x^k) \to \inf f$
 as $k \to \infty$) is a well-studied question, dating back at least to
-Nemirovsky and Yudin who first introduced it [1].
+Nemirovsky and Yudin who first introduced it [\[1\]](#ref-nemirovsky-yudin).
 Sebastian Bubeck's book has a nice summary of the results
-[2, Chapter 4]. In a more recent development (2017), the
-works [3,4] offered a fresh
+[\[2, Chapter 4\]](#ref-bubeck). In a more recent development (2017), the
+works \[[3](#ref-bauschke-bolte-teboulle), [4](#ref-lu-freund-nesterov)\] offered a fresh
 perspective on the question, which is the one I will use.
 
 In the limit where $\eta \to 0$, the sequence $(x^k)_{k \geq 0}$ defines
@@ -50,14 +50,14 @@ a continuous curve via $x(t) = \lim_\eta x^{\lfloor{t/\eta}\rfloor}$, called the
 mirror flow. (This is a generalization of gradient flow, which is the
 continuous limit of gradient descent.) AFAIK, its first explicit
 appearance in the literature is the work by Amid and Warmuth
-[7]. The convergence analysis of mirror flow has
+[\[7\]](#ref-amid-warmuth). The convergence analysis of mirror flow has
 not been written down explicitly in a research paper, but it follows
-easily from adapting the proofs of [4].
+easily from adapting the proofs of [\[4\]](#ref-lu-freund-nesterov).
 
 The aforementioned stuff comes from the optimization literature. More or
 less independently, people interested in sampling and/or PDEs have been
 looking at the "birth-death dynamics" equation
-[5,6,9]
+\[[5](#ref-lu-lu-nolen), [6](#ref-rotskoff-et-al), [9](#ref-lu-slepcev-wang)\]
 
 $$\forall i \in \{1,...,N\},~ \frac{d}{dt} \mu_t[i] = -\mu_t[i] \left( \log \frac{\mu_t[i]}{\nu[i]} - \mathsf{KL}\left( \mu_t \middle\| \nu \right) \right),$$
 
@@ -78,11 +78,11 @@ $$\mathsf{KL}\left( \nu \middle\| \mu_t \right) \leq e^{-t} \mathsf{KL}\left( \n
 ~~~~\text{and}~~~~
 \mathsf{KL}\left( \mu_t \middle\| \nu \right) \leq \frac{1}{e^t - 1} \mathsf{KL}\left( \nu \middle\| \mu_0 \right),$$
 
-see [10] for example. I was surprised to learn that the
+see [\[10\]](#ref-yao-huang-yang) for example. I was surprised to learn that the
 sampling/PDE community obtained convergence guarantees of a very
-different form: in [9],
+different form: in [\[9\]](#ref-lu-slepcev-wang),
 $\mathsf{KL}\left( \mu_t \middle\| \nu \right) \leq e^{-t} \cdot \mathrm{cst}( \min_i \frac{\mu_0[i]}{\nu[i]}, \mathsf{KL}\left( \mu_0 \middle\| \nu \right))$,
-and in [8], the sharper result
+and in [\[8\]](#ref-domingo-enrich-pooladian), the sharper result
 $\mathsf{KL}\left( \mu_t \middle\| \nu \right) = \frac{\kappa_2}{2} e^{-2t} + O(e^{-3t})$
 for some constant $\kappa_2$---yes, this is an equality!---and even more
 precisely, 
@@ -96,7 +96,7 @@ $\kappa_n = {\left.\frac{d^n}{dz^n}\right|_{z=0}} \log \sum_i \nu[i] \exp\left( 
 In this blog post,
 
 -   I review the convergence analysis of mirror flow following
-[4]. The only quantitative assumption is that $f$ is
+[\[4\]](#ref-lu-freund-nesterov). The only quantitative assumption is that $f$ is
 relatively strongly convex w.r.t. $h$.
 
 -   I show that an expansion analogous to
@@ -106,7 +106,7 @@ when $f = h + \mathrm{linear}$.
 Of course, similar things hold for the mirror descent algorithm, rather
 than mirror flow.
 
-Thanks go to Carles and Aram (the authors of [8]) for
+Thanks go to Carles and Aram (the authors of [\[8\]](#ref-domingo-enrich-pooladian)) for
 interesting discussions. They were aware of the fact that the expansion
 $\eqref{eq:KL_expan}$ could be generalized to all self-mirror flows,
 but decided it was of limited research value; and I agree with them, but
@@ -131,7 +131,7 @@ $h^*$ are $C^3$.
 
 ::: {.definition .legacy-statement}
 
-**Definition (\[7\]).** For an initial point
+**Definition ([\[7\]](#ref-amid-warmuth)).** For an initial point
 $x_0 \in \mathcal{Z}$, the Mirror Flow (MF) of $f$ with link function
 $h$ is the unique curve $(x_t)_t$ such that $x_{t=0} = x_0$ and
 
@@ -157,7 +157,7 @@ to be quite natural.
 
 ::: {.definition .legacy-statement}
 
-**Definition (\[4\]).** Let
+**Definition ([\[4\]](#ref-lu-freund-nesterov)).** Let
 $\mathcal{Z}\subset \mathbb{R}^d$ be a convex set,
 $f, h: \mathcal{Z}\to \mathbb{R}\cup \{\infty\}$ and $L, \mu \geq 0$.
 Denote by $\mathrm{relint}(\mathcal{Z})$ the relative interior of
@@ -206,7 +206,7 @@ point of MF.
 # The classical optimization analysis {#the-classical-optimization-analysis}
 
 The following proposition establishes contraction in $D_h(x^*, \cdot)$.
-It appeared as [10, Theorem 1] in the context of
+It appeared as [\[10, Theorem 1\]](#ref-yao-huang-yang) in the context of
 Fisher-Rao gradient flows (generalizations of birth-death dynamics).
 
 ::: {.proposition .legacy-statement}
@@ -250,7 +250,7 @@ $x^*, x_t \in \mathcal{Z}$.
 :::
 
 The above result can be deduced by taking the small-timestep limit of
-the original argument of [4, Theorem 3.1]; in fact by
+the original argument of [\[4, Theorem 3.1\]](#ref-lu-freund-nesterov); in fact by
 adapting more attentively the original argument, we have the following
 convergence in function value.
 
@@ -475,7 +475,7 @@ Y = \nabla h(x_0) - \nabla h(x^*).$$
 
 #### Birth-death dynamics. {#birth-death-dynamics}
 
-To recover the result of [8], consider
+To recover the result of [\[8\]](#ref-domingo-enrich-pooladian), consider
 $\mathcal{Z}= \Delta_N = \left\{ \mu \in \mathbb{R}_+^N; {\boldsymbol{1}}^\top \mu = 1 \right\}$
 and $f, h: \mathcal{Z}\to \mathbb{R}$ defined by
 $f(\mu) = \mathsf{KL}\left( \mu \middle\| \nu \right)$ and
@@ -494,32 +494,39 @@ $$f(\mu_t) = \sum_{n=2}^\infty \frac{1}{n (n-2)!} ~\underbrace{
 }_{\kappa_n}~
 e^{-nt},$$
 
-which is precisely the statement of the main result of [8].
+which is precisely the statement of the main result of [\[8\]](#ref-domingo-enrich-pooladian).
 
----
+# References {#references}
 
-
-**References**
-
-[1] Arkadij Semenovič Nemirovskij and David Borisovich Yudin. “Problem complexity and method efficiency in optimization”. In: (1983).
-
-[2] Sébastien Bubeck. “Convex optimization: Algorithms and complexity”. In: Foundations and Trends in Machine Learning 8.3-4 (2015), pp. 231–357.
-
-[3] Heinz H Bauschke, Jérôme Bolte, and Marc Teboulle. “A descent lemma beyond Lipschitz gradient continuity: first-order methods revisited and applications”. In: Mathematics of Operations Research 42.2 (2017), pp. 330–348.
-
-[4] Haihao Lu, Robert M Freund, and Yurii Nesterov. “Relatively smooth convex optimization by first-order methods, and applications”. In: SIAM Journal on Optimization 28.1 (2018), pp. 333–354.
-
-[5] Yulong Lu, Jianfeng Lu, and James Nolen. “Accelerating langevin sampling with birth-death”. In: arXiv preprint arXiv:1905.09863 (2019).
-
-[6] Grant Rotskoff, Samy Jelassi, Joan Bruna, and Eric Vanden-Eijnden. “Global convergence of neuron birth-death dynamics”. In: International Conference on Machine Learning. 2019.
-
-[7] Ehsan Amid and Manfred KK Warmuth. “Reparameterizing mirror descent as gradient descent”. In: Advances in Neural Information Processing Systems 33 (2020), pp. 8430–8439.
-
-[8] Carles Domingo-Enrich and Aram-Alexandre Pooladian. “An explicit expansion of the Kullback-Leibler divergence along its Fisher-Rao gradient flow”. In: Transactions on Machine Learning Research (2023).
-
-[9] Yulong Lu, Dejan Slepčev, and Lihan Wang. “Birth–death dynamics for sampling: global convergence, approximations and their asymptotics”. In: Nonlinearity 36.11 (2023), p. 5731.
-
-[10] Rentian Yao, Linjun Huang, and Yun Yang. “Minimizing Convex Functionals over Space of Probability Measures via KL Divergence Gradient Flow”. In: International Conference on Artificial Intelligence and Statistics. PMLR. 2024, pp. 2530–2538.
+1. Arkadij Semenovič Nemirovskij and David Borisovich Yudin.
+   [*Problem complexity and method efficiency in optimization*](https://www2.isye.gatech.edu/~nemirovs/Nemirovskii_Yudin_1983.pdf){#ref-nemirovsky-yudin}. Wiley, 1983.
+2. Sébastien Bubeck.
+   “[Convex optimization: Algorithms and complexity](https://arxiv.org/abs/1405.4980){#ref-bubeck}”.
+   *Foundations and Trends in Machine Learning* 8.3–4 (2015), pp. 231–357.
+3. Heinz H. Bauschke, Jérôme Bolte, and Marc Teboulle.
+   “[A descent lemma beyond Lipschitz gradient continuity: first-order methods revisited and applications](https://doi.org/10.1287/moor.2016.0817){#ref-bauschke-bolte-teboulle}”.
+   *Mathematics of Operations Research* 42.2 (2017), pp. 330–348.
+4. Haihao Lu, Robert M. Freund, and Yurii Nesterov.
+   “[Relatively smooth convex optimization by first-order methods, and applications](https://hdl.handle.net/1721.1/120867){#ref-lu-freund-nesterov}”.
+   *SIAM Journal on Optimization* 28.1 (2018), pp. 333–354.
+5. Yulong Lu, Jianfeng Lu, and James Nolen.
+   “[Accelerating Langevin sampling with birth-death](https://arxiv.org/abs/1905.09863){#ref-lu-lu-nolen}”.
+   arXiv:1905.09863 (2019).
+6. Grant Rotskoff, Samy Jelassi, Joan Bruna, and Eric Vanden-Eijnden.
+   “[Global convergence of neuron birth-death dynamics](https://proceedings.mlr.press/v97/rotskoff19a/rotskoff19a.pdf){#ref-rotskoff-et-al}”.
+   *International Conference on Machine Learning*, 2019.
+7. Ehsan Amid and Manfred K. Warmuth.
+   “[Reparameterizing mirror descent as gradient descent](https://proceedings.neurips.cc/paper/2020/hash/604b37ea63ea51fa5fb3d8a89ec056e6-Abstract.html){#ref-amid-warmuth}”.
+   *Advances in Neural Information Processing Systems* 33 (2020), pp. 8430–8439.
+8. Carles Domingo-Enrich and Aram-Alexandre Pooladian.
+   “[An explicit expansion of the Kullback-Leibler divergence along its Fisher-Rao gradient flow](https://arxiv.org/abs/2302.12229){#ref-domingo-enrich-pooladian}”.
+   *Transactions on Machine Learning Research* (2023).
+9. Yulong Lu, Dejan Slepčev, and Lihan Wang.
+   “[Birth–death dynamics for sampling: global convergence, approximations and their asymptotics](https://doi.org/10.1088/1361-6544/acf988){#ref-lu-slepcev-wang}”.
+   *Nonlinearity* 36.11 (2023), p. 5731.
+10. Rentian Yao, Linjun Huang, and Yun Yang.
+    “[Minimizing Convex Functionals over Space of Probability Measures via KL Divergence Gradient Flow](https://proceedings.mlr.press/v238/yao24a.html){#ref-yao-huang-yang}”.
+    *International Conference on Artificial Intelligence and Statistics*, PMLR (2024), pp. 2530–2538.
 
 
 [^1]: Actually people often look at a "continuous-space" version of this equation, where $(\mu_t[i])_i \in \Delta_N$ is replaced by $(\mu_t(x))_{x \in \mathbb{R}^d}$ in the space of probability *measures*, but the convergence behavior is the same except for regularity issues which can be treated separately.

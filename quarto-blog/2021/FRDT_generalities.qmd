@@ -283,12 +283,10 @@ Up next: a zoo of primal-dual methods for optimization of regularized linear mod
     convenient to denote simply $y_i$ the predictions.
 
 [^2]: The proof can be found in Section 31 of Rockafellar's 1970 book
-    "Convex analysis", and on this webpage:
-    <https://pwacker.com/fenchelrockafellar.html>, which also contains
-    nice illustrative drawings. Apparently this blog post series was
-    also planning to nicely present the proof:
-    <https://dohmatob.github.io/research/2019/10/31/duality.html>, but
-    it hasn't been updated in a while.
+    [*Convex Analysis*](https://press.princeton.edu/books/paperback/9780691015866/convex-analysis)
+    and on [this webpage](https://pwacker.com/fenchelrockafellar.html), which also contains
+    nice illustrative drawings. Apparently [this blog post series](https://dohmatob.github.io/research/2019/10/31/duality.html)
+    was also planning to nicely present the proof, but it hasn't been updated in a while.
 
 [^3]: Note that this formalization of \"data-interpolation\" is only for
     regression, since for classification with the logistic loss for

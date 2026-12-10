@@ -79,7 +79,7 @@ is itself a Banach space.
 A bounded operator $T: E \to F$ is called *compact* if it sends the unit
 ball into a relatively compact set, i.e $T(B^{(E)})$ is a relatively
 compact set of $F$, i.e $\overline{T(B^{(E)}})$ is compact where
-$\overline{~\cdot~}$ denotes closure w.r.t the norm of $F$.
+$\overline{\,\cdot\,}$ denotes closure w.r.t the norm of $F$.
 
 :::
 
@@ -360,13 +360,16 @@ $x \in E$ and $x^* \in E'$,
 
 ::: {.legacy-remark .legacy-statement}
 
-*Remark (subdifferentials as correspondence, Rockafellar 1970, Theorem 24.9).* Up to an additive constant,
+*Remark (subdifferentials as correspondence).* Up to an additive constant,
 $f \in \Gamma(E)$ is characterized by the binary relation $\mathcal{R}$
 given by
 
 $$
 x \mathcal{R}x^* \iff f(x) + f^*(x^*) = \left\langle x, x^* \right\rangle_E.
 $$
+
+See [Rockafellar, Theorem B](#ref-rockafellar-maximal-monotonicity) for the Banach-space result and
+[*Convex Analysis*, Theorem 24.9](#ref-rockafellar-convex-analysis) for the finite-dimensional version.
 
 :::
 
@@ -413,7 +416,7 @@ hold:
 
 $$\forall x \in E \setminus \{x_0\},~ f(x) > f(x_0) + \left\langle x-x_0, g \right\rangle_E.$$
 
-$f$ is [*$\mu$-strongly convex*](https://xingyuzhou.org/blog/notes/strong-convexity) if for all
+$f$ is [*$\mu$-strongly convex*](#ref-zhou-strong-convexity) if for all
 $x_0 \in \mathop{\mathrm{dom}}(f)$, there exists $g \in \partial f(x_0)$
 such that
 
@@ -437,20 +440,28 @@ $L$-smoothness implies differentiability everywhere.
 
 ::: {.proposition .legacy-statement}
 
-**Proposition (Kakade, Shalev-Shwartz, and Tewari, 2009).** Let $f \in \Gamma(E)$.
+**Proposition.** Let $f \in \Gamma(E)$.
 
 $f$ is strictly convex iff $f^*$ is differentiable.
 
-$f$ is $\mu$-strongly convex iff $f^*$ is $1/\mu$-smooth.
+$f$ is $\mu$-strongly convex iff $f^*$ is $1/\mu$-smooth
+([Kakade, Shalev-Shwartz, and Tewari, 2009, Theorem 6](#ref-kakade-shalev-shwartz-tewari)).
 
 :::
 
+## References {#references}
+
+- R. Tyrrell Rockafellar (1970). [On the maximal monotonicity of subdifferential mappings](https://msp.org/pjm/1970/33-1/pjm-v33-n1-p19-p.pdf){#ref-rockafellar-maximal-monotonicity}. *Pacific Journal of Mathematics* 33(1), pp. 209–216.
+- R. Tyrrell Rockafellar (1970). [*Convex Analysis*](https://press.princeton.edu/books/paperback/9780691015866/convex-analysis){#ref-rockafellar-convex-analysis}. Princeton University Press.
+- Xingyu Zhou. [Strong convexity](https://xingyuzhou.org/blog/notes/strong-convexity){#ref-zhou-strong-convexity}.
+- Sham M. Kakade, Shai Shalev-Shwartz, and Ambuj Tewari (2009). [On the duality of strong convexity and strong smoothness: Learning applications and matrix regularization](https://home.ttic.edu/~shai/papers/KakadeShalevTewari09.pdf){#ref-kakade-shalev-shwartz-tewari}.
+- R. Tyrrell Rockafellar and Roger J-B Wets (1998). [*Variational Analysis*](https://link.springer.com/book/10.1007/978-3-642-02431-3){#ref-rockafellar-wets-variational-analysis}. Springer.
 
 [^1]: Or rather, to the pure functional analyst there is no satisfying
     way to construct a norming functional, but to the convex analyst
     there is\... See below.
 
 [^2]: In other words, in this document we are only concerned with
-    content covered in Rockafellar's 1970 "Convex Analysis" book,
-    whereas in other contexts Rockafellar's 1998 "Variational Analysis"
-    book may be a better reference.
+    content covered in Rockafellar's 1970 book [*Convex Analysis*](#ref-rockafellar-convex-analysis),
+    whereas in other contexts [*Variational Analysis*](#ref-rockafellar-wets-variational-analysis)
+    by Rockafellar and Wets (1998) may be a better reference.

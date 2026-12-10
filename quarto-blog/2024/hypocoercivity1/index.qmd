@@ -106,7 +106,7 @@ $$\exists C<\infty, \forall x_0 \in \mathbb{R}^d, \|x_t\| \leq C e^{-\alpha t} \
 
 ::: {#rem-hypocoercive_history .remark}
 The term "hypocoercive" was popularized in the 2006 memoir
-by Cédric Villani audaciously titled simply "Hypocoercivity". [^2] The
+by Cédric Villani audaciously titled simply "[Hypocoercivity](#ref-villani2009hypocoercivity)". [^2] The
 existence of hypocoercive matrices which are not coercive was well-known
 before that, of course, even though there was no particular name for it,
 and this phenomenon was already more or less well-understood in finite
@@ -175,7 +175,7 @@ either: consider for example $$M = \begin{pmatrix}
         \lambda & \varepsilon
     \end{pmatrix},~~~~
     \text{so}~~
-    2S \coloneqq M+M^\top
+    2S \mathrel{:=} M+M^\top
     = \begin{pmatrix}
         0 & \lambda-1 \\
         \lambda-1 & 2\varepsilon
@@ -197,7 +197,7 @@ $\varepsilon = 0.4 = 2\sqrt{\lambda}$.](hypo_nonPSD_2.png){width="0.5\\textwidth
 
 For the rest of this blog post, let us consider a matrix
 $M \in \mathbb{R}^{d \times d}$ for which we know *a priori* that the
-symmetric part $S \coloneqq \frac{M+M^\top}{2}$ is
+symmetric part $S \mathrel{:=} \frac{M+M^\top}{2}$ is
 positive-semi-definite (PSD), i.e.,
 $\mathrm{Sp}(S) \subset \mathbb{R}_+$. This is a pretty natural
 assumption, considering that coercivity of $M$ implies $S$ is
@@ -399,6 +399,11 @@ I would like to thank Haoze He for interesting discussions about linear
 algebra with non-symmetric matrices.
 
 
+# References {#quarto-bibliography .unnumbered}
+
+::: {#refs}
+:::
+
 [^1]: The original paper by Lax and Milgram didn't actually use the term
     "coercive"; I wasn't able to track down its first use. By the way,
     in Lax and Milgram's work and in subsequent works on PDEs,
@@ -425,10 +430,10 @@ algebra with non-symmetric matrices.
     [@villani2009hypocoercivity Remark 17].
 
 [^5]: Here is a proof sketch for the equivalence $(i) \iff (iii)$ of @prp-equiv. One can show by induction that
-    $\mathcal{K}_N \coloneqq \bigcap_{n \leq N} \mathop{\mathrm{Ker}}(S A^n)$ 
+    $\mathcal{K}_N \mathrel{:=} \bigcap_{n \leq N} \mathop{\mathrm{Ker}}(S A^n)$ 
     $= \bigcap_{n \leq N+1} \mathop{\mathrm{Ker}}(M^n - A^n).$
     One can also show that
-    $\mathcal{K}_\infty \coloneqq \bigcap_n \mathop{\mathrm{Ker}}(M^n - A^n)$ 
+    $\mathcal{K}_\infty \mathrel{:=} \bigcap_n \mathop{\mathrm{Ker}}(M^n - A^n)$ 
             $= \bigcap_{t \in \mathbb{R}} \mathop{\mathrm{Ker}}(e^{-tM} - e^{-tA})$
             $= \mathrm{span}\big( \mathop{\mathrm{Ker}}(S) \cap \mathrm{Eigvecs}(A) \big)$
     where $\mathrm{Eigvecs}(A)$ is the set of all eigenvectors of $A$
