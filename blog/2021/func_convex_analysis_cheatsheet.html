@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Guillaume Wang">
+<meta name="dcterms.date" content="2021-08-08">
+
+<title>A functional and convex analysis cheat sheet – Guillaume Wang’s blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Keep wide equations within the article column. */
+.post-func-convex-analysis-cheatsheet .math.display { display: block; overflow-x: auto; padding: .2em 0; }
+/* Box styles for statements without a suitable shared class. */
+.post-func-convex-analysis-cheatsheet .legacy-lemma,
+.post-func-convex-analysis-cheatsheet .legacy-remark {
+  border-left: 4px solid #b0b0b0; background: #f5f5f560;
+  padding: 1em; margin: 1em 0; border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+.post-func-convex-analysis-cheatsheet .legacy-lemma { border-left-color: #c9a227; background: #fffbe6; }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed post-func-convex-analysis-cheatsheet quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Guillaume Wang’s blog</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://guillaumew16.github.io/"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#functional-analysis-banach-duality" id="toc-functional-analysis-banach-duality" class="nav-link active" data-scroll-target="#functional-analysis-banach-duality">Functional analysis (Banach duality)</a>
+  <ul>
+  <li><a href="#duality-in-banach-spaces" id="toc-duality-in-banach-spaces" class="nav-link" data-scroll-target="#duality-in-banach-spaces">Duality in Banach spaces</a></li>
+  <li><a href="#hahn-banach-theorem-and-useful-consequences" id="toc-hahn-banach-theorem-and-useful-consequences" class="nav-link" data-scroll-target="#hahn-banach-theorem-and-useful-consequences">Hahn-Banach theorem and useful consequences</a></li>
+  </ul></li>
+  <li><a href="#convex-analysis-convex-duality" id="toc-convex-analysis-convex-duality" class="nav-link" data-scroll-target="#convex-analysis-convex-duality">Convex analysis (convex duality)</a>
+  <ul>
+  <li><a href="#convex-conjugate" id="toc-convex-conjugate" class="nav-link" data-scroll-target="#convex-conjugate">Convex conjugate</a></li>
+  <li><a href="#convex-conjugates-vssubdifferentials" id="toc-convex-conjugates-vssubdifferentials" class="nav-link" data-scroll-target="#convex-conjugates-vssubdifferentials">Convex conjugates vs.&nbsp;subdifferentials</a></li>
+  <li><a href="#convex-conjugacy-swaps-strict-convexity-for-differentiability-and-strong-convexity-for-smoothness" id="toc-convex-conjugacy-swaps-strict-convexity-for-differentiability-and-strong-convexity-for-smoothness" class="nav-link" data-scroll-target="#convex-conjugacy-swaps-strict-convexity-for-differentiability-and-strong-convexity-for-smoothness">Convex conjugacy swaps strict convexity for differentiability, and strong convexity for smoothness</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A functional and convex analysis cheat sheet</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">math</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Guillaume Wang </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">August 8, 2021</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>Another post that was prepared a while ago and “snoozed” until now… It is part of a planned series of posts on linear models and regularization, and a tinge of optimization.</p>
+</blockquote>
+<p>Among the topics that I’ve been interested in during the last few months, many required some knowledge of convex analysis: regularization in linear models, primal-dual views on optimization, representer theorems in reproducing kernel Banach spaces... Moreover the finite-dimensional setting doesn’t suffice, a more abstract point of view is necessary or at least useful; namely Banach spaces seem to be the appropriate level of abstraction for those topics.</p>
+<p>In this document I compile some relevant functional and convex analysis background, in the form of a cheat sheet. It is not at all meant to be exhaustive, I only included basic facts and tricks that I found interesting. I may add to it in the future.</p>
+<p>Proofs and appendices can be found in the <a href="https://guillaumew16.github.io/assets/pdf/func_convex_analysis_cheatsheet.pdf">LaTeX version</a> of this document.</p>
+<section id="functional-analysis-banach-duality" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="functional-analysis-banach-duality">Functional analysis (Banach duality)</h2>
+<p>Beyond finite dimension, Banach spaces are a simple and natural level of abstraction for discussing convex analysis. This section is mostly extracted from the appendix of my <a href="https://guillaumew16.github.io/assets/pdf/Master_s_thesis_report-final.pdf">Master’s thesis</a>.</p>
+<div class="definition legacy-statement">
+<p><strong>Definition (Banach space).</strong> A metric space <span class="math inline">\((E,d)\)</span> is called <em>complete</em> if all Cauchy sequences <span class="math inline">\((u_n)_n \in E^\mathbb{N}\)</span> converge in <span class="math inline">\(E\)</span>.</p>
+<p>A <em>Banach space</em> <span class="math inline">\((E, \left\lVert \cdot \right\rVert_E)\)</span> is a vector space equipped with a norm for which it is a complete space.</p>
+<p>A <em>Hilbert space</em> <span class="math inline">\((H, \left\langle \cdot, \cdot \right\rangle_H)\)</span> is a vector space equipped with an inner product that is complete for the induced norm <span class="math inline">\(\left\lVert x \right\rVert_H^2 = \left\langle x, x \right\rangle_H\)</span>.</p>
+<p>The unit ball of a normed space <span class="math inline">\((E, \left\lVert \cdot \right\rVert_E)\)</span> is denoted <span class="math inline">\(B^{(E)} = B^{(E)}_{0,1} := \left\lbrace x \in E;~ \left\lVert x \right\rVert_E \leq 1 \right\rbrace\)</span>.</p>
+<p>A continuous linear mapping <span class="math inline">\(T: E \to F\)</span> between Banach spaces is called a <em>bounded operator</em>, and its <em>operator norm</em> is the finite quantity <span class="math inline">\({\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert T \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert} = {\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert T \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert}_{E \to F} := \sup_{\left\lVert x \right\rVert_E \leq 1} \left\lVert T x \right\rVert_F\)</span>. The set of bounded operators from <span class="math inline">\(E\)</span> to <span class="math inline">\(F\)</span> equipped with the operator norm <span class="math inline">\((\mathcal{L}_b(E,F), {\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert \cdot \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert})\)</span> is itself a Banach space.</p>
+<p>A bounded operator <span class="math inline">\(T: E \to F\)</span> is called <em>compact</em> if it sends the unit ball into a relatively compact set, i.e <span class="math inline">\(T(B^{(E)})\)</span> is a relatively compact set of <span class="math inline">\(F\)</span>, i.e <span class="math inline">\(\overline{T(B^{(E)}})\)</span> is compact where <span class="math inline">\(\overline{\,\cdot\,}\)</span> denotes closure w.r.t the norm of <span class="math inline">\(F\)</span>.</p>
+</div>
+<section id="duality-in-banach-spaces" class="level3">
+<h3 class="anchored" data-anchor-id="duality-in-banach-spaces">Duality in Banach spaces</h3>
+<div class="definition legacy-statement">
+<p><strong>Definition (dual space).</strong> The <em>(topological) dual</em> of a Banach space <span class="math inline">\(E\)</span> is the space of bounded linear forms <span class="math inline">\(E' = \mathcal{L}_b(E, \mathbb{R})\)</span>. It is equipped with the norm <span class="math inline">\(\left\lVert X \right\rVert_{E'} := \sup_{\left\lVert x \right\rVert_E \leq 1} \left\lvert X(x) \right\rvert\)</span>. <span class="math inline">\(E'\)</span> is itself a Banach space.</p>
+<p>The <em>duality bracket</em> of <span class="math inline">\(E\)</span> is the bilinear operator <span class="math inline">\(\left\langle \cdot, \cdot \right\rangle_E: E \times E' \to \mathbb{R}\)</span> defined by <span class="math inline">\(\left\langle x, X \right\rangle_E = X(x)\)</span>.</p>
+<p>The <em>bidual</em> of <span class="math inline">\(E\)</span> is the space <span class="math inline">\(E'' = (E')'\)</span>. <span class="math inline">\(E\)</span> can be embedded into <span class="math inline">\(E''\)</span> by <span class="math inline">\(x \mapsto x''\)</span>, where <span class="math inline">\(x''\)</span> is defined by: <span class="math inline">\(\forall X \in E',~ \left\langle X, x'' \right\rangle_{E'} = \left\langle x, X \right\rangle_E = X(x)\)</span>. It is not hard to show (using existence of norming functionals, see below) that this embedding is isometric i.e <span class="math inline">\(\left\lVert x \right\rVert_{(E')'} = \left\lVert x \right\rVert_E\)</span>.</p>
+<p><span class="math inline">\(E\)</span> is called a <em>reflexive</em> Banach space if the converse holds, i.e if any element of the bidual can also be seen as an element of the primal, i.e if <span class="math inline">\(E'' \simeq E\)</span>.</p>
+</div>
+<p>In this section, elements of the primal space will typically be denoted by lowercase letters e.g <span class="math inline">\(x \in E, y \in F\)</span>, and elements of the dual by uppercase letters e.g <span class="math inline">\(X \in E', Y \in F'\)</span>.</p>
+<div class="legacy-remark legacy-statement">
+<p><em>Remark (bra-ket).</em> The duality bracket is very similar to the physicists’ bra-ket notation; except that here the primal is on the left and the dual is on the right, instead of the opposite.</p>
+<p>When <span class="math inline">\(E\)</span> is reflexive, then all the shorthands from the bra-ket notation can be used. That is, a dual element <span class="math inline">\(X\)</span> can be denoted without ambiguity as <span class="math inline">\(\left\langle \cdot, X \right\rangle_E\)</span>&nbsp;, and a primal element <span class="math inline">\(x = x''\)</span> as <span class="math inline">\(\left\langle x, \cdot \right\rangle_E\)</span>&nbsp;. Moreover, for a bounded operator <span class="math inline">\(T: E \to F\)</span>, we can write without ambiguity <span class="math inline">\(\left\langle Tx, Y \right\rangle_F = \left\langle x| T |Y \right\rangle\)</span>&nbsp;. However since there are many interesting Banach spaces that are not reflexive, we will not use such shorthands.</p>
+</div>
+</section>
+<section id="hahn-banach-theorem-and-useful-consequences" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="hahn-banach-theorem-and-useful-consequences">Hahn-Banach theorem and useful consequences</h3>
+<div class="theorem legacy-statement">
+<p><strong>Theorem (Hahn-Banach).</strong> Let <span class="math inline">\(\underline{E}\)</span> be a linear subspace of a normed vector space <span class="math inline">\((E, \left\lVert \cdot \right\rVert)\)</span> and let <span class="math inline">\(f: \underline{E}\to \mathbb{R}\)</span> be a bounded linear form on <span class="math inline">\((\underline{E}, \left\lVert \cdot \right\rVert)\)</span>.</p>
+<p>Then there exists <span class="math inline">\(g: E \to \mathbb{R}\)</span> a bounded linear form on all of <span class="math inline">\(E\)</span>, such that</p>
+<ul>
+<li><p><span class="math inline">\(g\)</span> is an extension of <span class="math inline">\(f\)</span>: <span class="math inline">\(\left.g\right|_{\underline{E}} = f\)</span>;</p></li>
+<li><p>The extension “comes to no cost” in operator norm: <span class="math inline">\({\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert g \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert} = {\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert f \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert}\)</span>.</p></li>
+</ul>
+<p>(Here the operator norms are with respect to their respective domains: <span class="math inline">\({\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert f \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert} = \sup_{x \in \underline{E}; \left\lVert x \right\rVert \leq 1} \left\lvert f(x) \right\rvert\)</span>, <span class="math inline">\({\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert g \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert} = \sup_{x \in E; \left\lVert x \right\rVert \leq 1} \left\lvert g(x) \right\rvert\)</span>.)</p>
+</div>
+<p>As one of the many important consequences of that theorem, we have the existence of norming functionals.</p>
+<div class="definition legacy-statement">
+<p><strong>Definition (norming functional).</strong> Let <span class="math inline">\(E\)</span> be a Banach space.</p>
+<p>For all <span class="math inline">\(x \in E \setminus \{0_E\}\)</span>, there exists <span class="math inline">\(X \in E'\)</span> such that <span class="math inline">\(X(x) = \left\langle x, X \right\rangle_E = \left\lVert x \right\rVert_E\)</span> and <span class="math inline">\(\left\lVert X \right\rVert_{E'} = 1\)</span>. <span class="math inline">\(X\)</span> is then called a <em>norming functional</em> of <span class="math inline">\(x\)</span>.</p>
+<p>By convention, any <span class="math inline">\(X \in B^{(E')}\)</span> will be called a norming functional of <span class="math inline">\(0_E\)</span>.</p>
+</div>
+<p>Importantly, the norming functional <span class="math inline">\(X\)</span> is not unique in general, and there is no generic way to construct it – the proof is not constructive. <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> (This stands in contrast with the case of Hilbert spaces, where the norming functional is unique and given by the Riesz representation theorem.)</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Or rather, to the pure functional analyst there is no satisfying way to construct a norming functional, but to the convex analyst there is... See below.</p></div></div><div class="proposition legacy-statement">
+<p><strong>Proposition.</strong> The primal <span class="math inline">\(E\)</span> injects isometrically into the bidual <span class="math inline">\(E''\)</span>. Namely, <span class="math inline">\(x \in E\)</span> is canonically associated to <span class="math inline">\(x'' \in E''\)</span> defined by <span class="math inline">\(\forall X \in E', \left\langle X, x'' \right\rangle_{E'} = \left\langle x, X \right\rangle_E\)</span>.</p>
+</div>
+<p>Another important consequence of the Hahn-Banach theorem is the following density criterion.</p>
+<div class="legacy-lemma legacy-statement">
+<p><strong>Lemma (Hahn-Banach density criterion).</strong> Let <span class="math inline">\(E\)</span> be a Banach space. Let <span class="math inline">\(\underline{E}\)</span> be any subspace and <span class="math inline">\(A\)</span> any subset.</p>
+<p><span class="math inline">\(\begin{aligned} \underline{E}\text{ is dense in } E &amp;&amp; \iff &amp;&amp; \underline{E}^\perp := \left\lbrace X \in E';~ \forall x \in \underline{E}, \left\langle x, X \right\rangle_E = 0 \right\rbrace = \{ 0_{E'} \} \\ \mathop{\mathrm{span}}(A) \text{ is dense in } E &amp;&amp; \iff &amp;&amp; A^\perp := \left\lbrace X \in E';~ \forall a \in A, \left\langle a, X \right\rangle_E = 0 \right\rbrace = \{ 0_{E'} \} \end{aligned}\)</span></p>
+</div>
+<p>The set <span class="math inline">\(A^\perp\)</span> is called the <em>annihilator</em> of <span class="math inline">\(A\)</span>. Note that <span class="math inline">\(A^\perp = (\mathop{\mathrm{span}}(A))^\perp\)</span>. In the case where <span class="math inline">\(E\)</span> is a Euclidean space, <span class="math inline">\(A^\perp\)</span> is just (up to isometry) the orthogonal complement of <span class="math inline">\(\mathop{\mathrm{span}}(A)\)</span>.</p>
+</section>
+</section>
+<section id="convex-analysis-convex-duality" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="convex-analysis-convex-duality">Convex analysis (convex duality)</h2>
+<p>For the rest of this subsection, fix a Banach space <span class="math inline">\(E\)</span>.</p>
+<div class="definition legacy-statement">
+<p><strong>Definition.</strong> A function <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span> is called <em>convex</em> if</p>
+<p><span class="math display">\[
+\forall x, y \in E, \forall t \in [0,1],~ f \left( tx + (1-t) y \right) \leq t f(x) + (1-t) f(y).
+\]</span></p>
+<p>For any convex <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span>,</p>
+<ul>
+<li><p>The <em>domain</em> of <span class="math inline">\(f\)</span> is the convex set <span class="math inline">\(\mathop{\mathrm{dom}}(f) = \left\lbrace x \in E; f(x) &lt; \infty \right\rbrace\)</span>. <span class="math inline">\(f\)</span> is called <em>proper</em> if <span class="math inline">\(\mathop{\mathrm{dom}}(f) \neq \varnothing\)</span>.</p></li>
+<li><p><span class="math inline">\(f\)</span> is called <em>lower-semicontinuous</em> (l.s.c) if its sub-level sets are closed, i.e for each <span class="math inline">\(c \in \mathbb{R}\)</span>, <span class="math inline">\(\left\lbrace x \in E; f(x) &gt; c \right\rbrace\)</span> is an open set.</p></li>
+</ul>
+<p>Denote <span class="math inline">\(\Gamma(E)\)</span> the set of proper l.s.c convex functions over <span class="math inline">\(E\)</span>.</p>
+</div>
+<div class="definition legacy-statement">
+<p><strong>Definition.</strong> For any proper convex function <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span>,</p>
+<ul>
+<li><p>The <em>subdifferential</em> of <span class="math inline">\(f\)</span> at a point <span class="math inline">\(x_0 \in E\)</span> is the set</p>
+<p><span class="math display">\[\partial f(x_0) = \left\lbrace
+                X \in E'; \forall x \in E, f(x) \geq f(x_0) + \left\langle x-x_0, X \right\rangle_E
+            \right\rbrace.\]</span></p>
+<p><span class="math inline">\(f\)</span> is called <em>subdifferentiable</em> at <span class="math inline">\(x_0\)</span> if <span class="math inline">\(\partial f(x_0) \neq \varnothing\)</span>. Note that <span class="math inline">\(f\)</span> can be subdifferentiable at <span class="math inline">\(x_0\)</span> only if <span class="math inline">\(x_0 \in \mathop{\mathrm{dom}}(f)\)</span>.</p></li>
+<li><p><span class="math inline">\(f\)</span> is called <em>differentiable</em> at <span class="math inline">\(x_0\)</span> if <span class="math inline">\(\partial f(x_0)\)</span> is a singleton. Its unique element is then called the <em>differential</em> of <span class="math inline">\(f\)</span> at <span class="math inline">\(x_0\)</span> and denoted <span class="math inline">\(D f(x_0)\)</span> or <span class="math inline">\(\nabla f(x_0)\)</span>.</p></li>
+</ul>
+</div>
+<p>Note that the definitions of “subdifferential” and “differential” above look different from the usual ones, since they only apply to convex functions. It can be shown that our definitions are compatible with the usual ones from real analysis. <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;In other words, in this document we are only concerned with content covered in Rockafellar’s 1970 book <a href="#ref-rockafellar-convex-analysis"><em>Convex Analysis</em></a>, whereas in other contexts <a href="#ref-rockafellar-wets-variational-analysis"><em>Variational Analysis</em></a> by Rockafellar and Wets (1998) may be a better reference.</p></div></div><div class="proposition legacy-statement">
+<p><strong>Proposition.</strong> For any proper l.s.c function <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span> such that <span class="math inline">\(\mathop{\mathrm{dom}}(f)\)</span> is open,</p>
+<ul>
+<li><p><span class="math inline">\(f\)</span> is convex iff <span class="math inline">\(\mathop{\mathrm{dom}}(f)\)</span> is convex and <span class="math inline">\(\partial f(x_0) \neq \varnothing\)</span> for all <span class="math inline">\(x_0 \in \mathop{\mathrm{dom}}(f)\)</span>.</p></li>
+<li><p>If <span class="math inline">\(f\)</span> is convex, then it is differentiable at <span class="math inline">\(x_0\)</span> (in the usual real-analytic sense) iff <span class="math inline">\(\partial f(x_0)\)</span> is a singleton, and the differential of <span class="math inline">\(f\)</span> at <span class="math inline">\(x_0\)</span> (in the usual real-analytic sense) is then <span class="math inline">\(D f(x_0)\)</span>.</p></li>
+</ul>
+</div>
+<section id="convex-conjugate" class="level3">
+<h3 class="anchored" data-anchor-id="convex-conjugate">Convex conjugate</h3>
+<div class="definition legacy-statement">
+<p><strong>Definition.</strong> For any proper function <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span>, the <em>convex conjugate</em> of <span class="math inline">\(f\)</span> (a.k.a Fenchel-Legendre a.k.a Legendre-Fenchel a.k.a Fenchel a.k.a Legendre transform) is the function</p>
+<p><span class="math inline">\(f^*: \left[ E' \to \mathbb{R}\cup \{+\infty\}, X \mapsto \sup_{x \in E} \left\langle x, X \right\rangle_E - f(x) \right].\)</span></p>
+</div>
+<div class="proposition legacy-statement">
+<p><strong>Proposition (Fenchel-Moreau theorem).</strong> For any proper function <span class="math inline">\(f\)</span>, <span class="math inline">\(f^*\)</span> is a proper l.s.c convex function.</p>
+<p>A function <span class="math inline">\(f\)</span> is a proper l.s.c convex function iff <span class="math inline">\(f^{**} = f\)</span>.</p>
+</div>
+<p>For any proper function <span class="math inline">\(f\)</span>, <span class="math inline">\(f^{**}\)</span> is the tightest convex relaxation of <span class="math inline">\(f\)</span>, in the sense that the epigraph of <span class="math inline">\(f^{**}\)</span> is the convex hull of the epigraph of <span class="math inline">\(f\)</span>. This is easy to visualize for functions over the real line.</p>
+<div class="legacy-remark legacy-statement">
+<p><em>Remark.</em> In the proposition above, <span class="math inline">\(f^{**}\)</span> is understood as a mapping from <span class="math inline">\(E\)</span> to <span class="math inline">\(\mathbb{R}\)</span>. Looking at the definitions, it would be more natural to view <span class="math inline">\(f^{**}\)</span> as a mapping from <span class="math inline">\(E''\)</span> to <span class="math inline">\(\mathbb{R}\)</span> instead, which would be more general since <span class="math inline">\(E\)</span> injects isometrically into <span class="math inline">\(E''\)</span>. However in convex analysis we typically don’t care about what happens outside of <span class="math inline">\(E\)</span>.</p>
+<p>More precisely: to be completely general and consistent with notation, we could define <span class="math inline">\(f^{**} = (f^*)^*\)</span> over <span class="math inline">\(E''\)</span> by <span class="math inline">\(\forall z \in E'',~ f^{**}(z) = \sup_{X \in E'} \left\langle X, z \right\rangle_{E'} - f^*(X).\)</span></p>
+<p>Since <span class="math inline">\(\left\langle X, x'' \right\rangle_{E'} = \left\langle x, X \right\rangle_E\)</span> (where <span class="math inline">\(\left[ E \to E'', x \mapsto x'' \right]\)</span> denotes the canonical injection), the restriction of <span class="math inline">\(f^{**}\)</span> to <span class="math inline">\(E\)</span> is then – and this equation is typically taken as the definition of <span class="math inline">\(f^{**}\)</span>:</p>
+<p><span class="math inline">\(\forall x \in E,~ f^{**}(x) = \sup_{X \in E'} \left\langle x, X \right\rangle_E - f^*(X).\)</span></p>
+</div>
+<p>In the context of convex analysis it is common to denote adjoint/conjugate/dual objects with a superscript "<span class="math inline">\(*\)</span>". In other contexts that symbol connotes involution, which may be misleading. However for convex analysis there is not much risk of mistake, precisely because of the previous remark: we only ever care about what happens in <span class="math inline">\(E\)</span> and <span class="math inline">\(E'\)</span>, never about the bidual space <span class="math inline">\(E''\)</span>. In particular, even if <span class="math inline">\(f\)</span> is not a proper l.s.c function, we may always write <span class="math inline">\((f^{**})^* = f^*\)</span>.</p>
+<p>Accordingly, <strong>from here on we will follow the common practice and use <span class="math inline">\(x^*\)</span> (instead of <span class="math inline">\(X\)</span>) to denote a generic element of <span class="math inline">\(E'\)</span>.</strong></p>
+<p>Many of the useful properties of convex conjugates can be found on the relevant <a href="https://en.wikipedia.org/w/index.php?title=Convex_conjugate&amp;oldid=1007941296">wikipedia page</a>, so I won’t list those here again.</p>
+</section>
+<section id="convex-conjugates-vssubdifferentials" class="level3">
+<h3 class="anchored" data-anchor-id="convex-conjugates-vssubdifferentials">Convex conjugates vs.&nbsp;subdifferentials</h3>
+<div class="proposition legacy-statement">
+<p><strong>Proposition (Fenchel-Young inequality).</strong> Let <span class="math inline">\(f \in \Gamma(E)\)</span>. By definition of the convex conjugate, we have Fenchel-Young’s inequality:</p>
+<p><span class="math display">\[\forall x \in E, \forall x^* \in E',~
+        f(x) + f^*(x^*) \geq \left\langle x, x^* \right\rangle_E.\]</span></p>
+<p>For <span class="math inline">\(x \in E\)</span> and <span class="math inline">\(x^* \in E'\)</span>,</p>
+<ul>
+<li><p><span class="math inline">\(x^* \in \partial f(x)\)</span> iff <span class="math inline">\(x^*\)</span> saturates Fenchel-Young’s inequality, iff <span class="math inline">\(x^*\)</span> achieves the sup in the definition of <span class="math inline">\(f(x) = f^{**}(x) = \sup_{x^* \in E'} \left\langle x, x^* \right\rangle_E - f^*(x^*)\)</span>.</p></li>
+<li><p><span class="math inline">\(x \in \partial f^*(x^*)\)</span> iff <span class="math inline">\(x\)</span> saturates Fenchel-Young’s inequality, iff <span class="math inline">\(x\)</span> achieves the sup in the definition of <span class="math inline">\(f^*(x^*) = \sup_{x \in E} \left\langle x, x^* \right\rangle_E - f(x)\)</span>.</p></li>
+<li><p><span class="math inline">\(x^* \in \partial f(x)\)</span> iff <span class="math inline">\(x \in \partial f^*(x^*)\)</span>.</p></li>
+</ul>
+</div>
+<div class="legacy-remark legacy-statement">
+<p><em>Remark (subdifferentials as correspondence).</em> Up to an additive constant, <span class="math inline">\(f \in \Gamma(E)\)</span> is characterized by the binary relation <span class="math inline">\(\mathcal{R}\)</span> given by</p>
+<p><span class="math display">\[
+x \mathcal{R}x^* \iff f(x) + f^*(x^*) = \left\langle x, x^* \right\rangle_E.
+\]</span></p>
+<p>See <a href="#ref-rockafellar-maximal-monotonicity">Rockafellar, Theorem B</a> for the Banach-space result and <a href="#ref-rockafellar-convex-analysis"><em>Convex Analysis</em>, Theorem 24.9</a> for the finite-dimensional version.</p>
+</div>
+<div class="proposition legacy-statement">
+<p><strong>Proposition (norming functionals as subdifferentials).</strong> The norm <span class="math inline">\(\left\lVert \cdot \right\rVert_E\)</span> is a proper continuous convex function by definition.</p>
+<p>For any <span class="math inline">\(x \in E\)</span>, <span class="math inline">\(x^* \in E'\)</span> is a norming functional for <span class="math inline">\(x\)</span> iff <span class="math inline">\(x^* \in \partial \left\lVert \cdot \right\rVert_E(x)\)</span>. In symbols,</p>
+<p><span class="math display">\[
+x^* \in \partial \left\lVert \cdot \right\rVert_E(x)
+\iff
+\begin{cases}
+    \left\lVert x^* \right\rVert_{E'} = 1 \\
+    \left\langle x, x^* \right\rangle = \left\lVert x \right\rVert_E
+\end{cases}
+\]</span></p>
+<p>In particular, <span class="math inline">\(\left\lVert \cdot \right\rVert_E\)</span> is differentiable at <span class="math inline">\(x\)</span> iff <span class="math inline">\(\partial \left\lVert \cdot \right\rVert_E(x)\)</span> is a singleton, iff <span class="math inline">\(x\)</span> has a unique norming functional. If <span class="math inline">\(\left\lVert \cdot \right\rVert_E\)</span> is differentiable everywhere, then the mapping <span class="math inline">\(\left[ x \mapsto \nabla \left\lVert \cdot \right\rVert_E(x) \right]\)</span> is well-defined and is called the <em>duality mapping</em>.</p>
+</div>
+<p>Thus, to the convex analyst, norming functionals are not a magical byproduct of the Hahn-Banach theorem, but simply a subgradient of the norm.</p>
+</section>
+<section id="convex-conjugacy-swaps-strict-convexity-for-differentiability-and-strong-convexity-for-smoothness" class="level3">
+<h3 class="anchored" data-anchor-id="convex-conjugacy-swaps-strict-convexity-for-differentiability-and-strong-convexity-for-smoothness">Convex conjugacy swaps strict convexity for differentiability, and strong convexity for smoothness</h3>
+<div class="definition legacy-statement">
+<p><strong>Definition.</strong> Let <span class="math inline">\(f \in \Gamma(E)\)</span> and let <span class="math inline">\(\mu&gt;0\)</span>, <span class="math inline">\(L&gt;0\)</span>.</p>
+<p><span class="math inline">\(f\)</span> is <em>strictly convex</em> if for all <span class="math inline">\(x_0 \in \mathop{\mathrm{dom}}(f)\)</span>, there exists <span class="math inline">\(g \in \partial f(x_0)\)</span> such that the strict inequalities hold:</p>
+<p><span class="math display">\[\forall x \in E \setminus \{x_0\},~ f(x) &gt; f(x_0) + \left\langle x-x_0, g \right\rangle_E.\]</span></p>
+<p><span class="math inline">\(f\)</span> is <a href="#ref-zhou-strong-convexity"><em><span class="math inline">\(\mu\)</span>-strongly convex</em></a> if for all <span class="math inline">\(x_0 \in \mathop{\mathrm{dom}}(f)\)</span>, there exists <span class="math inline">\(g \in \partial f(x_0)\)</span> such that</p>
+<p><span class="math display">\[\forall x \in E,~ f(x) \geq f(x_0) + \left\langle x-x_0, g \right\rangle_E + \frac{\mu}{2} \left\lVert x-x_0 \right\rVert_E^2.\]</span></p>
+<p><span class="math inline">\(f\)</span> is differentiable everywhere if it is differentiable at each point of its domain, that is, if for all <span class="math inline">\(x_0 \in \mathop{\mathrm{dom}}(f)\)</span>, there exists <em>a unique</em> <span class="math inline">\(g \in E'\)</span> such that</p>
+<p><span class="math display">\[\forall x \in E,~ f(x) \leq f(x_0) + \left\langle x-x_0, g \right\rangle_E.\]</span></p>
+<p><span class="math inline">\(f\)</span> is <em><span class="math inline">\(L\)</span>-smooth</em> if for all <span class="math inline">\(x_0 \in \mathop{\mathrm{dom}}(f)\)</span>, there exists <span class="math inline">\(g \in \partial f(x_0)\)</span> such that</p>
+<p><span class="math display">\[\forall x \in E,~ f(x) \leq f(x_0) + \left\langle x-x_0, g \right\rangle_E + \frac{L}{2} \left\lVert x-x_0 \right\rVert_E^2.\]</span></p>
+<p>Note that <span class="math inline">\(\mu\)</span>-strong convexity implies strict convexity, and that <span class="math inline">\(L\)</span>-smoothness implies differentiability everywhere.</p>
+</div>
+<div class="proposition legacy-statement">
+<p><strong>Proposition.</strong> Let <span class="math inline">\(f \in \Gamma(E)\)</span>.</p>
+<p><span class="math inline">\(f\)</span> is strictly convex iff <span class="math inline">\(f^*\)</span> is differentiable.</p>
+<p><span class="math inline">\(f\)</span> is <span class="math inline">\(\mu\)</span>-strongly convex iff <span class="math inline">\(f^*\)</span> is <span class="math inline">\(1/\mu\)</span>-smooth (<a href="#ref-kakade-shalev-shwartz-tewari">Kakade, Shalev-Shwartz, and Tewari, 2009, Theorem 6</a>).</p>
+</div>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>R. Tyrrell Rockafellar (1970). <a href="https://msp.org/pjm/1970/33-1/pjm-v33-n1-p19-p.pdf" id="ref-rockafellar-maximal-monotonicity">On the maximal monotonicity of subdifferential mappings</a>. <em>Pacific Journal of Mathematics</em> 33(1), pp.&nbsp;209–216.</li>
+<li>R. Tyrrell Rockafellar (1970). <a href="https://press.princeton.edu/books/paperback/9780691015866/convex-analysis" id="ref-rockafellar-convex-analysis"><em>Convex Analysis</em></a>. Princeton University Press.</li>
+<li>Xingyu Zhou. <a href="https://xingyuzhou.org/blog/notes/strong-convexity" id="ref-zhou-strong-convexity">Strong convexity</a>.</li>
+<li>Sham M. Kakade, Shai Shalev-Shwartz, and Ambuj Tewari (2009). <a href="https://home.ttic.edu/~shai/papers/KakadeShalevTewari09.pdf" id="ref-kakade-shalev-shwartz-tewari">On the duality of strong convexity and strong smoothness: Learning applications and matrix regularization</a>.</li>
+<li>R. Tyrrell Rockafellar and Roger J-B Wets (1998). <a href="https://link.springer.com/book/10.1007/978-3-642-02431-3" id="ref-rockafellar-wets-variational-analysis"><em>Variational Analysis</em></a>. Springer.</li>
+</ul>
+
+
+</section>
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/guillaumew16\.github\.io\/blog\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Guillaume Wang">
+<meta name="dcterms.date" content="2021-12-15">
+
+<title>Regularized linear models and the Fenchel-Rockafellar duality theorem (III): Classification with the exponential loss – Guillaume Wang’s blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Keep wide equations within the article column. */
+.post-frdt-exp-classif .math.display { display: block; overflow-x: auto; padding: .2em 0; }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed post-frdt-exp-classif quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Guillaume Wang’s blog</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://guillaumew16.github.io/"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#derivation-of-the-two-variants-of-gradient-step" id="toc-derivation-of-the-two-variants-of-gradient-step" class="nav-link active" data-scroll-target="#derivation-of-the-two-variants-of-gradient-step">Derivation of the two variants of gradient step</a>
+  <ul>
+  <li><a href="#the-dual-accelerated-method" id="toc-the-dual-accelerated-method" class="nav-link" data-scroll-target="#the-dual-accelerated-method">The dual accelerated method.</a></li>
+  </ul></li>
+  <li><a href="#beyond-ell_2-algorithms-for-ell_1-regularized-classification-and-acceleration" id="toc-beyond-ell_2-algorithms-for-ell_1-regularized-classification-and-acceleration" class="nav-link" data-scroll-target="#beyond-ell_2-algorithms-for-ell_1-regularized-classification-and-acceleration">Beyond <span class="math inline">\(\ell_2\)</span>: algorithms for <span class="math inline">\(\ell_1\)</span>-regularized classification, and acceleration</a>
+  <ul>
+  <li><a href="#fista-for-ell_1-penalized-classification" id="toc-fista-for-ell_1-penalized-classification" class="nav-link" data-scroll-target="#fista-for-ell_1-penalized-classification">(F)ISTA for <span class="math inline">\(\ell_1\)</span>-penalized classification</a>
+  <ul class="collapse">
+  <li><a href="#primal-acceleration-fista" id="toc-primal-acceleration-fista" class="nav-link" data-scroll-target="#primal-acceleration-fista">Primal acceleration: FISTA.</a></li>
+  </ul></li>
+  <li><a href="#adaboost-for-implicit-ell_1-regularized-classification" id="toc-adaboost-for-implicit-ell_1-regularized-classification" class="nav-link" data-scroll-target="#adaboost-for-implicit-ell_1-regularized-classification">AdaBoost for implicit <span class="math inline">\(\ell_1\)</span>-regularized classification</a>
+  <ul class="collapse">
+  <li><a href="#dually-accelerated-adaboost" id="toc-dually-accelerated-adaboost" class="nav-link" data-scroll-target="#dually-accelerated-adaboost">Dually accelerated AdaBoost</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Regularized linear models and the Fenchel-Rockafellar duality theorem (III): Classification with the exponential loss</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">math</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Guillaume Wang </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 15, 2021</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>This is the third of a series of posts on optimization of regularized linear models through the lens of duality. See the first one <a href="../2021/FRDT_generalities.html">here</a> and the second one <a href="../2021/FRDT_zoo_primal_dual.html">here</a>.</p>
+</blockquote>
+<p>We will continue with the notation from last times, in particular:</p>
+<ul>
+<li><p>the primal problem is</p>
+<p><span class="math display">\[\label{eq:FRDT_primal} \tag{P}
+  \min_{w \in \mathcal{W}} \Psi(w) + \mathcal{L}(V w) =: P(w)
+  \]</span></p></li>
+<li><p>the dual problem is</p>
+<p><span class="math display">\[\label{eq:FRDT_dual} \tag{D}
+  \max_{a \in \mathcal{Y}^*} - \Psi^*(-V^* a) - \mathcal{L}^*(a) =: D(a).
+  \]</span></p></li>
+</ul>
+<p>In a series of recent works, Ziwei Ji and Matus Telgarsky studied the optimization of linear models for classification with the exponential loss (and exponential-like losses), making use of duality arguments <a href="#ref-ji-srebro-telgarsky">(Ji, Srebro and Telgarsky, 2021)</a>. Personally I found their derivations a bit heavy on duality black magic, so I spent a bit of time to understand what was going on. Unsurprisingly, their notion of dual variable is exactly the same as the variable <span class="math inline">\(a\)</span> of the dual problem <span class="math inline">\(\eqref{eq:FRDT_dual}\)</span>. But it actually took me a while to realize that, for a relatively subtle reason.</p>
+<p>In this section, we adopt some of the notation from Ziwei Ji and Matus Telgarsky’s papers, on top of the generic ones already used so far.</p>
+<ul>
+<li><p>Let <span class="math inline">\(\ell(u) = \exp(u)\)</span> be the exponential loss.</p></li>
+<li><p>We may assume WLOG that <span class="math inline">\(y^{\text{tgt}}_i = -1\)</span> for all <span class="math inline">\(i\)</span>, since we may transform the dataset <span class="math inline">\((\phi(x_i), y^{\text{tgt}}_i)_i\)</span> into the equivalent dataset <span class="math inline">\((z_i, -1)_i\)</span> with <span class="math inline">\(z_i = -y^{\text{tgt}}_i \phi(x_i)\)</span>. So the data-fitting term <span class="math inline">\(\mathcal{L}(y) = \sum_i \ell(-y^{\text{tgt}}_i y_i)\)</span>, is simply <span class="math inline">\(\mathcal{L}(y) = \sum_i \ell(y_i)\)</span>.</p></li>
+<li><p>The (unnormalized) empirical risk of a parameter <span class="math inline">\(w\)</span> is defined as <span class="math inline">\(\mathcal{R}(w) = \sum_{i=1}^n \ell(\left\langle w, z_i \right\rangle)\)</span>.</p></li>
+</ul>
+<p>For classification tasks, it is common to consider as data-fitting term</p>
+<p><span class="math display">\[
+\mathcal{L}(y) = \sum_{i=1}^n \ell(y_i).
+\]</span></p>
+<p>A common trick when analyzing learning algorithms for classification, is that <span class="math inline">\(\ell\)</span> is a strictly increasing function so that we may use a different choice for the data-fitting term: <span class="math inline">\(\widetilde{\mathcal{L}}= (\ell^{-1}) \circ \mathcal{L}\)</span>, i.e</p>
+<p><span class="math display">\[
+\widetilde{\mathcal{L}}(y) = \ell^{-1} \left( \sum_{i=1}^n \ell(y_i) \right).
+\]</span></p>
+<p>Plus, for <span class="math inline">\(\ell = \exp\)</span>, <span class="math inline">\(\widetilde{\mathcal{L}}\)</span> is just the log-sum-exp function <span class="math inline">\(\widetilde{\mathcal{L}}(y) = \log \sum_{i=1}^n e^{y_i}\)</span>, which is convex. <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Beyond the exponential loss, the same trick can be applied for other choices of surrogate loss <span class="math inline">\(\ell\)</span>. A crucial condition for the trick is that <span class="math inline">\(\widetilde{\mathcal{L}}\)</span> must be convex; additional desirable conditions are described in Assumption 1.2 of <a href="#ref-ji-telgarsky">(Ji and Telgarsky, 2020)</a>, where they also give sufficient conditions in their Lemma 5.2.</p></div><div id="fn2"><p><sup>2</sup>&nbsp;The subtlety that confused me for a while, is that choosing <span class="math inline">\(\mathcal{L}\)</span> vs.&nbsp;<span class="math inline">\(\widetilde{\mathcal{L}}\)</span> as the data-fitting term leads to different notions of dual variable, <span class="math inline">\(a = \nabla \mathcal{L}(Vw)\)</span> vs.&nbsp;<span class="math inline">\(\tilde{a}= \nabla \widetilde{\mathcal{L}}(Vw) = (\ell^{-1})'(\mathcal{L}(Vw))~ a\)</span>. I initially only had the choice of <span class="math inline">\(\mathcal{L}\)</span> in mind, so as I stared at the derivations of <a href="#ref-ji-telgarsky">(Ji and Telgarsky, 2020)</a>, I could not understand why they considered renormalizing the stepsize by <span class="math inline">\((\ell^{-1})'(\mathcal{L}(Vw_t))\)</span> in the dual.</p></div></div><p>It turns out that those two seemingly equivalent choices lead to slightly different optimization algorithms, with significantly different convergence speeds <a href="#ref-ji-telgarsky">(Ji and Telgarsky, 2020)</a>.</p>
+<ol type="1">
+<li><p>Associated with the choice of <span class="math inline">\(\mathcal{L}\)</span> is the vanilla gradient step</p>
+<p><span class="math display">\[
+w_{t+1} = w_t - \eta_t \nabla \mathcal{R}(w).
+\]</span></p></li>
+<li><p>Associated with the choice of <span class="math inline">\(\widetilde{\mathcal{L}}\)</span> is the normalized gradient step</p>
+<p><span class="math display">\[
+w_{t+1} = w_t - \eta_t \frac{\nabla \mathcal{R}(w)}{\mathcal{R}(w)}.
+\]</span></p></li>
+</ol>
+<section id="derivation-of-the-two-variants-of-gradient-step" class="level2">
+<h2 class="anchored" data-anchor-id="derivation-of-the-two-variants-of-gradient-step">Derivation of the two variants of gradient step</h2>
+<p>Let a convex regularizer <span class="math inline">\(\Psi(w)\)</span>. Let us naively write down the update rules from <a href="../2021/FRDT_zoo_primal_dual.html#saddle-point-formulation-mix-and-match-primal-and-dual-updates">Part II</a> for the saddle-point formulation of the optimization problems <span class="math inline">\(\min_w \Psi(w) + \mathcal{L}(Vw)\)</span> and <span class="math inline">\(\min_w \Psi(w) + \widetilde{\mathcal{L}}(Vw)\)</span>. Note that:</p>
+<ul>
+<li><p>Since <span class="math inline">\(\mathcal{L}(Vw) = \mathcal{R}(w)\)</span>,</p>
+<p><span class="math display">\[
+\partial_w \mathcal{L}(Vw)
+        = V^* \partial \mathcal{L}(Vw)
+        = \nabla \mathcal{R}(w).
+\]</span></p></li>
+<li><p>Since <span class="math inline">\(\ell^{-1}(v) = \log(v)\)</span> and so <span class="math inline">\(\widetilde{\mathcal{L}}= \log \circ \mathcal{L}\)</span>,</p>
+<p><span class="math display">\[
+\partial_w \widetilde{\mathcal{L}}(Vw)
+        = V^* \partial \widetilde{\mathcal{L}}(Vw)
+        = \frac{\nabla \mathcal{R}(w)}{\mathcal{R}(w)}.
+\]</span></p></li>
+</ul>
+<p>Now consider using the scheme from <a href="../2021/FRDT_zoo_primal_dual.html#examples">Part II</a> with gradient descent steps for <span class="math inline">\(w_{t+1}\)</span> and fully-optimizing for <span class="math inline">\(a_{t+1}\)</span>. We get the update rule</p>
+<p><span class="math display">\[w_{t+1}
+    = w_t - \eta_t \left[ \partial \Psi(w_t) + V^* a_t \right]
+    = w_t - \eta_t V^* \partial \mathcal{L}(Vw) - \eta_t \partial \Psi(w_t)
+\]</span></p>
+<p>and similarly with <span class="math inline">\(\widetilde{\mathcal{L}}\)</span>. Plugging in the values of <span class="math inline">\(V^* \partial \mathcal{L}(Vw)\)</span> and <span class="math inline">\(V^* \partial \widetilde{\mathcal{L}}(Vw)\)</span>, we see that we get almost exactly the vanilla and basic gradient steps from above; the only difference is that we get an extra term <span class="math inline">\(- \eta_t \partial \Psi(w_t)\)</span>. When <span class="math inline">\(\Psi = \frac{\lambda}{2} \left\lVert \cdot \right\rVert_2^2\)</span>, a cheap heuristic for implicit regularization (i.e <span class="math inline">\(\lambda \to 0\)</span>) is to simply remove that extra term.</p>
+<p>It looks like we didn’t do anything else than write down the classical primal gradient descent steps on the unregularized losses <span class="math inline">\(\mathcal{L}(Vw)\)</span> and <span class="math inline">\(\widetilde{\mathcal{L}}(Vw)\)</span>. That is true. The advantage of invoking the dual space in this context is that it allows a finer convergence analysis than if we only stay in the primal <a href="#ref-ji-telgarsky">(Ji and Telgarsky, 2020)</a>. It also leads naturally to a dual accelerated method, discussed next, that would otherwise appear as utter magic. It might even allow to divinate yet other funky update rules, by using other choices for the dual update, or by replacing the exponential by some other surrogate loss.</p>
+<section id="the-dual-accelerated-method" class="level4">
+<h4 class="anchored" data-anchor-id="the-dual-accelerated-method">The dual accelerated method.</h4>
+<p>In <a href="#ref-ji-srebro-telgarsky">(Ji, Srebro and Telgarsky, 2021)</a>, they propose a dual-accelerated method for the same problem (Algorithm 1 of the paper). To present it would require a discussion of accelerated mirror descent, which would take us a bit far. Let us only say that their method is essentially just a variant of what we called the “fully dual approach” <a href="../2021/FRDT_zoo_primal_dual.html#duality-gap-formulation-and-fully-dual-approach-the-frank-wolfe-algorithm">last time</a>, with mirror descent replaced by a form of accelerated mirror descent.</p>
+<p>Interestingly, their new method can also be interpreted as an instance of the general mix-and-match scheme of <a href="../2021/FRDT_zoo_primal_dual.html#saddle-point-formulation-mix-and-match-primal-and-dual-updates">Part II</a>, with what seems to be an unusual form of accelerated gradient descent for <span class="math inline">\(w_{t+1}\)</span>. However this point of view is not the one they used to derive and analyze their method. I find it interesting, and pretty confusing, that a method derived by acceleration in the dual can be interpreted as a primal-dual method with acceleration in the primal.</p>
+</section>
+</section>
+<section id="beyond-ell_2-algorithms-for-ell_1-regularized-classification-and-acceleration" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="beyond-ell_2-algorithms-for-ell_1-regularized-classification-and-acceleration">Beyond <span class="math inline">\(\ell_2\)</span>: algorithms for <span class="math inline">\(\ell_1\)</span>-regularized classification, and acceleration</h2>
+<section id="fista-for-ell_1-penalized-classification" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="fista-for-ell_1-penalized-classification">(F)ISTA for <span class="math inline">\(\ell_1\)</span>-penalized classification</h3>
+<p>Consider the same optimization problem as before: <span class="math inline">\(\min_w \Psi(w) + \widetilde{\mathcal{L}}(Vw)\)</span>, this time with the choice of regularizer <span class="math inline">\(\Psi(w) = \lambda \left\lVert w \right\rVert_1\)</span>. Consider using the scheme from <a href="../2021/FRDT_zoo_primal_dual.html#saddle-point-formulation-mix-and-match-primal-and-dual-updates">Part II</a> with fully-optimizing for <span class="math inline">\(a_{t+1}\)</span> and proximal gradient descent for <span class="math inline">\(w_{t+1}\)</span>. We get the update rule</p>
+<p><span class="math display">\[
+\begin{aligned}
+    a_{t+1} &amp;= \nabla \widetilde{\mathcal{L}}(Vw_t) \\
+    w_{t+1}
+    &amp;= \mathop{\mathrm{prox}}_{\tau \Psi}(w_t - \tau V^* a_{t+1})\end{aligned}
+\]</span></p>
+<p>Since <span class="math inline">\(\Psi = \lambda \left\lVert w \right\rVert_1\)</span>, this is simply the ISTA algorithm applied to <span class="math inline">\(\widetilde{\mathcal{L}}(Vw)\)</span>. <a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;See the <a href="https://blogs.princeton.edu/imabandit/2013/04/11/orf523-ista-and-fista/">Princeton lecture notes on ISTA and FISTA</a>.</p></div></div><section id="primal-acceleration-fista" class="level4">
+<h4 class="anchored" data-anchor-id="primal-acceleration-fista">Primal acceleration: FISTA.</h4>
+<p>Accelerated proximal gradient descent in the primal.</p>
+<p><span class="math display">\[\begin{aligned}
+    a_{t+1} &amp;= \nabla \widetilde{\mathcal{L}}(V \overline{\gamma}_t) \\
+    w_{t+1} &amp;= \mathop{\mathrm{prox}}_{\tau \Psi} \left( \overline{\gamma}_t - \tau V^* a_{t+1} \right) \\
+    \overline{\gamma}_{t+1} &amp;= w_{t+1} + \theta (w_{t+1} - w_t)\end{aligned}
+\]</span></p>
+<p>which reduces to</p>
+<p><span class="math display">\[
+\begin{aligned}
+    w_{t+1} &amp;= \mathop{\mathrm{prox}}_{\tau \Psi} \left( \overline{\gamma}_t - \tau
+    \left.\nabla_w \widetilde{\mathcal{L}}(V w)\right|_{\overline{\gamma}_t}
+    \right) \\
+    \overline{\gamma}_{t+1} &amp;= w_{t+1} + \theta (w_{t+1} - w_t)\end{aligned}
+\]</span></p>
+<p>Notice that there is another way to accelerate, by updating <span class="math inline">\(w_{t+1}\)</span> starting from <span class="math inline">\(w_t\)</span> instead of <span class="math inline">\(\overline{\gamma}_t\)</span>:</p>
+<p><span class="math display">\[\begin{aligned}
+    a_{t+1} &amp;= \nabla \widetilde{\mathcal{L}}(V \overline{\gamma}_t) \\
+    w_{t+1} &amp;= \mathop{\mathrm{prox}}_{\tau \Psi} \left( w_t - \tau V^* a_{t+1} \right) \\
+    \overline{\gamma}_{t+1} &amp;= w_{t+1} + \theta (w_{t+1} - w_t)\end{aligned}
+\]</span></p>
+<p>which reduces to <span class="math inline">\(\begin{aligned} w_{t+1} &amp;= \mathop{\mathrm{prox}}_{\tau \Psi} \left( w_t - \tau \left.\nabla_w \widetilde{\mathcal{L}}(V w)\right|_{\overline{\gamma}_t} \right) \\ \overline{\gamma}_{t+1} &amp;= w_{t+1} + \theta (w_{t+1} - w_t)\end{aligned}\)</span></p>
+<p>This method can be viewed as the Chambolle-Pock algorithm with <span class="math inline">\(\sigma = +\infty\)</span>.</p>
+</section>
+</section>
+<section id="adaboost-for-implicit-ell_1-regularized-classification" class="level3 page-columns page-full">
+<h3 class="anchored" data-anchor-id="adaboost-for-implicit-ell_1-regularized-classification">AdaBoost for implicit <span class="math inline">\(\ell_1\)</span>-regularized classification</h3>
+<p>It is well-known that AdaBoost results in <span class="math inline">\(\ell_1\)</span>-margin maximization <a href="#ref-chinot-et-al">(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)</a>. In this paragraph, we heuristically recover that fact, by interpreting AdaBoost as (almost) an instance of an algorithm previously derived in the framework of FRDT.</p>
+<p>We consider AdaBoost as stated in Algorithm 1 of <a href="#ref-chinot-et-al">(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)</a>. <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> With our notation, one can check that the algorithm can be formulated as:</p>
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;Our discussion extends immediately to a number of variants of AdaBoost: logistic instead of exponential loss, and various choices of adaptive stepsize (see the paragraph just below Algorithm 1 in <a href="#ref-chinot-et-al">(Chinot, Kuchelmeister, Löffler and van de Geer, 2021)</a>).</p></div></div><p><span class="math display">\[\begin{aligned}
+    w_0 &amp;= 0 \\
+    a_t &amp;= \nabla \widetilde{\mathcal{L}}(V w_t) \\
+    u_t &amp;= \left\lVert V^* a_t \right\rVert_\infty \partial \left\lVert \cdot \right\rVert_\infty(-V^* a_t)
+    = \partial \frac{1}{2} \left\lVert \cdot \right\rVert_\infty^2 (-V^* a_t)
+    = \partial \left( \frac{1}{2} \left\lVert \cdot \right\rVert_1^2 \right)^* (-V^* a_t) \\
+    w_{t+1} &amp;= w_t + \eta u_t\end{aligned}
+\]</span></p>
+<p>Denote <span class="math inline">\(\varphi: \left[ \mathbb{R}\to \mathbb{R}, x \mapsto \frac{x^2}{2} \right]\)</span> and <span class="math inline">\(\psi(w) = \varphi(\left\lVert w \right\rVert_1)\)</span>. In the above algorithm, the equation for <span class="math inline">\(u_t\)</span> can be written as <span class="math inline">\(u_t = \partial \psi^*(-V^* a_t)\)</span>, and more generally we have that for even and convex <span class="math inline">\(\varphi\)</span> <a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn5"><p><sup>5</sup>&nbsp;See Example 13.8 in the book <a href="#ref-bauschke-combettes"><em>Convex Analysis and Monotone Operator Theory in Hilbert Spaces</em></a> by Bauschke and Combettes, 2017.</p></div></div><p><span class="math display">\[\begin{gathered}
+    \psi^* = \varphi^* \circ \left\lVert \cdot \right\rVert_\infty, \\
+    u_t = \partial \psi^*(-V^* a_t)
+    = (\varphi^*)'(\left\lVert -V^* a_t \right\rVert_\infty)~ \partial \left\lVert \cdot \right\rVert_\infty(-V^* a_t).\end{gathered}
+\]</span></p>
+<p>So by using different choices for the scalar mapping <span class="math inline">\(\varphi\)</span>, we obtain different choices for the adaptive stepsize. We may expect AdaBoost to have similar regularization behavior for all of them.</p>
+<p>Note that AdaBoost is thus strongly reminiscent of the Frank-Wolfe-like method obtained by what we called the “fully dual approach” <a href="../2021/FRDT_zoo_primal_dual.html#duality-gap-formulation-and-fully-dual-approach-the-frank-wolfe-algorithm">last time</a>:</p>
+<p><span class="math display">\[\begin{aligned}
+    w_0, a_0 &amp; ~\text{such that}~ a_0 \in \partial \widetilde{\mathcal{L}}(Vw_0) \\
+    a_t &amp;= \nabla \widetilde{\mathcal{L}}(V w_t) \\
+    w_{t+1} &amp;= (1-\eta) w_t + \eta \frac{1}{\lambda} \nabla \psi^*(-V^* a_t)\end{aligned}
+\]</span></p>
+<p>with <span class="math inline">\(\lambda \to 0\)</span>. The only difference is that AdaBoost updates <span class="math inline">\(w_{t+1}\)</span> from <span class="math inline">\(w_t\)</span> and <span class="math inline">\(u_t\)</span> via an additive step instead of a convex combination. However since <span class="math inline">\(\lambda \to 0\)</span>, the update <span class="math inline">\(\eta \frac{1}{\lambda} \nabla\psi^*(-V^* a_t)\)</span> can be expected to have large magnitude so that the <span class="math inline">\(-\eta w_t\)</span> term makes no big difference anyway.</p>
+<section id="dually-accelerated-adaboost" class="level4">
+<h4 class="anchored" data-anchor-id="dually-accelerated-adaboost">Dually accelerated AdaBoost</h4>
+<p>Armed with the above almost-interpretation of AdaBoost as a previously derived method, we may derive an accelerated version of AdaBoost. This would require a discussion of accelerated mirror descent, which would take us a bit far. Let us only point out that all the necessary ingredients are contained in Appendix B of <a href="#ref-ji-srebro-telgarsky">(Ji, Srebro and Telgarsky, 2021)</a>. Namely, I think the only adaptation needed is to replace <span class="math inline">\(-V^* a_t\)</span> (<span class="math inline">\(-Z^\top q_t\)</span> in their notation) by <span class="math inline">\(u_t = \partial \psi^*(-V^* a_t)\)</span> everywhere in their Algorithm 1.</p>
+<p>In fact, I expect that deriving and obtaining guarantees for fast <span class="math inline">\(\ell_1\)</span>-margin maximization is a very straightforward task, by making the appropriate adaptations in the proofs of that paper.</p>
+</section>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Ziwei Ji, Nathan Srebro, and Matus Telgarsky (2021). <a href="https://arxiv.org/abs/2107.00595" id="ref-ji-srebro-telgarsky">Fast margin maximization via dual acceleration</a>.</li>
+<li>Ziwei Ji and Matus Telgarsky (2020). <a href="https://arxiv.org/abs/1906.04540" id="ref-ji-telgarsky">Characterizing the implicit bias via a primal-dual analysis</a>.</li>
+<li>Geoffrey Chinot, Felix Kuchelmeister, Matthias Löffler, and Sara van de Geer (2021). <a href="https://arxiv.org/abs/2105.02083" id="ref-chinot-et-al">AdaBoost and robust one-bit compressed sensing</a>.</li>
+<li>Heinz H. Bauschke and Patrick L. Combettes (2017). <a href="https://link.springer.com/book/10.1007/978-3-319-48311-5" id="ref-bauschke-combettes"><em>Convex Analysis and Monotone Operator Theory in Hilbert Spaces</em></a>.</li>
+</ul>
+
+
+</section>
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/guillaumew16\.github\.io\/blog\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

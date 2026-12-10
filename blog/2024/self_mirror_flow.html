@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Guillaume Wang">
+<meta name="dcterms.date" content="2024-10-01">
+
+<title>Two convergence analyses of “self”-mirror flow – Guillaume Wang's blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Keep wide equations within the article column. */
+.post-self-mirror-flow .math.display { display: block; overflow-x: auto; padding: .2em 0; }
+/* Box styles for statements without a suitable shared class. */
+.post-self-mirror-flow .legacy-assumption,
+.post-self-mirror-flow .legacy-proof,
+.post-self-mirror-flow .legacy-remark {
+  border-left: 4px solid #b0b0b0; background: #f5f5f560;
+  padding: 1em; margin: 1em 0; border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+.post-self-mirror-flow .legacy-assumption { border-left-color: #647eb7; background: #eef3ff; }
+.post-self-mirror-flow .legacy-proof { border-left-color: #aaa; background: #f5f5f5; }
+.post-self-mirror-flow .legacy-proof::after { content: "\25fc"; display: block; text-align: right; }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed post-self-mirror-flow quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Guillaume Wang’s blog</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://guillaumew16.github.io/"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Two convergence analyses of “self”-mirror flow</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">math</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Guillaume Wang </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">October 1, 2024</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#mirror-flow-with-linear-constraint-set-definitions" id="toc-mirror-flow-with-linear-constraint-set-definitions" class="nav-link active" data-scroll-target="#mirror-flow-with-linear-constraint-set-definitions">Mirror flow (with linear constraint set) definitions</a></li>
+  <li><a href="#the-classical-optimization-analysis" id="toc-the-classical-optimization-analysis" class="nav-link" data-scroll-target="#the-classical-optimization-analysis">The classical optimization analysis</a></li>
+  <li><a href="#self-mirror-flow" id="toc-self-mirror-flow" class="nav-link" data-scroll-target="#self-mirror-flow">Self-mirror flow</a>
+  <ul>
+  <li><a href="#unconstrained-case" id="toc-unconstrained-case" class="nav-link" data-scroll-target="#unconstrained-case">Unconstrained case.</a></li>
+  <li><a href="#with-linear-equality-constraints" id="toc-with-linear-equality-constraints" class="nav-link" data-scroll-target="#with-linear-equality-constraints">With linear equality constraints.</a></li>
+  <li><a href="#the-expansion" id="toc-the-expansion" class="nav-link" data-scroll-target="#the-expansion">The expansion.</a></li>
+  <li><a href="#birth-death-dynamics" id="toc-birth-death-dynamics" class="nav-link" data-scroll-target="#birth-death-dynamics">Birth-death dynamics.</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+<p>The mirror descent algorithm, in its simplest form, is given by the update rule</p>
+<p><span class="math display">\[\nabla h(x^{k+1}) = \nabla h(x^k) - \eta \nabla f(x^k),\]</span></p>
+<p>where <span class="math inline">\(f\)</span> is the objective function, <span class="math inline">\(\eta&gt;0\)</span> is the step-size, and <span class="math inline">\(h\)</span> is a hyperparameter of the algorithm called the link function, such that <span class="math inline">\(\nabla h: \mathbb{R}^d \to \mathbb{R}^d\)</span> is bijective. The convergence analysis of mirror descent (i.e., the rate at which <span class="math inline">\(f(x^k) \to \inf f\)</span> as <span class="math inline">\(k \to \infty\)</span>) is a well-studied question, dating back at least to Nemirovsky and Yudin who first introduced it <a href="#ref-nemirovsky-yudin">[1]</a>. Sebastian Bubeck’s book has a nice summary of the results <a href="#ref-bubeck">[2, Chapter&nbsp;4]</a>. In a more recent development (2017), the works [<a href="#ref-bauschke-bolte-teboulle">3</a>, <a href="#ref-lu-freund-nesterov">4</a>] offered a fresh perspective on the question, which is the one I will use.</p>
+<p>In the limit where <span class="math inline">\(\eta \to 0\)</span>, the sequence <span class="math inline">\((x^k)_{k \geq 0}\)</span> defines a continuous curve via <span class="math inline">\(x(t) = \lim_\eta x^{\lfloor{t/\eta}\rfloor}\)</span>, called the mirror flow. (This is a generalization of gradient flow, which is the continuous limit of gradient descent.) AFAIK, its first explicit appearance in the literature is the work by Amid and Warmuth <a href="#ref-amid-warmuth">[7]</a>. The convergence analysis of mirror flow has not been written down explicitly in a research paper, but it follows easily from adapting the proofs of <a href="#ref-lu-freund-nesterov">[4]</a>.</p>
+<p>The aforementioned stuff comes from the optimization literature. More or less independently, people interested in sampling and/or PDEs have been looking at the “birth-death dynamics” equation [<a href="#ref-lu-lu-nolen">5</a>, <a href="#ref-rotskoff-et-al">6</a>, <a href="#ref-lu-slepcev-wang">9</a>]</p>
+<p><span class="math display">\[\forall i \in \{1,...,N\},~ \frac{d}{dt} \mu_t[i] = -\mu_t[i] \left( \log \frac{\mu_t[i]}{\nu[i]} - \mathsf{KL}\left( \mu_t \middle\| \nu \right) \right),\]</span></p>
+<p>where <span class="math inline">\(\mu_t \in \Delta_N = \left\{ \mu \in \mathbb{R}_+^N, \sum_i \mu[i] = 1 \right\}\)</span> (the probability simplex), <span class="math inline">\(\nu\)</span> is a fixed element of <span class="math inline">\(\Delta_N\)</span>, and <span class="math inline">\(\mathsf{KL}\left( \mu \middle\| \nu \right) = \sum_j \mu[j] \log \frac{\mu_t[i]}{\nu[i]}\)</span>. <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The KL term is there to ensure <span class="math inline">\(\mu_t\)</span> remains normalized. As we will see, this equation can be interpreted as constrained mirror flow of <span class="math inline">\(f(\mu) = \mathsf{KL}\left( \mu \middle\| \nu \right)\)</span>, with link function <span class="math inline">\(h(\mu) = \sum_i \mu[i] \log \mu[i] = \mathsf{KL}\left( \mu \middle\| {\boldsymbol{1}} \right)\)</span>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Actually people often look at a “continuous-space” version of this equation, where <span class="math inline">\((\mu_t[i])_i \in \Delta_N\)</span> is replaced by <span class="math inline">\((\mu_t(x))_{x \in \mathbb{R}^d}\)</span> in the space of probability <em>measures</em>, but the convergence behavior is the same except for regularity issues which can be treated separately.</p></div></div><p>If we apply the results from the optimization literature, we get the convergence guarantees</p>
+<p><span class="math display">\[\mathsf{KL}\left( \nu \middle\| \mu_t \right) \leq e^{-t} \mathsf{KL}\left( \nu \middle\| \mu_0 \right)
+~~~~\text{and}~~~~
+\mathsf{KL}\left( \mu_t \middle\| \nu \right) \leq \frac{1}{e^t - 1} \mathsf{KL}\left( \nu \middle\| \mu_0 \right),\]</span></p>
+<p>see <a href="#ref-yao-huang-yang">[10]</a> for example. I was surprised to learn that the sampling/PDE community obtained convergence guarantees of a very different form: in <a href="#ref-lu-slepcev-wang">[9]</a>, <span class="math inline">\(\mathsf{KL}\left( \mu_t \middle\| \nu \right) \leq e^{-t} \cdot \mathrm{cst}( \min_i \frac{\mu_0[i]}{\nu[i]}, \mathsf{KL}\left( \mu_0 \middle\| \nu \right))\)</span>, and in <a href="#ref-domingo-enrich-pooladian">[8]</a>, the sharper result <span class="math inline">\(\mathsf{KL}\left( \mu_t \middle\| \nu \right) = \frac{\kappa_2}{2} e^{-2t} + O(e^{-3t})\)</span> for some constant <span class="math inline">\(\kappa_2\)</span>—yes, this is an equality!—and even more precisely,</p>
+<p><span class="math display">\[\label{eq:KL_expan} \tag{1}
+\mathsf{KL}\left( \mu_t \middle\| \nu \right) = \frac{\kappa_2}{2} e^{-2t} + \sum_{n=3}^\infty \frac{\kappa_n}{n(n-2)!} e^{-nt}\]</span></p>
+<p>where <span class="math inline">\(\kappa_n = {\left.\frac{d^n}{dz^n}\right|_{z=0}} \log \sum_i \nu[i] \exp\left( z \log \frac{\mu_0[i]}{\nu[i]} \right)\)</span>.</p>
+<p>In this blog post,</p>
+<ul>
+<li><p>I review the convergence analysis of mirror flow following <a href="#ref-lu-freund-nesterov">[4]</a>. The only quantitative assumption is that <span class="math inline">\(f\)</span> is relatively strongly convex w.r.t.&nbsp;<span class="math inline">\(h\)</span>.</p></li>
+<li><p>I show that an expansion analogous to <span class="math inline">\(\eqref{eq:KL_expan}\)</span> holds for any “self”-mirror flow, i.e., when <span class="math inline">\(f = h + \mathrm{linear}\)</span>.</p></li>
+</ul>
+<p>Of course, similar things hold for the mirror descent algorithm, rather than mirror flow.</p>
+<p>Thanks go to Carles and Aram (the authors of <a href="#ref-domingo-enrich-pooladian">[8]</a>) for interesting discussions. They were aware of the fact that the expansion <span class="math inline">\(\eqref{eq:KL_expan}\)</span> could be generalized to all self-mirror flows, but decided it was of limited research value; and I agree with them, but it’s the kind of fun fact that’s worth sharing.</p>
+<section id="mirror-flow-with-linear-constraint-set-definitions" class="level1 page-columns page-full">
+<h1>Mirror flow (with linear constraint set) definitions</h1>
+<p>In this post, we are interested in a (constrained) optimization problem of the form</p>
+<p><span class="math display">\[\label{eq:pb} \tag{2}
+\min_{x \in \mathcal{Z}} f(x)\]</span></p>
+<p>where the constraint set <span class="math inline">\(\mathcal{Z}\)</span> is linear, i.e., <span class="math inline">\(\mathcal{Z}= \left\{ x \in \mathbb{R}^d ; Ax = b \right\}\)</span> for some <span class="math inline">\(A \in \mathbb{R}^{m \times d}\)</span> and <span class="math inline">\(b \in \mathbb{R}^m\)</span>. Furthermore, we assume that we have first-order access to <span class="math inline">\(f\)</span>, as well as to <span class="math inline">\(h\)</span> and <span class="math inline">\(h^*\)</span> for some strictly convex “link function” <span class="math inline">\(h: \mathcal{Z}\to \mathbb{R}\)</span>. For simplicity we assume <span class="math inline">\(f\)</span>, <span class="math inline">\(h\)</span> and <span class="math inline">\(h^*\)</span> are <span class="math inline">\(C^3\)</span>.</p>
+<div class="definition legacy-statement">
+<p><strong>Definition (<a href="#ref-amid-warmuth">[7]</a>).</strong> For an initial point <span class="math inline">\(x_0 \in \mathcal{Z}\)</span>, the Mirror Flow (MF) of <span class="math inline">\(f\)</span> with link function <span class="math inline">\(h\)</span> is the unique curve <span class="math inline">\((x_t)_t\)</span> such that <span class="math inline">\(x_{t=0} = x_0\)</span> and</p>
+<p><span class="math display">\[\frac{dx_t}{dt} = -\Phi_{x_t}^{-1} P_{x_t} \nabla f(x_t)\]</span></p>
+<p>where <span class="math inline">\(\Phi_x = \nabla^2 h(x)\)</span> and <span class="math inline">\(P_x = I_d - A^\top \left[ A \Phi_x^{-1} A^\top \right]^{-1} A \Phi_x^{-1}\)</span>.</p>
+</div>
+<div class="legacy-remark legacy-statement page-columns page-full">
+<p><em>Remark.</em> One can check that <span class="math inline">\(P_x^2 = P_x\)</span> and <span class="math inline">\(P_x \Phi_x = \Phi_x P_x^\top\)</span>, and that <span class="math inline">\(P_x^\top\)</span> is the orthogonal projection onto <span class="math inline">\(\mathop{\mathrm{Ker}}A\)</span> w.r.t.&nbsp;the inner product <span class="math inline">\(\left\langle \cdot, \cdot \right\rangle_{\Phi_x}\)</span>. <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;To check this, note that <span class="math inline">\(P_x A^\top = 0\)</span> and <span class="math inline">\(\mathop{\mathrm{Ker}}P_x = \mathop{\mathrm{Im}}(I_d - P_x) \subset \mathop{\mathrm{Im}}A^\top\)</span>.</p></div></div></div>
+<p>When analyzing the convergence of MF, the following conditions turn out to be quite natural.</p>
+<div class="definition legacy-statement">
+<p><strong>Definition (<a href="#ref-lu-freund-nesterov">[4]</a>).</strong> Let <span class="math inline">\(\mathcal{Z}\subset \mathbb{R}^d\)</span> be a convex set, <span class="math inline">\(f, h: \mathcal{Z}\to \mathbb{R}\cup \{\infty\}\)</span> and <span class="math inline">\(L, \mu \geq 0\)</span>. Denote by <span class="math inline">\(\mathrm{relint}(\mathcal{Z})\)</span> the relative interior of <span class="math inline">\(\mathcal{Z}\)</span> and by <span class="math inline">\(D_f(x, x') = f(x) - f(x') - \nabla f(x')^\top (x-x')\)</span> the Bregman divergence of <span class="math inline">\(f\)</span>.</p>
+<p><span class="math inline">\(f\)</span> is called <span class="math inline">\(L\)</span>-smooth relatively to <span class="math inline">\(h\)</span> if <span class="math inline">\(\forall x, x' \in \mathrm{relint}(\mathcal{Z}), D_f(x, x') \leq L D_h(x, x')\)</span>.</p>
+<p><span class="math inline">\(f\)</span> is called <span class="math inline">\(\mu\)</span>-strongly convex relatively to <span class="math inline">\(h\)</span> if <span class="math inline">\(\forall x, x' \in \mathrm{relint}(\mathcal{Z}), D_f(x, x') \geq \mu D_h(x, x')\)</span>.</p>
+</div>
+<p>In this post, we are interested in the convergence of MF for&nbsp;<span class="math inline">\(\eqref{eq:pb}\)</span> under the assumption of relative strong convexity:</p>
+<div class="legacy-assumption legacy-statement">
+<p><strong>Assumption.</strong> <span class="math inline">\(f\)</span> is <span class="math inline">\(\mu\)</span>-strongly convex relatively to <span class="math inline">\(h\)</span>. Moreover, <span class="math inline">\(f\)</span> has a unique minimizer, and we denote <span class="math inline">\(x^* = \mathop{\mathrm{arg\,min}}f\)</span> and <span class="math inline">\(f^* = f(x^*)\)</span>. We also denote by <span class="math inline">\((x_t)_t\)</span> a MF of <span class="math inline">\(f\)</span> with link function <span class="math inline">\(h\)</span>.</p>
+</div>
+<div class="legacy-remark legacy-statement">
+<p><em>Remark.</em> We have <span class="math inline">\(f(x) - f^* = D_f(x, x^*)\)</span>. Indeed,</p>
+<p><span class="math display">\[f(x) - f^* - D_f(x, x^*)
+= \nabla f(x^*)^\top (x - x^*)
+= \Big( P_{x^*} \nabla f(x^*) \Big)^\top (x - x^*)
+= 0.\]</span></p>
+<p>The second equality uses that <span class="math inline">\(P_{x^*}^\top (x - x^*) = x-x^*\)</span> since <span class="math inline">\(x-x^* \in \mathop{\mathrm{Ker}}A\)</span>, and the third equality uses that <span class="math inline">\(\Phi_{x^*}^{-1} P_{x^*} \nabla f(x^*) = 0\)</span> since <span class="math inline">\(x^*\)</span> is a stationary point of MF.</p>
+</div>
+</section>
+<section id="the-classical-optimization-analysis" class="level1">
+<h1>The classical optimization analysis</h1>
+<p>The following proposition establishes contraction in <span class="math inline">\(D_h(x^*, \cdot)\)</span>. It appeared as <a href="#ref-yao-huang-yang">[10, Theorem&nbsp;1]</a> in the context of Fisher-Rao gradient flows (generalizations of birth-death dynamics).</p>
+<div class="proposition legacy-statement">
+<p><strong>Proposition.</strong> We have <span class="math inline">\(D_h(x^*, x_t) \leq e^{-\mu t} D_h(x^*, x_0)\)</span>.</p>
+</div>
+<div class="legacy-proof legacy-statement">
+<p><em>Proof.</em> We have</p>
+<p><span class="math display">\[\frac{d}{dt} D_h(x^*, x_t)
+= \nabla f(x_t)^\top (x^*-x_t)
+= f^* - f(x_t) - D_f(x^*, x_t)
+\leq -D_f(x^*, x_t)
+\leq -\mu D_h(x^*, x_t),\]</span></p>
+<p>and the proposition follows by applying Grönwall’s lemma. The only non-obvious step in this string of (in)equalities is the first one, i.e., the fact that <span class="math inline">\(\frac{d}{dt} D_h(x^*, x_t) = \nabla f(x_t)^\top (x^*-x_t)\)</span>. For this, just substitute the definition and compute:</p>
+<p><span class="math display">\[\begin{aligned}
+\frac{d}{dt} D_h(x^*, x_t)
+&amp;= \frac{d}{dt} \left[ h(x^*) - h(x_t) - \nabla h(x_t)^\top (x^*-x_t) \right] \\
+&amp;= 0 - \nabla h(x_t)^\top \dot{x}_t - \nabla h(x_t)^\top (0-\dot{x}_t)
+- \dot{x}_t^\top \nabla^2 h(x_t) (x^* - x_t) \\
+&amp;= 0 + \Big( \Phi_{x_t}^{-1} P_{x_t} \nabla f(x_t) \Big)^\top \nabla^2 h(x_t) (x^* - x_t) \\
+&amp;= \nabla f(x_t)^\top P_{x_t}^\top (x^* - x_t)
+~~~~ ~~\text{since}~~ \Phi_x = \nabla^2 h(x).
+\end{aligned}\]</span></p>
+<p>To conclude, note that <span class="math inline">\(P_{x_t}^\top (x^* - x_t) = x^* - x_t\)</span> since <span class="math inline">\(x^* - x_t \in \mathop{\mathrm{Ker}}A\)</span> since <span class="math inline">\(x^*, x_t \in \mathcal{Z}\)</span>.</p>
+</div>
+<p>The above result can be deduced by taking the small-timestep limit of the original argument of <a href="#ref-lu-freund-nesterov">[4, Theorem&nbsp;3.1]</a>; in fact by adapting more attentively the original argument, we have the following convergence in function value.</p>
+<div class="proposition legacy-statement">
+<p><strong>Proposition.</strong> We have that <span class="math inline">\(t \mapsto f(x_t)\)</span> is non-increasing and <span class="math inline">\(f(x_t) - f^* \leq \frac{\mu}{e^{\mu t}-1} D_h(x^*, x_0)\)</span>.</p>
+</div>
+<div class="legacy-remark legacy-statement">
+<p><em>Remark.</em> Observe that <span class="math inline">\(\lim_{\mu \to 0} \frac{\mu}{e^{\mu t}-1} = \big( {\left.\frac{d}{d\mu}\right|_{\mu=0}} e^{\mu t} \big)^{-1} = \frac1t\)</span>. This suggests that when <span class="math inline">\(f\)</span> is only convex, we still have convergence of MF in function value with the rate <span class="math inline">\(1/t\)</span>. This is indeed the case, as could be shown by adapting the arguments.</p>
+</div>
+<div class="legacy-proof legacy-statement">
+<p><em>Proof.</em> By definition of MF,</p>
+<p><span class="math display">\[\frac{d}{dt} f(x_t) = -\nabla f(x_t)^\top \Phi_{x_t}^{-1} P_{x_t} \nabla f(x_t).\]</span></p>
+<p>Since <span class="math inline">\(P_x^2 = P_x\)</span> and <span class="math inline">\(P_x \Phi_x = \Phi_x P_x^\top\)</span>, then <span class="math inline">\(\Phi_x^{-1} P_x = (\Phi_x^{-1} P_x) P_x = P_x^\top \Phi_x^{-1} P_x\)</span> is symmetric positive-semidefinite. Hence <span class="math inline">\(\frac{d}{dt} f(x_t) \leq 0\)</span>.</p>
+<p>The previous proposition showed that</p>
+<p><span class="math display">\[\begin{aligned}
+\forall s,~ \frac{d}{ds} D_h(x^*, x_s)
+&amp;= f^* - f(x_s) - D_f(x^*, x_s) \\
+f(x_s) - f^* &amp;= -D_f(x^*, x_s) - \frac{d}{ds} D_h(x^*, x_s) \\
+&amp;\leq -\mu D_h(x^*, x_s) - \frac{d}{ds} D_h(x^*, x_s) \\
+&amp;= -e^{-\mu s} \frac{d}{ds} \left[ e^{\mu s} D_h(x^*, x_s) \right] \\
+\text{and so}~~
+\int_0^t e^{\mu s} \left( f(x_s) - f^* \right) ds
+&amp;\leq -\int_0^t \frac{d}{ds} \left[ e^{\mu s} D_h(x^*, x_s) \right] ds \\
+&amp;= D_h(x^*, x_0) - e^{\mu t} D_h(x^*, x_t).
+\end{aligned}\]</span></p>
+<p>On the other hand, since <span class="math inline">\(t \mapsto f(x_t)\)</span> is non-increasing,</p>
+<p><span class="math display">\[\int_0^t e^{\mu s} \left( f(x_s) - f^* \right) ds
+\geq \left( f(x_t) - f^* \right) \int_0^t e^{\mu s} ds
+= \left( f(x_t) - f^* \right) \frac1\mu (e^{\mu t}-1).\]</span></p>
+<p>The proposition follows by combining the two inequalities above.&nbsp;</p>
+</div>
+</section>
+<section id="self-mirror-flow" class="level1">
+<h1>Self-mirror flow</h1>
+<p>Let us now consider the convergence behavior of MF for <span class="math inline">\(\eqref{eq:pb}\)</span> when <span class="math inline">\(f\)</span> is equal to <span class="math inline">\(h\)</span> itself up to affine terms. In particular, <span class="math inline">\(D_f(x, x') = D_h(x, x')\)</span>, and so <span class="math inline">\(f\)</span> is of course <span class="math inline">\(1\)</span>-strongly convex relatively to&nbsp;<span class="math inline">\(h\)</span>. In fact we can write</p>
+<p><span class="math display">\[f(x) = D_f(x, x^*) + f^* = D_h(x, x^*) + f^*\]</span></p>
+<p>so we will assume w.l.o.g. that <span class="math inline">\(f = D_h(\cdot, x^*)\)</span>.</p>
+<p>In this case, the convergence guarantees from the classical analysis become</p>
+<p><span class="math display">\[\frac{d}{dt} D_f(x^*, x_t)
+= f^* - f(x_t) - D_f(x^*, x_t)
+\leq -D_f(x^*, x_t)\]</span></p>
+<p>and in particular <span class="math inline">\(D_f(x^*, x_t) \leq e^{-t} D_f(x^*, x_0)\)</span>, and</p>
+<p><span class="math display">\[\begin{aligned}
+f(x_t) - f^*
+\leq \frac{1}{e^t-1} \int_0^t e^s \left( f(x_s) - f^* \right) ds
+= \frac{1}{e^t-1} \left( D_f(x^*, x_0) - e^t D_f(x^*, x_t) \right).\end{aligned}\]</span></p>
+<p>But that still only gives us upper bounds. We actually have much better: the MF trajectory <span class="math inline">\((x_t)_t\)</span> coincides, up to time-reparametrization, with straight lines in the dual space. This is quite intuitive in the unconstrained case, and for linear equality constraints the only potential difficulty is to properly specify what is meant by “dual”.</p>
+<section id="unconstrained-case" class="level4">
+<h4 class="anchored" data-anchor-id="unconstrained-case">Unconstrained case.</h4>
+<p>One can check by applying the definitions the following.</p>
+<div class="proposition legacy-statement">
+<p><strong>Proposition.</strong> Suppose <span class="math inline">\(\mathcal{Z}= \mathbb{R}^d\)</span>. Then MF is equivalent to</p>
+<p><span class="math display">\[x_t = \nabla h^*(y_t)
+~~\text{and}~~
+\frac{dy_t}{dt} = -\nabla f(x_t)\]</span></p>
+<p>where <span class="math inline">\(h^*\)</span> denotes the convex conjugate of <span class="math inline">\(h\)</span>, characterized by <span class="math inline">\(\nabla h^* = (\nabla h)^{-1}\)</span>.</p>
+<p>Suppose furthermore that <span class="math inline">\(f(x) = D_h(x, x^*)\)</span> for some <span class="math inline">\(x^*\)</span>, and let <span class="math inline">\(y^* = \nabla h(x^*)\)</span>. Then <span class="math inline">\(\nabla f = \nabla h - y^*\)</span> and</p>
+<p><span class="math display">\[\frac{dy_t}{dt} = y^* - \nabla h(x_t) = -(y_t - y^*),
+~~~~\text{so}~~~~
+y_t = y^* + e^{-t} (y_0 - y^*).\]</span></p>
+</div>
+</section>
+<section id="with-linear-equality-constraints" class="level4">
+<h4 class="anchored" data-anchor-id="with-linear-equality-constraints">With linear equality constraints.</h4>
+<p>Recall that the link function <span class="math inline">\(h\)</span> is defined as a function <span class="math inline">\(\mathcal{Z}\to \mathbb{R}\)</span>, so the notation <span class="math inline">\(\nabla h^*\)</span> itself deserves some clarification.</p>
+<div class="definition legacy-statement">
+<p><strong>Definition.</strong> The gradient of the strictly convex and differentiable function <span class="math inline">\(h: \mathcal{Z}\to \mathbb{R}\)</span> is the mapping <span class="math inline">\(\nabla h: \mathcal{Z}\to \mathop{\mathrm{Ker}}A\)</span> such that</p>
+<p><span class="math display">\[\forall v \in \mathop{\mathrm{Ker}}A,~
+h(x + \varepsilon v) - h(x) = \varepsilon v^\top \nabla h(x) + o(\varepsilon).\]</span></p>
+<p>The convex conjugate of <span class="math inline">\(h\)</span> is the function <span class="math inline">\(h^*: \mathop{\mathrm{Ker}}A \to \mathbb{R}\)</span> defined by <span class="math inline">\(h^*(y) = \sup_{x \in \mathcal{Z}} x^\top y - h(x)\)</span>, and <span class="math inline">\(\nabla h^*\)</span> is defined similarly to <span class="math inline">\(\nabla h\)</span>.</p>
+<p>One can show that it holds <span class="math inline">\((\nabla h^*) \circ (\nabla h) = \mathop{\mathrm{id}}_{\mathcal{Z}}\)</span> and <span class="math inline">\((\nabla h) \circ (\nabla h^*) = \mathop{\mathrm{id}}_{\mathop{\mathrm{Ker}}A}\)</span>.</p>
+</div>
+<div class="proposition legacy-statement">
+<p><strong>Proposition.</strong> Denote by <span class="math inline">\(\Pi\)</span> the orthogonal projector from <span class="math inline">\(\mathbb{R}^d\)</span> onto <span class="math inline">\(\mathop{\mathrm{Ker}}A\)</span>. MF is equivalent to <span class="math inline">\(x_t = \nabla h^*(y_t)\)</span>, i.e., <span class="math inline">\(y_t = \nabla h(x_t) \in \mathop{\mathrm{Ker}}A\)</span>, and</p>
+<p><span class="math display">\[\frac{dy_t}{dt}
+= -\nabla^2 h(x_t) \Phi_{x_t}^{-1} P_{x_t} \nabla f(x_t)
+= -P_{x_t} \nabla f(x_t)
+= \Pi \frac{dy_t}{dt}
+= -\Pi P_{x_t} \nabla f(x_t)
+= -\Pi \nabla f(x_t).\]</span></p>
+<p>Suppose furthermore that <span class="math inline">\(f(x) = D_h(x, x^*)\)</span> for some <span class="math inline">\(x^*\)</span> and let <span class="math inline">\(y^* := \nabla h(x^*) \in \mathop{\mathrm{Ker}}A\)</span>. Then <span class="math inline">\(\nabla f = \nabla h - y^*\)</span> and</p>
+<p><span class="math display">\[\frac{dy_t}{dt} = -\Pi\left( \nabla h(x_t) - y^* \right) = -(y_t - y^*),
+~~~~\text{so}~~~~
+y_t = y^* + e^{-t} (y_0 - y^*).\]</span></p>
+</div>
+<div class="legacy-proof legacy-statement">
+<p><em>Proof.</em> The first part of the proposition follows from the definition of MF and from the fact that <span class="math inline">\(\Pi P_x = \Pi (I_d - A^\top \left[ A \Phi_x^{-1} A^\top \right]^{-1} A \Phi_x^{-1}) = \Pi\)</span>, since <span class="math inline">\(A \Pi^\top = A \Pi = 0\)</span>. The rest of the proposition can be checked directly.</p>
+</div>
+</section>
+<section id="the-expansion" class="level4">
+<h4 class="anchored" data-anchor-id="the-expansion">The expansion.</h4>
+<p>Consider the unconstrained case, and suppose <span class="math inline">\(f(x) = D_h(x, x^*)\)</span>. In particular <span class="math inline">\(\nabla f = \nabla h - y^*\)</span>, or equivalently, <span class="math inline">\(\nabla f^* = \nabla h^*(\cdot + y^*)\)</span>. We have the closed-form formula, for all <span class="math inline">\(t \geq 0\)</span>,</p>
+<p><span class="math display">\[x_t = \nabla h^*(y_t)
+= \nabla h^*(y^* + e^{-t} (y_0 - y^*))
+= \nabla f^*(e^{-t} (y_0 - y^*)).\]</span></p>
+<p>So let us pose <span class="math inline">\(Y = y_0 - y^*\)</span> and, for <span class="math inline">\(\tau \in [0,1]\)</span>, <span class="math inline">\(Y_\tau = (1-\tau) Y\)</span> and <span class="math inline">\(\tilde{x}_\tau = \nabla f^*(Y_\tau)\)</span>. Then <span class="math inline">\(\tilde{x}_0 = x_0\)</span> and <span class="math inline">\(\tilde{x}_1 = x^*\)</span>, and by the equality case in Fenchel-Young’s inequality,</p>
+<p><span class="math display">\[\begin{aligned}
+f(\tilde{x}_\tau)
+= f(\nabla f^*(Y_\tau))
+&amp;= -f^*(Y_\tau) + Y_\tau^\top \nabla f^*(Y_\tau) \\
+&amp;= -\sum_{n=0}^\infty \frac{1}{n!} \nabla^n f^*(0) : Y_\tau^{\otimes n}
++ Y_\tau^\top \left[ \sum_{n=0}^\infty \frac{1}{n!} \nabla^{n+1} f^*(0) \cdot Y_\tau^{\otimes n} \right]\\
+&amp;= -f^*(0) + \sum_{n=1}^\infty \left[ -\frac{1}{n!} + \frac{1}{(n-1)!} \right] \nabla^n f^*(0) : Y_\tau^{\otimes n} \\
+&amp;= (\inf f) + \sum_{n=2}^\infty \frac{1}{n (n-2)!} \left[ \nabla^n f^*(0) : Y^{\otimes n} \right] (1-\tau)^n.\end{aligned}\]</span></p>
+<p>Hence, substituting <span class="math inline">\(t\)</span> such that <span class="math inline">\(1-\tau = e^{-t}\)</span>, we have <span class="math inline">\(\tilde{x}_\tau = x_t\)</span> and</p>
+<p><span class="math display">\[f(x_t) - (\inf f) = \sum_{n=2}^\infty \frac{1}{n (n-2)!} \left[ \nabla^n f^*(0) : Y^{\otimes n} \right] e^{-nt}.\]</span></p>
+<p>In the case with linear equality constraints, actually the same derivation applies verbatim. So we have proved:</p>
+<div class="theorem legacy-statement">
+<p><strong>Theorem.</strong> Suppose <span class="math inline">\(f(x) = D_h(x,x^*)\)</span> for some <span class="math inline">\(x^* \in \mathcal{Z}\)</span>. Denote by <span class="math inline">\(f^*\)</span> the convex conjugate of&nbsp;<span class="math inline">\({\left.f\right|_{\mathcal{Z}}}\)</span>, defined by <span class="math inline">\(f^*(y) = \sup_{x \in \mathcal{Z}} x^\top y - f(x)\)</span>. Then</p>
+<p><span class="math display">\[f(x_t) = \sum_{n=2}^\infty \frac{1}{n (n-2)!} \left[ {\left.\frac{d^n}{dz^n}\right|_{z=0}} f^*(zY) \right] e^{-nt}
+~~~~\text{where}~~
+Y = \nabla h(x_0) - \nabla h(x^*).\]</span></p>
+</div>
+</section>
+<section id="birth-death-dynamics" class="level4">
+<h4 class="anchored" data-anchor-id="birth-death-dynamics">Birth-death dynamics.</h4>
+<p>To recover the result of <a href="#ref-domingo-enrich-pooladian">[8]</a>, consider <span class="math inline">\(\mathcal{Z}= \Delta_N = \left\{ \mu \in \mathbb{R}_+^N; {\boldsymbol{1}}^\top \mu = 1 \right\}\)</span> and <span class="math inline">\(f, h: \mathcal{Z}\to \mathbb{R}\)</span> defined by <span class="math inline">\(f(\mu) = \mathsf{KL}\left( \mu \middle\| \nu \right)\)</span> and <span class="math inline">\(h(\mu) = \mathsf{KL}\left( \mu \middle\| {\boldsymbol{1}} \right)\)</span>. One can check that MF for this <span class="math inline">\(f\)</span>, with this link function <span class="math inline">\(h\)</span>, is precisely the birth-death dynamics from the introduction.</p>
+<p>It is well-known that <span class="math inline">\(f(\mu) = D_h(\mu, \nu)\)</span> and that</p>
+<p><span class="math display">\[f^*(y) = \sup_{\mu \in \Delta_N} \sum_i \mu[i]~ y[i] - \mathsf{KL}\left( \mu \middle\| \nu \right)
+= \log \sum_i \nu[i]~ \exp(y[i])\]</span></p>
+<p>(this identity is sometimes called Donsker-Varadhan duality). Moreover, <span class="math inline">\(Y[i] := \big( \nabla h(\mu_0) - \nabla h(\nu) \big)[i] = \log \frac{\mu_0[i]}{\nu[i]}\)</span>. So the theorem applied to this <span class="math inline">\(f\)</span> and <span class="math inline">\(h\)</span> asserts that, for <span class="math inline">\((\mu_t)_t\)</span> following the birth-death dynamics,</p>
+<p><span class="math display">\[f(\mu_t) = \sum_{n=2}^\infty \frac{1}{n (n-2)!} ~\underbrace{
+\left[ {\left.\frac{d^n}{dz^n}\right|_{z=0}} \log \sum_i \nu[i]~ \exp\left( z  \log \frac{\mu_0[i]}{\nu[i]} \right) \right]
+}_{\kappa_n}~
+e^{-nt},\]</span></p>
+<p>which is precisely the statement of the main result of <a href="#ref-domingo-enrich-pooladian">[8]</a>.</p>
+</section>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<ol type="1">
+<li>Arkadij Semenovič Nemirovskij and David Borisovich Yudin. <a href="https://www2.isye.gatech.edu/~nemirovs/Nemirovskii_Yudin_1983.pdf" id="ref-nemirovsky-yudin"><em>Problem complexity and method efficiency in optimization</em></a>. Wiley, 1983.</li>
+<li>Sébastien Bubeck. “<a href="https://arxiv.org/abs/1405.4980" id="ref-bubeck">Convex optimization: Algorithms and complexity</a>”. <em>Foundations and Trends in Machine Learning</em> 8.3–4 (2015), pp.&nbsp;231–357.</li>
+<li>Heinz H. Bauschke, Jérôme Bolte, and Marc Teboulle. “<a href="https://doi.org/10.1287/moor.2016.0817" id="ref-bauschke-bolte-teboulle">A descent lemma beyond Lipschitz gradient continuity: first-order methods revisited and applications</a>”. <em>Mathematics of Operations Research</em> 42.2 (2017), pp.&nbsp;330–348.</li>
+<li>Haihao Lu, Robert M. Freund, and Yurii Nesterov. “<a href="https://hdl.handle.net/1721.1/120867" id="ref-lu-freund-nesterov">Relatively smooth convex optimization by first-order methods, and applications</a>”. <em>SIAM Journal on Optimization</em> 28.1 (2018), pp.&nbsp;333–354.</li>
+<li>Yulong Lu, Jianfeng Lu, and James Nolen. “<a href="https://arxiv.org/abs/1905.09863" id="ref-lu-lu-nolen">Accelerating Langevin sampling with birth-death</a>”. arXiv:1905.09863 (2019).</li>
+<li>Grant Rotskoff, Samy Jelassi, Joan Bruna, and Eric Vanden-Eijnden. “<a href="https://proceedings.mlr.press/v97/rotskoff19a/rotskoff19a.pdf" id="ref-rotskoff-et-al">Global convergence of neuron birth-death dynamics</a>”. <em>International Conference on Machine Learning</em>, 2019.</li>
+<li>Ehsan Amid and Manfred K. Warmuth. “<a href="https://proceedings.neurips.cc/paper/2020/hash/604b37ea63ea51fa5fb3d8a89ec056e6-Abstract.html" id="ref-amid-warmuth">Reparameterizing mirror descent as gradient descent</a>”. <em>Advances in Neural Information Processing Systems</em> 33 (2020), pp.&nbsp;8430–8439.</li>
+<li>Carles Domingo-Enrich and Aram-Alexandre Pooladian. “<a href="https://arxiv.org/abs/2302.12229" id="ref-domingo-enrich-pooladian">An explicit expansion of the Kullback-Leibler divergence along its Fisher-Rao gradient flow</a>”. <em>Transactions on Machine Learning Research</em> (2023).</li>
+<li>Yulong Lu, Dejan Slepčev, and Lihan Wang. “<a href="https://doi.org/10.1088/1361-6544/acf988" id="ref-lu-slepcev-wang">Birth–death dynamics for sampling: global convergence, approximations and their asymptotics</a>”. <em>Nonlinearity</em> 36.11 (2023), p.&nbsp;5731.</li>
+<li>Rentian Yao, Linjun Huang, and Yun Yang. “<a href="https://proceedings.mlr.press/v238/yao24a.html" id="ref-yao-huang-yang">Minimizing Convex Functionals over Space of Probability Measures via KL Divergence Gradient Flow</a>”. <em>International Conference on Artificial Intelligence and Statistics</em>, PMLR (2024), pp.&nbsp;2530–2538.</li>
+</ol>
+
+
+</section>
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/guillaumew16\.github\.io\/blog\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Guillaume Wang">
+<meta name="dcterms.date" content="2023-08-26">
+
+<title>Making sense of the Kolmogorov backward equation (for diffusion processes) – Guillaume Wang’s blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+/* Keep wide equations within the article column. */
+.post-kbe .math.display { display: block; overflow-x: auto; padding: .2em 0; }
+/* Box styles for statements without a suitable shared class. */
+.post-kbe .legacy-proof {
+  border-left: 4px solid #b0b0b0; background: #f5f5f560;
+  padding: 1em; margin: 1em 0; border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+.post-kbe .legacy-proof { border-left-color: #aaa; background: #f5f5f5; }
+.post-kbe .legacy-proof::after { content: "\25fc"; display: block; text-align: right; }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed post-kbe quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Guillaume Wang’s blog</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://guillaumew16.github.io/"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#notation" id="toc-notation" class="nav-link active" data-scroll-target="#notation">Notation.</a></li>
+  <li><a href="#sec:setting" id="toc-sec:setting" class="nav-link" data-scroll-target="#sec\:setting">Setting and statement of the equations</a>
+  <ul>
+  <li><a href="#the-forward-equation" id="toc-the-forward-equation" class="nav-link" data-scroll-target="#the-forward-equation">The forward equation.</a></li>
+  <li><a href="#the-backward-equation" id="toc-the-backward-equation" class="nav-link" data-scroll-target="#the-backward-equation">The backward equation.</a></li>
+  <li><a href="#the-time-homogeneous-case" id="toc-the-time-homogeneous-case" class="nav-link" data-scroll-target="#the-time-homogeneous-case">The time-homogeneous case.</a></li>
+  </ul></li>
+  <li><a href="#sec:markov" id="toc-sec:markov" class="nav-link" data-scroll-target="#sec\:markov">The Markov process point of view</a>
+  <ul>
+  <li><a href="#the-forward-and-backward-equations-are-adjoints" id="toc-the-forward-and-backward-equations-are-adjoints" class="nav-link" data-scroll-target="#the-forward-and-backward-equations-are-adjoints">The forward and backward equations are “adjoints”.</a></li>
+  <li><a href="#the-markov-transition-kernels" id="toc-the-markov-transition-kernels" class="nav-link" data-scroll-target="#the-markov-transition-kernels">The Markov transition kernels.</a></li>
+  <li><a href="#finite-state-space-heuristic" id="toc-finite-state-space-heuristic" class="nav-link" data-scroll-target="#finite-state-space-heuristic">Finite-state-space heuristic.</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Making sense of the Kolmogorov backward equation (for diffusion processes)</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">math</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Guillaume Wang </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">August 26, 2023</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>I once struggled quite a lot to wrap my head around convex duality. I wouldn’t go as far as to say I understand it now, but at least I got used to it, and I feel like it “makes sense”. However I was recently again in a similar situation, with diffusion processes and specifically the Kolmogorov backward equation: I could follow its derivation on a formal level, but I had a hard time understanding what it means. In this post I write down some calculations that were somewhat helpful to me, to make sense of it.</p>
+</blockquote>
+<p>Most of the content here is taken or extrapolated from the recent book <a href="#ref-applied-stochastic-analysis">[1, Chapters 3 and 8]</a>, which I find strikes a nice balance between concision and clarity. A more rigorous and detailed presentation can be found in the also very nice book <a href="#ref-baldi-stochastic-calculus">[2, Chapters&nbsp;6 and&nbsp;10]</a>. Unlike for previous posts, I don’t include a summary of the relevant background; let me just say that in my experience, formal manipulations of SDEs make intuitive sense even without knowing any of the theory behind, except for Ito’s formula which is not obvious at first (but easy to look up, e.g.&nbsp;in <a href="https://www.youtube.com/watch?v=kQTi2ckWufg">this 3-minute YouTube video</a>).</p>
+<section id="notation" class="level4">
+<h4 class="anchored" data-anchor-id="notation">Notation.</h4>
+<p>”<span class="math inline">\(\nabla\)</span>” denotes gradient and “<span class="math inline">\(\nabla \cdot\)</span>” denotes divergence. For two matrices <span class="math inline">\(A, B \in \mathbb{R}^{d \times d}\)</span>, <span class="math inline">\(A:B = \sum_{ij} A_{ij} B_{ij} = \mathop{\mathrm{Tr}}(A B^\top)\)</span>. For a matrix field <span class="math inline">\(A: \mathbb{R}^d \to \mathbb{R}^{d \times d}\)</span>, <span class="math inline">\(\nabla^2 : A = \sum_{ij} \partial_i \partial_j A_{ij}\)</span>.</p>
+<p>For <span class="math inline">\(\varphi \in C_b(\mathbb{R}^d)\)</span> and <span class="math inline">\(\mu \in \mathcal{M}(\mathbb{R}^d)\)</span>, we write indifferently <span class="math inline">\(\left\langle \mu, \varphi \right\rangle\)</span> or <span class="math inline">\(\mu \cdot \varphi\)</span> or <span class="math inline">\(\mu \varphi\)</span> to denote <span class="math inline">\(\int_{\mathbb{R}^d} \varphi d\mu\)</span>. For a transition kernel <span class="math inline">\(P\)</span> and a probability distribution <span class="math inline">\(\mu\)</span>, we may write <span class="math inline">\(\mu P\)</span> for <span class="math inline">\(P^* \mu\)</span>. For a finite-state time-homogeneous Markov chain for example, this means that we can represent <span class="math inline">\(P\)</span> as a square matrix with <span class="math inline">\(P_{ij} = \mathbb{P}(X_{k+1} = j | X_k = i)\)</span>, probability distributions as row vectors, and test functions as column vectors; in particular, <span class="math inline">\(\mu P^k \varphi = \mathbb{E}_{X_0 \sim \mu}[\varphi(X_k)]\)</span>.</p>
+<p>We will use the terms “diffusion process” and “solution of a SDE” interchangeably, following the remark of <a href="#ref-applied-stochastic-analysis">[1, Sec.&nbsp;7.3]</a>. This is justified more rigorously by <a href="#ref-baldi-stochastic-calculus">[2, Sec.&nbsp;9.7-9.9]</a>.</p>
+</section>
+<section id="sec:setting" class="level1">
+<h1>Setting and statement of the equations</h1>
+<p>Consider a particle whose spatial position <span class="math inline">\(X_t \in \mathbb{R}^d\)</span> evolves in time according to the SDE</p>
+<p><span class="math display">\[
+dX_t = b_t(X_t) + \sigma_t(X_t) dW_t.
+\]</span></p>
+<p>I will ignore regularity issues, so here <span class="math inline">\(b\)</span> and <span class="math inline">\(\sigma\)</span> are nice smooth functions, say, with uniformly bounded derivatives of all orders.</p>
+<section id="the-forward-equation" class="level4">
+<h4 class="anchored" data-anchor-id="the-forward-equation">The forward equation.</h4>
+<p>If <span class="math inline">\(X_0 \sim \mu_0\)</span>, then <span class="math inline">\(\mu_t = \mathrm{Law}(X_t)\)</span> is a distributional solution of the PDE, called <em>Fokker-Planck equation</em> or <em>Kolmogorov Forward Equation</em>,</p>
+<p><span class="math display">\[
+\label{eq:setting:FP_KFE} \tag{KFE}
+\partial_t \mu_t = -\nabla \cdot [b_t \mu_t] + \frac{1}{2} \nabla^2 : [\sigma_t \sigma_t^\top \mu_t]
+~~~~\text{with initial condition}~~~~
+\mu_0.
+\]</span></p>
+<div class="legacy-proof legacy-statement">
+<p><em>Proof (sketched).</em> By definition of distributional solutions, it suffices to check that for any <span class="math inline">\(\varphi \in C^\infty_c(\mathbb{R}^d)\)</span> it holds</p>
+<p><span class="math display">\[
+\frac{d}{dt} \mathbb{E}\varphi(X_t)
+    = \nabla \varphi(X_t) \cdot b_t(X_t)
+    + \frac{1}{2} \nabla^2 \varphi(X_t) : \sigma_t(X_t) \sigma_t(X_t)^\top,
+\]</span></p>
+<p>which can be shown straightforwardly by computing <span class="math inline">\(d \varphi(X_t)\)</span> thanks to Ito’s formula and by taking expectations.</p>
+</div>
+</section>
+<section id="the-backward-equation" class="level4">
+<h4 class="anchored" data-anchor-id="the-backward-equation">The backward equation.</h4>
+<p>For any fixed test function <span class="math inline">\(\varphi \in C^\infty_c\)</span> and final time <span class="math inline">\(t\)</span>, let</p>
+<p><span class="math display">\[
+\forall s \leq t, \forall y \in \mathbb{R}^d,~
+    u(y, s) = \mathbb{E}[\varphi(X_t) | X_s = y].
+\]</span></p>
+<p>Then <span class="math inline">\(u(y,s)\)</span> is the unique solution to the PDE, called Kolmogorov Backward Equation,</p>
+<p><span class="math display">\[
+\label{eq:setting:KBE} \tag{KBE}
+    -\partial_s u_s = \nabla u_s \cdot b_s + \frac{1}{2} \nabla^2 u_s : \sigma_s \sigma_s^\top
+    ~~~~\text{with final condition}~~~~
+    u(\cdot, t) = \varphi(\cdot).
+\]</span></p>
+<div class="legacy-proof legacy-statement">
+<p><em>Proof (informal).</em> Let us check that <span class="math inline">\(u(y, s) := \mathbb{E}[\varphi(X_t) | X_s = y]\)</span> satisfies <span class="math inline">\(\eqref{eq:setting:KBE}\)</span>. The final condition <span class="math inline">\(u(\cdot, t) = \varphi(\cdot)\)</span> is immediate from the definition of <span class="math inline">\(u\)</span>. Next consider the process <span class="math inline">\(u(X_\tau, \tau)\)</span> for <span class="math inline">\(0 \leq \tau \leq t\)</span>, which by Ito’s formula evolves as</p>
+<p><span class="math display">\[
+du(X_\tau, \tau) = \left[
+        \partial_s u(X_\tau, \tau)
+        + \partial_y u(X_\tau, \tau) \cdot b_\tau(X_\tau)
+        + \frac{1}{2} \partial_{yy}^2 u(X_\tau, \tau) : \sigma_\tau(X_\tau) \sigma_\tau(X_\tau)^\top
+    \right] d\tau
+    + [...] dW_\tau.
+\]</span></p>
+<p>Here <span class="math inline">\(\partial_s u\)</span> denotes partial derivative of <span class="math inline">\(u\)</span> w.r.t.&nbsp;its second variable, and <span class="math inline">\(\partial_y\)</span>, <span class="math inline">\(\partial_{yy}^2\)</span> are its partial derivatives w.r.t.&nbsp;its first variable. Integrating over <span class="math inline">\(\tau \in [s, r]\)</span> for some fixed <span class="math inline">\(s\)</span> and <span class="math inline">\(r \leq t\)</span>, and taking expectations conditioned on <span class="math inline">\(X_s = y\)</span> which we denote as <span class="math inline">\(\mathbb{E}^{y,s} = \mathbb{E}[\cdot | X_s=y]\)</span>, we have</p>
+<p><span class="math display">\[
+\mathbb{E}^{y,s}[ u(X_r, r) - u(X_s, s) ]
+    = \mathbb{E}^{y,s} \int_s^r
+    \left[
+        \partial_s u(X_\tau, \tau)
+        + \partial_y u(X_\tau, \tau) \cdot b_\tau(X_\tau)
+        + \frac{1}{2} \partial_{yy}^2 u(X_\tau, \tau) : \sigma_\tau(X_\tau) \sigma_\tau(X_\tau)^\top
+    \right] d\tau.
+\]</span></p>
+<p>Now by definition of <span class="math inline">\(u(y, s) = \mathbb{E}[\varphi(X_t) | X_s=y]\)</span>, the left-hand side simplifies as</p>
+<p><span class="math display">\[
+u(X_r, r) - u(X_s, s)
+    = \mathbb{E}[\varphi(X_t) | X_r=X_r] - \mathbb{E}[\varphi(X_t) | X_s=X_s]
+    = 0
+\]</span></p>
+<p>and in particular its expectation is also zero. So, differentiating the above identity w.r.t.&nbsp;<span class="math inline">\(r\)</span>, we have</p>
+<p><span class="math display">\[
+\forall s \leq r \leq t,~
+    \mathbb{E}^{y,s} \left[
+        \partial_s u(X_r, r)
+        + \partial_y u(X_r, r) \cdot b_r(X_r)
+        + \frac{1}{2} \partial_{yy}^2 u(X_r, r) : \sigma_r(X_r) \sigma_r(X_r)^\top
+    \right]
+    = 0.
+\]</span></p>
+<p>In particular evaluating at <span class="math inline">\(r=s\)</span>, we have</p>
+<p><span class="math display">\[
+\forall s \leq t,~
+    \partial_s u(y, s)
+    + \partial_y u(y, s) \cdot b_s(y)
+    + \frac{1}{2} \partial_{yy}^2 u(y, s) : \sigma_s(y) \sigma_s(y)^\top
+    = 0,
+\]</span></p>
+<p>which is the desired PDE <span class="math inline">\(\eqref{eq:setting:KBE}\)</span>. (There is a typo in <a href="#ref-applied-stochastic-analysis">[1, Sec.&nbsp;8.3]</a>: they do not introduce a free variable <span class="math inline">\(r \leq t\)</span>, and instead integrate the SDE followed by <span class="math inline">\(u(X_\tau, \tau)\)</span> over all of <span class="math inline">\(\tau \in [s, t]\)</span>; then they say they differentiate w.r.t.&nbsp;<span class="math inline">\(t\)</span>, but here <span class="math inline">\(t\)</span> was fixed before even defining <span class="math inline">\(u\)</span>.)</p>
+<p><strong>Conversely</strong>, the same calculations show that any (nice and regular enough) solution <span class="math inline">\(u(y,s)\)</span> of <span class="math inline">\(\eqref{eq:setting:KBE}\)</span> must be equal to <span class="math inline">\(\mathbb{E}[\varphi(X_t) | X_s=y]\)</span>. Indeed, consider the process <span class="math inline">\(u(X_\tau, \tau)\)</span>; write down the SDE that it follows by Ito’s formula; integrate it over <span class="math inline">\(\tau \in [s,t]\)</span> and take expectations conditioned on <span class="math inline">\(X_s=y\)</span>. This yields</p>
+<p><span class="math display">\[
+\mathbb{E}^{y,s}[ u(X_t, t) - u(X_s, s) ]
+    = \mathbb{E}^{y,s} \int_s^t
+    \left[
+        \partial_s u_\tau
+        + \partial_y u_\tau \cdot b_\tau
+        + \frac{1}{2} \partial_{yy}^2 u_\tau : \sigma_\tau \sigma_\tau^\top
+    \right](X_\tau) d\tau
+    = 0
+\]</span></p>
+<p>since <span class="math inline">\(u\)</span> is a solution of <span class="math inline">\(\eqref{eq:setting:KBE}\)</span>. Hence, by the final condition <span class="math inline">\({ u(\cdot, t) = \varphi(\cdot) }\)</span>,</p>
+<p><span class="math display">\[
+\mathbb{E}^{y,s}[ u(X_t, t) - u(X_s, s) ]
+    = \mathbb{E}[\varphi(X_t) | X_s=y]
+    - u(y,s)
+    = 0.
+\]</span></p>
+</div>
+</section>
+<section id="the-time-homogeneous-case" class="level4">
+<h4 class="anchored" data-anchor-id="the-time-homogeneous-case">The time-homogeneous case.</h4>
+<p>Somewhat confusingly, in the case of an autonomous process, i.e., when <span class="math inline">\(b_t(x) = b(x)\)</span> and <span class="math inline">\(\sigma_t(x) = \sigma(x)\)</span> do not depend on time, there is a different but very similar-looking way to formulate the Kolmogorov Backward Equation. Fix again a <span class="math inline">\(\varphi \in C^\infty_c\)</span> and let</p>
+<p><span class="math display">\[
+\forall t \geq 0,~
+    \forall x \in \mathbb{R}^d,~
+    v(x, t) = \mathbb{E}[\varphi(X_t) | X_0 = x].
+\]</span></p>
+<p>Then <span class="math inline">\(v(x,t)\)</span> is a solution to the PDE</p>
+<p><span class="math display">\[
+\label{eq:setting:KBE_homog}
+    \partial_t v_t = \nabla v_t \cdot b + \frac{1}{2} \nabla^2 v_t : \sigma \sigma^\top
+    ~~~~\text{with initial condition}~~~~
+    v(\cdot, 0) = \varphi(\cdot).
+\]</span></p>
+<p>This fact follows from the Kolmogorov Backward Equation with an appropriate change of variable:</p>
+<p><span class="math display">\[
+\forall 0 \leq s \leq t, \forall y \in \mathbb{R}^d,~~
+    v(y, t-s) = \mathbb{E}[\varphi(X_{t-s}) | X_0=y] = \mathbb{E}[\varphi(X_t) | X_s=y]
+\]</span></p>
+<p>by time-homogeneity.</p>
+<p>The forward and backward equations are visibly connected, which is maybe not surprising since they both describe the same diffusion process. Our goal in the next section is to clarify the nature of the connection.</p>
+<hr>
+</section>
+</section>
+<section id="sec:markov" class="level1 page-columns page-full">
+<h1>The Markov process point of view</h1>
+<p>To sum up: we consider a diffusion process over <span class="math inline">\(\mathbb{R}^d\)</span> described by the SDE</p>
+<p><span class="math display">\[
+\label{eq:markov:SDE} \tag{1}
+    dX_t = b_t(X_t) dt + \sigma_t(X_t) dW_t
+\]</span></p>
+<p>and we define the associated Kolmogorov Forward resp.&nbsp;Backward Equations as the PDEs</p>
+<p><span class="math display">\[
+\begin{align}
+\label{eq:markov:KFE1} \tag{$\mathrm{F}_1$}
+    \partial_t \mu_t &amp;= -\nabla \cdot [\mu_t b_t] + \frac{1}{2} \nabla^2 : [\mu_t \sigma_t \sigma_t^\top]
+    ~~~~\text{with initial condition}~~~~
+    \mu_0
+    \\
+\label{eq:markov:KBE1} \tag{$\mathrm{B}_1$}
+    \text{and}~~~~
+    -\partial_s u_s &amp;= b_s \cdot \nabla u_s + \frac{1}{2} \sigma_s \sigma_s^\top : \nabla^2 u_s
+    \qquad
+    ~~~~\text{with final condition}~~~~
+    u(\cdot, t) = \varphi(\cdot).\end{align}
+\]</span></p>
+<p>We showed above that, if <span class="math inline">\(X_0 \sim \mu_0\)</span> then <span class="math inline">\(\mu_t = \mathrm{Law}(X_t)\)</span> is a solution of <span class="math inline">\(\eqref{eq:markov:KFE1}\)</span>, and for any fixed <span class="math inline">\(\varphi \in C^\infty_c(\mathbb{R}^d)\)</span> and <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(u(y,s) = \mathbb{E}[\varphi(X_t) | X_s=y]\)</span> is the unique solution of <span class="math inline">\(\eqref{eq:markov:KBE1}\)</span>.</p>
+<section id="the-forward-and-backward-equations-are-adjoints" class="level4 page-columns page-full">
+<h4 class="anchored" data-anchor-id="the-forward-and-backward-equations-are-adjoints">The forward and backward equations are “adjoints”.</h4>
+<p>Let <span class="math inline">\(\mathcal{L}_t\)</span> the linear operator from <span class="math inline">\(C^\infty_c(\mathbb{R}^d)\)</span> to itself defined by</p>
+<p><span class="math display">\[
+(\mathcal{L}_t \varphi)(x)
+    = b_t(x) \cdot \nabla \varphi(x)
+    + \frac{1}{2} \sigma_t(x) \sigma_t(x)^\top : \nabla^2 \varphi(x),
+\]</span></p>
+<p>called the <em>infinitesimal generator</em> of the diffusion process. Let <span class="math inline">\(\mathcal{L}_t^*\)</span> its <span class="math inline">\(L^2(\mathbb{R}^d)\)</span> adjoint, i.e., the operator from <span class="math inline">\(\mathcal{M}(\mathbb{R}^d)\)</span> to itself <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> such that <span class="math inline">\(\forall \varphi, \forall \mu, \int (\mathcal{L}_t \varphi) d\mu = \int \varphi d(\mathcal{L}_t^* \mu)\)</span>. By explicit computations (integration by parts) one can check it is given by</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Again, I am being extremely loose with questions of regularity: it doesn’t make too much sense to consider <span class="math inline">\(\mathcal{L}_t\)</span> as an operator over <span class="math inline">\(C^\infty_c(\mathbb{R}^d)\)</span> and <span class="math inline">\(\mathcal{L}_t^*\)</span> as an operator over <span class="math inline">\(\mathcal{M}(\mathbb{R}^d)\)</span>. The important thing is that <span class="math inline">\(\mathcal{L}_t\)</span> morally acts on test functions, and <span class="math inline">\(\mathcal{L}_t^*\)</span> on probability distributions.</p></div></div><p><span class="math display">\[
+\mathcal{L}_t^* \mu
+    = -\nabla \cdot [\mu b_t]
+    + \frac{1}{2} \nabla^2 : [\mu \sigma_t \sigma_t^\top].
+\]</span></p>
+<p>With these notations, <span class="math inline">\(\eqref{eq:markov:KFE1}\)</span> and <span class="math inline">\(\eqref{eq:markov:KBE1}\)</span> write respectively</p>
+<p><span class="math display">\[
+\begin{align}
+    \partial_t \mu_t &amp;= \mathcal{L}_t^* \mu_t
+    ~~~~\text{with initial condition}~~~~
+    \mu_0
+    \\
+    \text{and}~~~~
+    -\partial_s u_s &amp;= \mathcal{L}_s u_s
+    ~~~~\text{with final condition}~~~~
+    u(\cdot, t) = \varphi(\cdot).\end{align}
+\]</span></p>
+<p>We have identified the sense in which the forward and backward equations are connected: their generators (in the sense of PDEs) are adjoints of each other, up to sign. But this still doesn’t tell me <em>why</em> they are connected like this... To phrase it differently, it was not clear from their interpretations as describing the evolutions of <span class="math inline">\(\mathrm{Law}(X_t)\)</span> resp.&nbsp;of <span class="math inline">\(\mathbb{E}[\varphi(X_t) | X_s=y]\)</span>, that <span class="math inline">\(\eqref{eq:markov:KFE1}\)</span> and <span class="math inline">\(\eqref{eq:markov:KBE1}\)</span> should have adjoint generators. Next we unroll a point of view that makes it obvious that it must be the case.</p>
+</section>
+<section id="the-markov-transition-kernels" class="level4">
+<h4 class="anchored" data-anchor-id="the-markov-transition-kernels">The Markov transition kernels.</h4>
+<p>The solution <span class="math inline">\(X_t\)</span> of <span class="math inline">\(\eqref{eq:markov:SDE}\)</span> is a Markov process, i.e., <span class="math inline">\(\{ X_\tau\}_{\tau&gt;t}\)</span> is independent of <span class="math inline">\(\{ X_\tau\}_{\tau&lt;t}\)</span> conditionally on <span class="math inline">\(X_t\)</span> for all <span class="math inline">\(t\)</span>; this can easily be checked by inspecting the definition of solutions of SDEs. Let <span class="math inline">\(\mathcal{P}^{s,t}\)</span> the transition kernels of the Markov process <span class="math inline">\(X_t\)</span>, i.e., the operators such that</p>
+<p><span class="math display">\[
+\forall s \leq t,~
+    \forall \varphi, \forall x,~
+    (\mathcal{P}^{s,t} \varphi)(x)
+    = \mathbb{E}[\varphi(X_t) | X_s = x].
+\]</span></p>
+<p>By definition their <span class="math inline">\(L^2(\mathbb{R}^d)\)</span> adjoints are given by <span class="math inline">\(\forall \mu, \left\langle (\mathcal{P}^{s,t})^* \mu, \bullet \right\rangle = \mathbb{E}_{X_s \sim \mu} [\bullet(X_t)]\)</span>. Equivalently and perhaps more intuitively,</p>
+<p><span class="math display">\[
+\forall s \leq t,~~
+    X_s \sim \mu_s \implies X_t \sim \mu_s \mathcal{P}^{s,t} = \mu_t
+\]</span></p>
+<p>(recall that we denote indifferently <span class="math inline">\(\mu_s \mathcal{P}^{s,t}\)</span> or <span class="math inline">\((\mathcal{P}^{s,t})^* \mu_s\)</span>). We can also write this symbolically, in terms of probability density functions, as</p>
+<p><span class="math display">\[
+\mathcal{P}^{s,t}(y, dx) = \mathbb{P}(X_t \in dx | X_s = y)
+    = p(x,t | y,s) dx
+\]</span></p>
+<p>where <span class="math inline">\(dx\)</span> represents a small volume around <span class="math inline">\(x\)</span>, and <span class="math inline">\(\mathbb{P}\left( X_t \in B | X_s \in A \right) = \int_B dx \int_A dy~ p(x,t | y,s)\)</span>.</p>
+<p>With these notations, the Kolmogorov Forward and Backward Equations <span class="math inline">\(\eqref{eq:markov:KFE1}\)</span>, <span class="math inline">\(\eqref{eq:markov:KBE1}\)</span> write</p>
+<p><span class="math display">\[
+\begin{align}
+    \text{for any fixed $s$},~
+    \forall t \geq s,~ ~~~~
+    \partial_t p(\cdot,t | y,s) &amp;= \mathcal{L}_t^* p(\cdot,t | y,s)
+    ~~~~\text{w/ initial cond.}~~~~
+    p(\cdot,s | y,s) = \delta_y(\cdot),
+\label{eq:markov:KFE2} \tag{$\mathrm{F}_2$} \\
+    \text{for any fixed $t$},~
+    \forall s \leq t,~ ~~
+    -\partial_s p(x,t | \cdot,s) &amp;= \mathcal{L}_s p(x,t | \cdot,s)
+    \quad
+    ~~\text{w/ final cond.}~~~~
+    p(x,t | \cdot,t) = \delta_x(\cdot).
+\label{eq:markov:KBE2} \tag{$\mathrm{B}_2$}
+\end{align}
+\]</span></p>
+<p>It takes a few minutes of focus to check that the above formulas do indeed have the same meaning as the interpretations we gave for <span class="math inline">\(\eqref{eq:markov:KFE1}\)</span> and <span class="math inline">\(\eqref{eq:markov:KBE1}\)</span>. It is worthwhile to stop and actually check. For <span class="math inline">\(\eqref{eq:markov:KBE1}\)</span>/<span class="math inline">\(\eqref{eq:markov:KBE2}\)</span>, it can be helpful to start by testing both sides of <span class="math inline">\(\eqref{eq:markov:KBE2}\)</span> against some fixed <span class="math inline">\(\varphi \in C^\infty_c\)</span> (i.e., multiply by <span class="math inline">\(\varphi(x)\)</span> and integrate w.r.t. <span class="math inline">\(x\)</span>, for each <span class="math inline">\(s\)</span>).</p>
+<p>With the above reformulations, I’m almost satisfied. Indeed <strong>the above equations are particular instances of general identities for (“regular enough”) Markov processes</strong>. It only remains to give an explanation of those general identities. For any Markov process with transition kernels <span class="math inline">\(\mathcal{P}^{s,t}\)</span>, note that by definition (of Markov processes and of the transition kernels), we have the <em>Chapman-Kolmogorov equation</em></p>
+<p><span class="math display">\[
+\label{eq:markov:chapman_kolmo}
+    \forall s \leq \tau \leq t,~
+    \mathcal{P}^{s,\tau} \mathcal{P}^{\tau,t} (y,dx)
+    = \int_{\mathbb{R}^d} \mathcal{P}^{s,\tau}(y, dz) \mathcal{P}^{\tau,t}(z, dx)
+    = \mathcal{P}^{s,t}(y,dx).
+\]</span></p>
+<p>The idea is that by differentiating these identities, one obtains differential equations that characterize the Markov process. To explain this in a non-confusing way, I find it helpful to focus on the discrete-space setting.</p>
+</section>
+<section id="finite-state-space-heuristic" class="level4 page-columns page-full">
+<h4 class="anchored" data-anchor-id="finite-state-space-heuristic">Finite-state-space heuristic.</h4>
+<p>For the duration of this paragraph, pretend that the space <span class="math inline">\(\mathbb{R}^d\)</span> is discrete and even finite. Instead of <span class="math inline">\(p(x,t | y,s)\)</span> with <span class="math inline">\(\int_{\mathbb{R}^d} p(x,t | y,s) dx = 1\)</span>, we will write the transition probabilities <span class="math inline">\(\mathbb{P}(X_t=x | X_s=y)\)</span> as <span class="math inline">\(p^{s,t}_{yx}\)</span> with <span class="math inline">\(\sum_{x \in \mathbb{R}^d} p^{s,t}_{yx} = 1\)</span>. Then we can write the Chapman-Kolmogorov equation in matrix notation as</p>
+<p><span class="math display">\[
+\label{eq:markov:champan_kolmo_discrete} \tag{2}
+    \forall s \leq \tau \leq t,~~
+    \sum_{z \in \mathbb{R}^d} p^{s,\tau}_{yz}~ p^{\tau,t}_{zx}
+    = p^{s,t}_{yx}, \forall y,x
+    ~~~~\text{i.e.}~~~~
+    p^{s,\tau} p^{\tau,t}
+    = p^{s,t}.
+\]</span></p>
+<p>Assume the following quantities <span class="math inline">\([Q_s]_{ij}\)</span> exist (see <a href="#ref-applied-stochastic-analysis">[1, Sec.&nbsp;3.5, Eq.&nbsp;(3.11)-(3.12)]</a> for sufficient conditions in terms of the <span class="math inline">\(p^{s,t}_{ij}\)</span>):</p>
+<p><span class="math display">\[
+Q_s
+    = {\left.\frac{\partial}{\partial t} p^{s,t}\right|_{t=s}}
+    = \lim_{h \downarrow 0} \frac{p^{s,t+h} - p^{s,t}}{h}.
+\]</span></p>
+<p>The matrix <span class="math inline">\(Q_s\)</span> is called the <em>generator</em> of the Markov jump process with transition kernels <span class="math inline">\(p^{s,t}\)</span>, and it turns out to completely characterize the Markov process. Now consider the following matrix identities, which are just rewritings of&nbsp;<span class="math inline">\(\eqref{eq:markov:champan_kolmo_discrete}\)</span>:</p>
+<p><span class="math display">\[
+\forall s \leq t, \forall h \geq 0,~~~
+    \begin{cases}
+        p^{s,t}~ p^{t,t+h} = p^{s, t+h} \\
+        p^{s,s+h}~ p^{s+h,t} = p^{s,t}.
+    \end{cases}
+\]</span></p>
+<p>By differentiating w.r.t.&nbsp;<span class="math inline">\(h\)</span> and evaluating at <span class="math inline">\(h=0\)</span>, we obtain</p>
+<p><span class="math display">\[
+\begin{cases}
+        p^{s,t}~ Q_t = \partial_t p^{s,t} \\
+        Q_s~ p^{s,t} + p^{s,s} \partial_s p^{s,t} = 0
+    \end{cases}
+    ~~~~~~\text{i.e.,}~~~~
+    \begin{cases}
+        \partial_t p^{s,t} = p^{s,t}~ Q_t \\
+        -\partial_s p^{s,t} = Q_s~ p^{s,t}
+    \end{cases}
+\]</span></p>
+<p>since <span class="math inline">\(p^{s,s}_{yx} = \mathbb{1}_{y=x}\)</span> is the identity matrix. These equations are exactly the Kolmogorov Forward and Backward Equations for Markov jump processes. <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Note the similarity with the corresponding equations for diffusion processes&nbsp;<span class="math inline">\(\eqref{eq:markov:KFE2}\)</span>,&nbsp;<span class="math inline">\(\eqref{eq:markov:KBE2}\)</span>!</p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;The Wikipedia articles on this subject are a little bit messy currently, there are three different pages titled “Kolmogorov equations”. The relevant one here is <a href="https://en.wikipedia.org/w/index.php?title=Kolmogorov_equations_(continuous-time_Markov_chains)&amp;oldid=1156787598" class="uri">https://en.wikipedia.org/w/index.php?title=Kolmogorov_equations_(continuous-time_Markov_chains)&amp;oldid=1156787598</a>.</p></div></div><p>In this post, we started from a SDE and showed that its transition density function satisfies the PDEs with generators <span class="math inline">\(\mathcal{L}_t^*\)</span> resp.&nbsp;<span class="math inline">\(-\mathcal{L}_s\)</span>; we then interpreted those equations as particular instances of the general Kolmogorov Forward and Backward Equations. One can also go in the other direction and show that a continuous Markov process with <span class="math inline">\(\mathcal{L}_t\)</span> as the generator (in the sense of stochastic processes) can be represented by a SDE with corresponding drift <span class="math inline">\(b_t\)</span> and diffusion <span class="math inline">\(\sigma_t\)</span> coefficients. This alternative direction is nicely presented in <a href="#ref-baldi-stochastic-calculus">[2, Chapters&nbsp;6-10]</a>.</p>
+</section>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+<ol type="1">
+<li>Weinan E, Tiejun Li, and Eric Vanden-Eijnden. <a href="https://doi.org/10.1090/gsm/199" id="ref-applied-stochastic-analysis"><em>Applied stochastic analysis</em></a>. Graduate Studies in Mathematics, vol.&nbsp;199. American Mathematical Society, 2019.</li>
+<li>Paolo Baldi. <a href="https://link.springer.com/book/10.1007/978-3-319-62226-2" id="ref-baldi-stochastic-calculus"><em>Stochastic calculus</em></a>. Springer International Publishing, 2017.</li>
+</ol>
+
+
+</section>
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/guillaumew16\.github\.io\/blog\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
