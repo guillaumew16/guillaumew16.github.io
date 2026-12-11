@@ -7,15 +7,6 @@ categories:
 toc-depth: 4
 aliases:
 - /2021/FRDT_zoo_primal_dual/index.html
-format:
-  html:
-    body-classes: post-frdt-zoo-primal-dual
-    include-in-header:
-      text: |
-        <style>
-        /* Keep wide equations within the article column. */
-        .post-frdt-zoo-primal-dual .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-        </style>
 ---
 
 > This is the second of a series of posts on optimization of regularized linear models through the lens of duality.

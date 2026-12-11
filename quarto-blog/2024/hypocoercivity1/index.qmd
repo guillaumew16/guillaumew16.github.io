@@ -328,7 +328,7 @@ it depends on what we mean by "problem parameters".
 As a curiosity, here is a very general estimate, based on quantifying
 Kawashima's condition.
 
-::: {#prp .proposition }
+::: {.proposition-box}
 Let $M=S+A$ satisfying the conditions of
 @prp-equiv. Denote by $\mathrm{Eigvecs}(A)$ the
 set of all eigenvectors of $A$, and

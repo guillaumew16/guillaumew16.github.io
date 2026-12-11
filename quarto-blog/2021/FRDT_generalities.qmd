@@ -7,24 +7,6 @@ categories:
 toc-depth: 4
 aliases:
 - /2021/FRDT_generalities/index.html
-format:
-  html:
-    body-classes: post-frdt-generalities
-    include-in-header:
-      text: |
-        <style>
-        /* Keep wide equations within the article column. */
-        .post-frdt-generalities .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-        /* Box styles for statements without a suitable shared class. */
-        .post-frdt-generalities .legacy-proof,
-        .post-frdt-generalities .legacy-remark {
-          border-left: 4px solid #b0b0b0; background: #f5f5f560;
-          padding: 1em; margin: 1em 0; border-radius: 4px;
-          box-shadow: 0 2px 4px rgba(0,0,0,.1);
-        }
-        .post-frdt-generalities .legacy-proof { border-left-color: #aaa; background: #f5f5f5; }
-        .post-frdt-generalities .legacy-proof::after { content: "\25fc"; display: block; text-align: right; }
-        </style>
 ---
 
 > This is the first of a series of posts on optimization of regularized linear models through the lens of duality.
@@ -114,7 +96,7 @@ Further pose the shorthands:
 Let us state the FRDT with machine-learning-friendly notation, as
 motivated above.
 
-::: {.theorem .legacy-statement}
+::: {.theorem-box}
 
 **Theorem (FRDT).** Let $\mathcal{W}$ and $\mathcal{Y}$ be two real Banach spaces. Let
 $\Psi \in \Gamma(\mathcal{W})$, let
@@ -167,7 +149,7 @@ Then strong duality holds:
 
 :::
 
-::: {.legacy-proof .legacy-statement}
+::: {.proof-box}
 
 *Proof (sketched).* The actual proof is much more complicated, [^2] but hinges on the
 following calculation which is enough to gain intuition:
@@ -202,7 +184,7 @@ $P(w) = D(a)$ implies
 
 :::
 
-::: {.legacy-remark .legacy-statement}
+::: {.remark-box}
 
 *Remark.* The condition that
 $0 \in \text{interior}( V(\mathop{\mathrm{dom}}\Psi)- \mathop{\mathrm{dom}}\mathcal{L})$
@@ -212,7 +194,7 @@ conditions that imply strong duality.
 
 :::
 
-::: {.legacy-remark .legacy-statement}
+::: {.remark-box}
 
 *Remark.* The adjoint of the evaluation operator, $V^*$, is simply given by
 

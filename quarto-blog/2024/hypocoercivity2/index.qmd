@@ -215,7 +215,7 @@ dynamical system converge to $(x^*, 0)$? and if yes, what is the
 convergence rate? This time, there is only one "unknown" matrix $H$, so
 we can give a full characterization.
 
-::: proposition
+::: proposition-box
 **Proposition 2**. *Let $H \in \mathbb{R}^{d \times d}$ be a symmetric
 matrix, denote its spectrum by $\{ \lambda_1, ..., \lambda_d \}$, and
 assume that $\beta \mathrel{:=} \min_j \lambda_j >0$. Let

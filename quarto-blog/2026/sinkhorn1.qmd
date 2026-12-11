@@ -23,18 +23,6 @@ crossref:
     eq-prefix: "Eq."
 abstract:
     "A convex optimization introduction to the Sinkhorn algorithm (1/4): the variational problem"
-format:
-    html:
-        body-classes: sinkhorn-post
-        include-in-header:
-            text: |
-                <style>
-                /* Keep long derivations scrollable; inherit the project's /styles.css. */
-                .sinkhorn-post .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-                .sinkhorn-post .eot-equation { scroll-margin-top: 5rem; }
-                /* Match styles.css's remark panel while retaining the source's label. */
-                .sinkhorn-post .sinkhorn-remark { border-left: 4px solid #b0b0b0; background: #f5f5f560; padding: 1em; margin: 1em 0; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
-                </style>
 ---
 
 ::: bigquote
@@ -94,7 +82,7 @@ $$\forall \pi \in \mathbb{R}_+^{m \times n},~
 
 called the relative entropy of $\pi$ w.r.t. $\mu \otimes \nu$, and denote by ${\boldsymbol{1}}_m, {\boldsymbol{1}}_n$ the vectors with all components equal to one of size $m$ resp. $n$. Then the problem rewrites
 
-::: {#eot-primal .eot-equation}
+::: {#eot-primal .equation-anchor}
 $$\min_{\pi \in \mathbb{R}_+^{m \times n}}~
     \left\langle C, \pi \right\rangle + \tau H_{\mu\otimes \nu}(\pi)
     \qquad \text{subject to} \qquad
@@ -209,7 +197,7 @@ $$\begin{aligned}
 
 Thus, the Lagrangian dual of [(P)](#eot-primal) is the unconstrained maximization
 
-::: {#eot-dual .eot-equation}
+::: {#eot-dual .equation-anchor}
 $$\max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
     -\tau \sum_{ij} \mu_i \nu_j \left( e^{\frac1\tau \left[ -C_{ij} + f_i + g_j \right]} - 1 \right)
     + \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle.
@@ -218,7 +206,7 @@ $$\max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
 
 This is the problem we will refer to as the dual EOT problem throughout the blog post series. Examining the above derivation also shows that the KKT stationarity condition is
 
-::: {#eot-kkt .eot-equation}
+::: {#eot-kkt .equation-anchor}
 $$\pi = \nabla \left( \tau H_{\mu\otimes\nu} \right)^*(-C + f {\boldsymbol{1}}_n^\top + {\boldsymbol{1}}_m g^\top)
     = \left( \mu_i \nu_j ~ e^{\frac1\tau \left[ -C_{ij} + f_i + g_j \right]} \right)_{ij}.
 \tag{1}\label{eq:1:KKT}$$
@@ -249,7 +237,7 @@ $$\Delta_{m \times n} = \left\{ \pi \in \mathbb{R}_+^{m \times n};~ \sum_{ij} \p
 
 the primal EOT problem is equivalent to
 
-::: {#eot-other-primal .eot-equation}
+::: {#eot-other-primal .equation-anchor}
 $$\min_{\pi \in \Delta_{m \times n}}~
     \left\langle C, \pi \right\rangle + \tau H_{\mu\otimes\nu}(\pi)
     \qquad \text{subject to} \qquad
@@ -322,7 +310,7 @@ $$\begin{aligned}
 
 Hence, the convex dual of [(P’)](#eot-other-primal) is
 
-::: {#eot-other-dual .eot-equation}
+::: {#eot-other-dual .equation-anchor}
 $$\max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
     \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
     - \tau \log \sum_{ij} \mu_i \nu_j~ e^{\frac1\tau [-C_{ij} + f_i + g_j]}.
@@ -344,7 +332,7 @@ $$\pi = \nabla \left( \tau H_{\mu\otimes\nu} + \iota_{\Delta_{m \times n}} \righ
         } 
     \right)_{ij}.$$
 
-::: sinkhorn-remark
+::: remark-box
 **Remark 1.** The same kind of situation, where we can end up with two different dual problems depending on whether we include the constraint $\pi \in \Delta_{m \times n}$ explicitly or not, also arises for the (unregularized) optimal transport problem. There, the primal problem is [(P)](#eot-primal) or [(P’)](#eot-other-primal) with $\tau=0$. The analog of [(D)](#eot-dual) is $\max_{f,g} \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle$ subject to $\forall i,j,~ f_i + g_j \leq C_{ij}$. The analog of [(D’)](#eot-other-dual) is $\max_{f,g} \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle - \max_{ij} (f_i + g_j - C_{ij})$.
 
 For some reason, in almost all textbooks on optimal transport that I know, the notion of dual problem that gets used is the former one, and the latter one doesn’t even get mentioned. [^7] This is in contrast to the literature on the entropy-regularized case, where both [(D)](#eot-dual) and [(D’)](#eot-other-dual) are used depending on the author.
@@ -399,7 +387,7 @@ $$\begin{aligned}
 
 So, substituting this expression back into the dual problem, we find that we can equivalently rewrite it as
 
-::: {#eot-semidual .eot-equation}
+::: {#eot-semidual .equation-anchor}
 $$\begin{aligned}
     \eqref{eq:1:dual_pb}
     &\iff \max_{g \in \mathbb{R}^n} \left[ \max_{f \in \mathbb{R}^m} -\tau \sum_{ij} \mu_i \nu_j \left( e^{\frac1\tau [-C_{ij} + f_i + g_j]} -1 \right) + \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle \right] \\

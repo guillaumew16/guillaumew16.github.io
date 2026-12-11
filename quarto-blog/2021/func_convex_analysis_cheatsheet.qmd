@@ -7,23 +7,6 @@ categories:
 toc-depth: 4
 aliases:
 - /2021/func_convex_analysis_cheatsheet/index.html
-format:
-  html:
-    body-classes: post-func-convex-analysis-cheatsheet
-    include-in-header:
-      text: |
-        <style>
-        /* Keep wide equations within the article column. */
-        .post-func-convex-analysis-cheatsheet .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-        /* Box styles for statements without a suitable shared class. */
-        .post-func-convex-analysis-cheatsheet .legacy-lemma,
-        .post-func-convex-analysis-cheatsheet .legacy-remark {
-          border-left: 4px solid #b0b0b0; background: #f5f5f560;
-          padding: 1em; margin: 1em 0; border-radius: 4px;
-          box-shadow: 0 2px 4px rgba(0,0,0,.1);
-        }
-        .post-func-convex-analysis-cheatsheet .legacy-lemma { border-left-color: #c9a227; background: #fffbe6; }
-        </style>
 ---
 
 > Another post that was prepared a while ago and "snoozed" until now...
@@ -52,7 +35,7 @@ Beyond finite dimension, Banach spaces are a simple and natural level of
 abstraction for discussing convex analysis. This section is mostly
 extracted from the appendix of my [Master's thesis](https://guillaumew16.github.io/assets/pdf/Master_s_thesis_report-final.pdf).
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition (Banach space).** A metric space $(E,d)$ is called *complete* if all Cauchy sequences
 $(u_n)_n \in E^\mathbb{N}$ converge in $E$.
@@ -85,7 +68,7 @@ $\overline{\,\cdot\,}$ denotes closure w.r.t the norm of $F$.
 
 ### Duality in Banach spaces {#duality-in-banach-spaces}
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition (dual space).** The *(topological) dual* of a Banach space $E$ is the space of bounded
 linear forms $E' = \mathcal{L}_b(E, \mathbb{R})$. It is equipped with
@@ -114,7 +97,7 @@ In this section, elements of the primal space will typically be denoted
 by lowercase letters e.g $x \in E, y \in F$, and elements of the dual by
 uppercase letters e.g $X \in E', Y \in F'$.
 
-::: {.legacy-remark .legacy-statement}
+::: {.remark-box}
 
 *Remark (bra-ket).* The duality bracket is very similar to the physicists' bra-ket notation;
 except that here the primal is on the left and the dual is on the right,
@@ -133,7 +116,7 @@ reflexive, we will not use such shorthands.
 
 ### Hahn-Banach theorem and useful consequences {#hahn-banach-theorem-and-useful-consequences}
 
-::: {.theorem .legacy-statement}
+::: {.theorem-box}
 
 **Theorem (Hahn-Banach).** Let $\underline{E}$ be a linear subspace of a normed vector space
 $(E, \left\lVert \cdot \right\rVert)$ and let
@@ -158,7 +141,7 @@ ${\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert g \right\vert\kern-0.25
 As one of the many important consequences of that theorem, we have the
 existence of norming functionals.
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition (norming functional).** Let $E$ be a Banach space.
 
@@ -178,7 +161,7 @@ constructive. [^1] (This stands in contrast with the case of Hilbert
 spaces, where the norming functional is unique and given by the Riesz
 representation theorem.)
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition.** The primal $E$ injects isometrically into the bidual $E''$.
 Namely, $x \in E$ is canonically associated to $x'' \in E''$ defined by
@@ -189,7 +172,7 @@ $\forall X \in E', \left\langle X, x'' \right\rangle_{E'} = \left\langle x, X \r
 Another important consequence of the Hahn-Banach theorem is the
 following density criterion.
 
-::: {.legacy-lemma .legacy-statement}
+::: {.lemma-box}
 
 **Lemma (Hahn-Banach density criterion).** Let $E$ be a Banach space. Let $\underline{E}$ be any subspace and $A$
 any subset. 
@@ -207,7 +190,7 @@ complement of $\mathop{\mathrm{span}}(A)$.
 
 For the rest of this subsection, fix a Banach space $E$.
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition.** A function $f: E \to \mathbb{R}\cup \{+\infty\}$ is called *convex* if
 
@@ -229,7 +212,7 @@ Denote $\Gamma(E)$ the set of proper l.s.c convex functions over $E$.
 
 :::
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition.** For any proper convex function $f: E \to \mathbb{R}\cup \{+\infty\}$,
 
@@ -255,7 +238,7 @@ look different from the usual ones, since they only apply to convex
 functions. It can be shown that our definitions are compatible with the
 usual ones from real analysis. [^2]
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition.** For any proper l.s.c function $f: E \to \mathbb{R}\cup \{+\infty\}$ such
 that $\mathop{\mathrm{dom}}(f)$ is open,
@@ -273,7 +256,7 @@ that $\mathop{\mathrm{dom}}(f)$ is open,
 
 ### Convex conjugate {#convex-conjugate}
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition.** For any proper function $f: E \to \mathbb{R}\cup \{+\infty\}$, the
 *convex conjugate* of $f$ (a.k.a Fenchel-Legendre a.k.a Legendre-Fenchel
@@ -283,7 +266,7 @@ $f^*: \left[ E' \to \mathbb{R}\cup \{+\infty\}, X \mapsto \sup_{x \in E} \left\l
 
 :::
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition (Fenchel-Moreau theorem).** For any proper function $f$, $f^*$ is a proper l.s.c convex function.
 
@@ -296,7 +279,7 @@ of $f$, in the sense that the epigraph of $f^{**}$ is the convex hull of
 the epigraph of $f$. This is easy to visualize for functions over the
 real line.
 
-::: {.legacy-remark .legacy-statement}
+::: {.remark-box}
 
 *Remark.* In the proposition above, $f^{**}$ is understood as a mapping from $E$
 to $\mathbb{R}$. Looking at the definitions, it would be more natural to
@@ -335,7 +318,7 @@ Many of the useful properties of convex conjugates can be found on the relevant 
 
 ### Convex conjugates vs. subdifferentials {#convex-conjugates-vssubdifferentials}
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition (Fenchel-Young inequality).** Let $f \in \Gamma(E)$. By definition of the convex conjugate, we have
 Fenchel-Young's inequality: 
@@ -358,7 +341,7 @@ $x \in E$ and $x^* \in E'$,
 
 :::
 
-::: {.legacy-remark .legacy-statement}
+::: {.remark-box}
 
 *Remark (subdifferentials as correspondence).* Up to an additive constant,
 $f \in \Gamma(E)$ is characterized by the binary relation $\mathcal{R}$
@@ -373,7 +356,7 @@ See [Rockafellar, Theorem B](#ref-rockafellar-maximal-monotonicity) for the Bana
 
 :::
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition (norming functionals as subdifferentials).** The norm $\left\lVert \cdot \right\rVert_E$ is a proper continuous
 convex function by definition.
@@ -406,7 +389,7 @@ norm.
 
 ### Convex conjugacy swaps strict convexity for differentiability, and strong convexity for smoothness {#convex-conjugacy-swaps-strict-convexity-for-differentiability-and-strong-convexity-for-smoothness}
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition.** Let $f \in \Gamma(E)$ and let $\mu>0$, $L>0$.
 
@@ -438,7 +421,7 @@ $L$-smoothness implies differentiability everywhere.
 
 :::
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition.** Let $f \in \Gamma(E)$.
 

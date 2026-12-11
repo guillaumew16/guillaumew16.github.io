@@ -7,23 +7,6 @@ categories:
 toc-depth: 4
 aliases:
 - /2023/KBE/index.html
-format:
-  html:
-    body-classes: post-kbe
-    include-in-header:
-      text: |
-        <style>
-        /* Keep wide equations within the article column. */
-        .post-kbe .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-        /* Box styles for statements without a suitable shared class. */
-        .post-kbe .legacy-proof {
-          border-left: 4px solid #b0b0b0; background: #f5f5f560;
-          padding: 1em; margin: 1em 0; border-radius: 4px;
-          box-shadow: 0 2px 4px rgba(0,0,0,.1);
-        }
-        .post-kbe .legacy-proof { border-left-color: #aaa; background: #f5f5f5; }
-        .post-kbe .legacy-proof::after { content: "\25fc"; display: block; text-align: right; }
-        </style>
 ---
 
 > I once struggled quite a lot to wrap my head around convex duality. I
@@ -96,7 +79,7 @@ $$
 \mu_0.
 $$ 
     
-::: {.legacy-proof .legacy-statement}
+::: {.proof-box}
 
 *Proof (sketched).* By definition of distributional solutions, it
 suffices to check that for any $\varphi \in C^\infty_c(\mathbb{R}^d)$ it
@@ -133,7 +116,7 @@ $$
     u(\cdot, t) = \varphi(\cdot).
 $$ 
 
-::: {.legacy-proof .legacy-statement}
+::: {.proof-box}
 
 *Proof (informal).* Let us check that
 $u(y, s) := \mathbb{E}[\varphi(X_t) | X_s = y]$ satisfies

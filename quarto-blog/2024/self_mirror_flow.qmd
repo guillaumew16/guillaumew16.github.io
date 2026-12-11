@@ -7,26 +7,6 @@ categories:
 toc-depth: 4
 aliases:
 - /2024/self_mirror_flow/index.html
-format:
-  html:
-    body-classes: post-self-mirror-flow
-    include-in-header:
-      text: |
-        <style>
-        /* Keep wide equations within the article column. */
-        .post-self-mirror-flow .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-        /* Box styles for statements without a suitable shared class. */
-        .post-self-mirror-flow .legacy-assumption,
-        .post-self-mirror-flow .legacy-proof,
-        .post-self-mirror-flow .legacy-remark {
-          border-left: 4px solid #b0b0b0; background: #f5f5f560;
-          padding: 1em; margin: 1em 0; border-radius: 4px;
-          box-shadow: 0 2px 4px rgba(0,0,0,.1);
-        }
-        .post-self-mirror-flow .legacy-assumption { border-left-color: #647eb7; background: #eef3ff; }
-        .post-self-mirror-flow .legacy-proof { border-left-color: #aaa; background: #f5f5f5; }
-        .post-self-mirror-flow .legacy-proof::after { content: "\25fc"; display: block; text-align: right; }
-        </style>
 ---
 
 The mirror descent algorithm, in its simplest form, is given by the
@@ -129,7 +109,7 @@ $h^*$ for some strictly convex "link function"
 $h: \mathcal{Z}\to \mathbb{R}$. For simplicity we assume $f$, $h$ and
 $h^*$ are $C^3$.
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition ([\[7\]](#ref-amid-warmuth)).** For an initial point
 $x_0 \in \mathcal{Z}$, the Mirror Flow (MF) of $f$ with link function
@@ -143,7 +123,7 @@ $P_x = I_d - A^\top \left[ A \Phi_x^{-1} A^\top \right]^{-1} A \Phi_x^{-1}$.
 
 :::
 
-::: {.legacy-remark .legacy-statement}
+::: {.remark-box}
 
 *Remark.* One can check that $P_x^2 = P_x$ and
 $P_x \Phi_x = \Phi_x P_x^\top$, and that $P_x^\top$ is the orthogonal
@@ -155,7 +135,7 @@ $\left\langle \cdot, \cdot \right\rangle_{\Phi_x}$. [^2]
 When analyzing the convergence of MF, the following conditions turn out
 to be quite natural.
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition ([\[4\]](#ref-lu-freund-nesterov)).** Let
 $\mathcal{Z}\subset \mathbb{R}^d$ be a convex set,
@@ -177,7 +157,7 @@ In this post, we are interested in the convergence of MF
 for $\eqref{eq:pb}$ under
 the assumption of relative strong convexity:
 
-::: {.legacy-assumption .legacy-statement}
+::: {.assumption-box}
 
 **Assumption.** $f$ is $\mu$-strongly convex relatively to $h$.
 Moreover, $f$ has a unique minimizer, and we denote
@@ -186,7 +166,7 @@ by $(x_t)_t$ a MF of $f$ with link function $h$.
 
 :::
 
-::: {.legacy-remark .legacy-statement}
+::: {.remark-box}
 
 *Remark.* We have $f(x) - f^* = D_f(x, x^*)$. Indeed,
 
@@ -209,14 +189,14 @@ The following proposition establishes contraction in $D_h(x^*, \cdot)$.
 It appeared as [\[10, Theorem 1\]](#ref-yao-huang-yang) in the context of
 Fisher-Rao gradient flows (generalizations of birth-death dynamics).
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition.** We have
 $D_h(x^*, x_t) \leq e^{-\mu t} D_h(x^*, x_0)$.
 
 :::
 
-::: {.legacy-proof .legacy-statement}
+::: {.proof-box}
 
 *Proof.* We have 
 
@@ -254,7 +234,7 @@ the original argument of [\[4, Theorem 3.1\]](#ref-lu-freund-nesterov); in fact
 adapting more attentively the original argument, we have the following
 convergence in function value.
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition.** We have that $t \mapsto f(x_t)$ is non-increasing and 
 $f(x_t) - f^* \leq \frac{\mu}{e^{\mu t}-1} D_h(x^*, x_0)$.
@@ -262,7 +242,7 @@ $f(x_t) - f^* \leq \frac{\mu}{e^{\mu t}-1} D_h(x^*, x_0)$.
 :::
 
 
-::: {.legacy-remark .legacy-statement}
+::: {.remark-box}
 
 *Remark.* Observe that
 $\lim_{\mu \to 0} \frac{\mu}{e^{\mu t}-1} = \big( {\left.\frac{d}{d\mu}\right|_{\mu=0}} e^{\mu t} \big)^{-1} = \frac1t$.
@@ -272,7 +252,7 @@ could be shown by adapting the arguments.
 
 :::
 
-::: {.legacy-proof .legacy-statement}
+::: {.proof-box}
 
 *Proof.* By definition of MF,
 
@@ -344,7 +324,7 @@ potential difficulty is to properly specify what is meant by "dual".
 
 One can check by applying the definitions the following.
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition.** Suppose $\mathcal{Z}= \mathbb{R}^d$. Then MF is
 equivalent to 
@@ -372,7 +352,7 @@ Recall that the link function $h$ is defined as a function
 $\mathcal{Z}\to \mathbb{R}$, so the notation $\nabla h^*$ itself
 deserves some clarification.
 
-::: {.definition .legacy-statement}
+::: {.definition-box}
 
 **Definition.** The gradient of the strictly convex and differentiable
 function $h: \mathcal{Z}\to \mathbb{R}$ is the mapping
@@ -392,7 +372,7 @@ $(\nabla h) \circ (\nabla h^*) = \mathop{\mathrm{id}}_{\mathop{\mathrm{Ker}}A}$.
 
 :::
 
-::: {.proposition .legacy-statement}
+::: {.proposition-box}
 
 **Proposition.** Denote by $\Pi$ the orthogonal projector from
 $\mathbb{R}^d$ onto $\mathop{\mathrm{Ker}}A$. MF is equivalent to
@@ -416,7 +396,7 @@ y_t = y^* + e^{-t} (y_0 - y^*).$$
 
 :::
 
-::: {.legacy-proof .legacy-statement}
+::: {.proof-box}
 
 *Proof.* The first part of the proposition follows from the definition
 of MF and from the fact that
@@ -460,7 +440,7 @@ $$f(x_t) - (\inf f) = \sum_{n=2}^\infty \frac{1}{n (n-2)!} \left[ \nabla^n f^*(0
 In the case with linear equality constraints, actually the same
 derivation applies verbatim. So we have proved:
 
-::: {.theorem .legacy-statement}
+::: {.theorem-box}
 
 **Theorem.** Suppose $f(x) = D_h(x,x^*)$ for some
 $x^* \in \mathcal{Z}$. Denote by $f^*$ the convex conjugate
