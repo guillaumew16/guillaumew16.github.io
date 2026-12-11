@@ -395,7 +395,7 @@ $x$-marginal of $\mu$. Stated in terms of
 $\rho_t(x,p) = \frac{\mathrm{d}\mu_t}{\mathrm{d}\nu}(x,p)$, this
 rewrites
 $$\partial_t \rho_t = -p \cdot \nabla_x \rho_t + \nabla V(x) \cdot \nabla_p \rho_t + \gamma (\Delta_p \rho_t - p \cdot \nabla_p \rho_t)
-\eqqcolon -L \rho_t.$$ {#eq-UL_PDE_rho}
+\mathrel{=:} -L \rho_t.$$ {#eq-UL_PDE_rho}
 Here, $L$ is an operator over the Hilbert
 space $L^2_\nu(\mathbb{R}^d \times \mathbb{R}^d)$. So the
 infinite-dimensional nature of the dynamics is conceptually manageable,
