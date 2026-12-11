@@ -76,21 +76,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>
-/* Keep wide equations within the article column. */
-.post-self-mirror-flow .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-/* Box styles for statements without a suitable shared class. */
-.post-self-mirror-flow .legacy-assumption,
-.post-self-mirror-flow .legacy-proof,
-.post-self-mirror-flow .legacy-remark {
-  border-left: 4px solid #b0b0b0; background: #f5f5f560;
-  padding: 1em; margin: 1em 0; border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0,0,0,.1);
-}
-.post-self-mirror-flow .legacy-assumption { border-left-color: #647eb7; background: #eef3ff; }
-.post-self-mirror-flow .legacy-proof { border-left-color: #aaa; background: #f5f5f5; }
-.post-self-mirror-flow .legacy-proof::after { content: "\25fc"; display: block; text-align: right; }
-</style>
+<script>
+  window.MathJax = {
+    output: { displayOverflow: "scroll" }
+  };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -125,7 +115,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed post-self-mirror-flow quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
@@ -242,25 +232,25 @@ window.Quarto = {
 <p><span class="math display">\[\label{eq:pb} \tag{2}
 \min_{x \in \mathcal{Z}} f(x)\]</span></p>
 <p>where the constraint set <span class="math inline">\(\mathcal{Z}\)</span> is linear, i.e., <span class="math inline">\(\mathcal{Z}= \left\{ x \in \mathbb{R}^d ; Ax = b \right\}\)</span> for some <span class="math inline">\(A \in \mathbb{R}^{m \times d}\)</span> and <span class="math inline">\(b \in \mathbb{R}^m\)</span>. Furthermore, we assume that we have first-order access to <span class="math inline">\(f\)</span>, as well as to <span class="math inline">\(h\)</span> and <span class="math inline">\(h^*\)</span> for some strictly convex “link function” <span class="math inline">\(h: \mathcal{Z}\to \mathbb{R}\)</span>. For simplicity we assume <span class="math inline">\(f\)</span>, <span class="math inline">\(h\)</span> and <span class="math inline">\(h^*\)</span> are <span class="math inline">\(C^3\)</span>.</p>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition (<a href="#ref-amid-warmuth">[7]</a>).</strong> For an initial point <span class="math inline">\(x_0 \in \mathcal{Z}\)</span>, the Mirror Flow (MF) of <span class="math inline">\(f\)</span> with link function <span class="math inline">\(h\)</span> is the unique curve <span class="math inline">\((x_t)_t\)</span> such that <span class="math inline">\(x_{t=0} = x_0\)</span> and</p>
 <p><span class="math display">\[\frac{dx_t}{dt} = -\Phi_{x_t}^{-1} P_{x_t} \nabla f(x_t)\]</span></p>
 <p>where <span class="math inline">\(\Phi_x = \nabla^2 h(x)\)</span> and <span class="math inline">\(P_x = I_d - A^\top \left[ A \Phi_x^{-1} A^\top \right]^{-1} A \Phi_x^{-1}\)</span>.</p>
 </div>
-<div class="legacy-remark legacy-statement page-columns page-full">
+<div class="remark-box page-columns page-full">
 <p><em>Remark.</em> One can check that <span class="math inline">\(P_x^2 = P_x\)</span> and <span class="math inline">\(P_x \Phi_x = \Phi_x P_x^\top\)</span>, and that <span class="math inline">\(P_x^\top\)</span> is the orthogonal projection onto <span class="math inline">\(\mathop{\mathrm{Ker}}A\)</span> w.r.t.&nbsp;the inner product <span class="math inline">\(\left\langle \cdot, \cdot \right\rangle_{\Phi_x}\)</span>. <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
 <div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;To check this, note that <span class="math inline">\(P_x A^\top = 0\)</span> and <span class="math inline">\(\mathop{\mathrm{Ker}}P_x = \mathop{\mathrm{Im}}(I_d - P_x) \subset \mathop{\mathrm{Im}}A^\top\)</span>.</p></div></div></div>
 <p>When analyzing the convergence of MF, the following conditions turn out to be quite natural.</p>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition (<a href="#ref-lu-freund-nesterov">[4]</a>).</strong> Let <span class="math inline">\(\mathcal{Z}\subset \mathbb{R}^d\)</span> be a convex set, <span class="math inline">\(f, h: \mathcal{Z}\to \mathbb{R}\cup \{\infty\}\)</span> and <span class="math inline">\(L, \mu \geq 0\)</span>. Denote by <span class="math inline">\(\mathrm{relint}(\mathcal{Z})\)</span> the relative interior of <span class="math inline">\(\mathcal{Z}\)</span> and by <span class="math inline">\(D_f(x, x') = f(x) - f(x') - \nabla f(x')^\top (x-x')\)</span> the Bregman divergence of <span class="math inline">\(f\)</span>.</p>
 <p><span class="math inline">\(f\)</span> is called <span class="math inline">\(L\)</span>-smooth relatively to <span class="math inline">\(h\)</span> if <span class="math inline">\(\forall x, x' \in \mathrm{relint}(\mathcal{Z}), D_f(x, x') \leq L D_h(x, x')\)</span>.</p>
 <p><span class="math inline">\(f\)</span> is called <span class="math inline">\(\mu\)</span>-strongly convex relatively to <span class="math inline">\(h\)</span> if <span class="math inline">\(\forall x, x' \in \mathrm{relint}(\mathcal{Z}), D_f(x, x') \geq \mu D_h(x, x')\)</span>.</p>
 </div>
 <p>In this post, we are interested in the convergence of MF for&nbsp;<span class="math inline">\(\eqref{eq:pb}\)</span> under the assumption of relative strong convexity:</p>
-<div class="legacy-assumption legacy-statement">
+<div class="assumption-box">
 <p><strong>Assumption.</strong> <span class="math inline">\(f\)</span> is <span class="math inline">\(\mu\)</span>-strongly convex relatively to <span class="math inline">\(h\)</span>. Moreover, <span class="math inline">\(f\)</span> has a unique minimizer, and we denote <span class="math inline">\(x^* = \mathop{\mathrm{arg\,min}}f\)</span> and <span class="math inline">\(f^* = f(x^*)\)</span>. We also denote by <span class="math inline">\((x_t)_t\)</span> a MF of <span class="math inline">\(f\)</span> with link function <span class="math inline">\(h\)</span>.</p>
 </div>
-<div class="legacy-remark legacy-statement">
+<div class="remark-box">
 <p><em>Remark.</em> We have <span class="math inline">\(f(x) - f^* = D_f(x, x^*)\)</span>. Indeed,</p>
 <p><span class="math display">\[f(x) - f^* - D_f(x, x^*)
 = \nabla f(x^*)^\top (x - x^*)
@@ -272,10 +262,10 @@ window.Quarto = {
 <section id="the-classical-optimization-analysis" class="level1">
 <h1>The classical optimization analysis</h1>
 <p>The following proposition establishes contraction in <span class="math inline">\(D_h(x^*, \cdot)\)</span>. It appeared as <a href="#ref-yao-huang-yang">[10, Theorem&nbsp;1]</a> in the context of Fisher-Rao gradient flows (generalizations of birth-death dynamics).</p>
-<div class="proposition legacy-statement">
+<div class="proposition-box">
 <p><strong>Proposition.</strong> We have <span class="math inline">\(D_h(x^*, x_t) \leq e^{-\mu t} D_h(x^*, x_0)\)</span>.</p>
 </div>
-<div class="legacy-proof legacy-statement">
+<div class="proof-box">
 <p><em>Proof.</em> We have</p>
 <p><span class="math display">\[\frac{d}{dt} D_h(x^*, x_t)
 = \nabla f(x_t)^\top (x^*-x_t)
@@ -295,13 +285,13 @@ window.Quarto = {
 <p>To conclude, note that <span class="math inline">\(P_{x_t}^\top (x^* - x_t) = x^* - x_t\)</span> since <span class="math inline">\(x^* - x_t \in \mathop{\mathrm{Ker}}A\)</span> since <span class="math inline">\(x^*, x_t \in \mathcal{Z}\)</span>.</p>
 </div>
 <p>The above result can be deduced by taking the small-timestep limit of the original argument of <a href="#ref-lu-freund-nesterov">[4, Theorem&nbsp;3.1]</a>; in fact by adapting more attentively the original argument, we have the following convergence in function value.</p>
-<div class="proposition legacy-statement">
+<div class="proposition-box">
 <p><strong>Proposition.</strong> We have that <span class="math inline">\(t \mapsto f(x_t)\)</span> is non-increasing and <span class="math inline">\(f(x_t) - f^* \leq \frac{\mu}{e^{\mu t}-1} D_h(x^*, x_0)\)</span>.</p>
 </div>
-<div class="legacy-remark legacy-statement">
+<div class="remark-box">
 <p><em>Remark.</em> Observe that <span class="math inline">\(\lim_{\mu \to 0} \frac{\mu}{e^{\mu t}-1} = \big( {\left.\frac{d}{d\mu}\right|_{\mu=0}} e^{\mu t} \big)^{-1} = \frac1t\)</span>. This suggests that when <span class="math inline">\(f\)</span> is only convex, we still have convergence of MF in function value with the rate <span class="math inline">\(1/t\)</span>. This is indeed the case, as could be shown by adapting the arguments.</p>
 </div>
-<div class="legacy-proof legacy-statement">
+<div class="proof-box">
 <p><em>Proof.</em> By definition of MF,</p>
 <p><span class="math display">\[\frac{d}{dt} f(x_t) = -\nabla f(x_t)^\top \Phi_{x_t}^{-1} P_{x_t} \nabla f(x_t).\]</span></p>
 <p>Since <span class="math inline">\(P_x^2 = P_x\)</span> and <span class="math inline">\(P_x \Phi_x = \Phi_x P_x^\top\)</span>, then <span class="math inline">\(\Phi_x^{-1} P_x = (\Phi_x^{-1} P_x) P_x = P_x^\top \Phi_x^{-1} P_x\)</span> is symmetric positive-semidefinite. Hence <span class="math inline">\(\frac{d}{dt} f(x_t) \leq 0\)</span>.</p>
@@ -342,7 +332,7 @@ f(x_t) - f^*
 <section id="unconstrained-case" class="level4">
 <h4 class="anchored" data-anchor-id="unconstrained-case">Unconstrained case.</h4>
 <p>One can check by applying the definitions the following.</p>
-<div class="proposition legacy-statement">
+<div class="proposition-box">
 <p><strong>Proposition.</strong> Suppose <span class="math inline">\(\mathcal{Z}= \mathbb{R}^d\)</span>. Then MF is equivalent to</p>
 <p><span class="math display">\[x_t = \nabla h^*(y_t)
 ~~\text{and}~~
@@ -357,14 +347,14 @@ y_t = y^* + e^{-t} (y_0 - y^*).\]</span></p>
 <section id="with-linear-equality-constraints" class="level4">
 <h4 class="anchored" data-anchor-id="with-linear-equality-constraints">With linear equality constraints.</h4>
 <p>Recall that the link function <span class="math inline">\(h\)</span> is defined as a function <span class="math inline">\(\mathcal{Z}\to \mathbb{R}\)</span>, so the notation <span class="math inline">\(\nabla h^*\)</span> itself deserves some clarification.</p>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition.</strong> The gradient of the strictly convex and differentiable function <span class="math inline">\(h: \mathcal{Z}\to \mathbb{R}\)</span> is the mapping <span class="math inline">\(\nabla h: \mathcal{Z}\to \mathop{\mathrm{Ker}}A\)</span> such that</p>
 <p><span class="math display">\[\forall v \in \mathop{\mathrm{Ker}}A,~
 h(x + \varepsilon v) - h(x) = \varepsilon v^\top \nabla h(x) + o(\varepsilon).\]</span></p>
 <p>The convex conjugate of <span class="math inline">\(h\)</span> is the function <span class="math inline">\(h^*: \mathop{\mathrm{Ker}}A \to \mathbb{R}\)</span> defined by <span class="math inline">\(h^*(y) = \sup_{x \in \mathcal{Z}} x^\top y - h(x)\)</span>, and <span class="math inline">\(\nabla h^*\)</span> is defined similarly to <span class="math inline">\(\nabla h\)</span>.</p>
 <p>One can show that it holds <span class="math inline">\((\nabla h^*) \circ (\nabla h) = \mathop{\mathrm{id}}_{\mathcal{Z}}\)</span> and <span class="math inline">\((\nabla h) \circ (\nabla h^*) = \mathop{\mathrm{id}}_{\mathop{\mathrm{Ker}}A}\)</span>.</p>
 </div>
-<div class="proposition legacy-statement">
+<div class="proposition-box">
 <p><strong>Proposition.</strong> Denote by <span class="math inline">\(\Pi\)</span> the orthogonal projector from <span class="math inline">\(\mathbb{R}^d\)</span> onto <span class="math inline">\(\mathop{\mathrm{Ker}}A\)</span>. MF is equivalent to <span class="math inline">\(x_t = \nabla h^*(y_t)\)</span>, i.e., <span class="math inline">\(y_t = \nabla h(x_t) \in \mathop{\mathrm{Ker}}A\)</span>, and</p>
 <p><span class="math display">\[\frac{dy_t}{dt}
 = -\nabla^2 h(x_t) \Phi_{x_t}^{-1} P_{x_t} \nabla f(x_t)
@@ -377,7 +367,7 @@ h(x + \varepsilon v) - h(x) = \varepsilon v^\top \nabla h(x) + o(\varepsilon).\]
 ~~~~\text{so}~~~~
 y_t = y^* + e^{-t} (y_0 - y^*).\]</span></p>
 </div>
-<div class="legacy-proof legacy-statement">
+<div class="proof-box">
 <p><em>Proof.</em> The first part of the proposition follows from the definition of MF and from the fact that <span class="math inline">\(\Pi P_x = \Pi (I_d - A^\top \left[ A \Phi_x^{-1} A^\top \right]^{-1} A \Phi_x^{-1}) = \Pi\)</span>, since <span class="math inline">\(A \Pi^\top = A \Pi = 0\)</span>. The rest of the proposition can be checked directly.</p>
 </div>
 </section>
@@ -399,7 +389,7 @@ f(\tilde{x}_\tau)
 <p>Hence, substituting <span class="math inline">\(t\)</span> such that <span class="math inline">\(1-\tau = e^{-t}\)</span>, we have <span class="math inline">\(\tilde{x}_\tau = x_t\)</span> and</p>
 <p><span class="math display">\[f(x_t) - (\inf f) = \sum_{n=2}^\infty \frac{1}{n (n-2)!} \left[ \nabla^n f^*(0) : Y^{\otimes n} \right] e^{-nt}.\]</span></p>
 <p>In the case with linear equality constraints, actually the same derivation applies verbatim. So we have proved:</p>
-<div class="theorem legacy-statement">
+<div class="theorem-box">
 <p><strong>Theorem.</strong> Suppose <span class="math inline">\(f(x) = D_h(x,x^*)\)</span> for some <span class="math inline">\(x^* \in \mathcal{Z}\)</span>. Denote by <span class="math inline">\(f^*\)</span> the convex conjugate of&nbsp;<span class="math inline">\({\left.f\right|_{\mathcal{Z}}}\)</span>, defined by <span class="math inline">\(f^*(y) = \sup_{x \in \mathcal{Z}} x^\top y - f(x)\)</span>. Then</p>
 <p><span class="math display">\[f(x_t) = \sum_{n=2}^\infty \frac{1}{n (n-2)!} \left[ {\left.\frac{d^n}{dz^n}\right|_{z=0}} f^*(zY) \right] e^{-nt}
 ~~~~\text{where}~~

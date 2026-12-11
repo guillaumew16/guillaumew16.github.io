@@ -76,19 +76,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>
-/* Keep wide equations within the article column. */
-.post-frdt-generalities .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-/* Box styles for statements without a suitable shared class. */
-.post-frdt-generalities .legacy-proof,
-.post-frdt-generalities .legacy-remark {
-  border-left: 4px solid #b0b0b0; background: #f5f5f560;
-  padding: 1em; margin: 1em 0; border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0,0,0,.1);
-}
-.post-frdt-generalities .legacy-proof { border-left-color: #aaa; background: #f5f5f5; }
-.post-frdt-generalities .legacy-proof::after { content: "\25fc"; display: block; text-align: right; }
-</style>
+<script>
+  window.MathJax = {
+    output: { displayOverflow: "scroll" }
+  };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -123,7 +115,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed post-frdt-generalities quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -252,7 +244,7 @@ window.Quarto = {
 <section id="sec:FRDT" class="level3 page-columns page-full">
 <h3 class="anchored" data-anchor-id="sec:FRDT">Fenchel-Rockafellar duality theorem (FRDT)</h3>
 <p>Let us state the FRDT with machine-learning-friendly notation, as motivated above.</p>
-<div class="theorem legacy-statement">
+<div class="theorem-box">
 <p><strong>Theorem (FRDT).</strong> Let <span class="math inline">\(\mathcal{W}\)</span> and <span class="math inline">\(\mathcal{Y}\)</span> be two real Banach spaces. Let <span class="math inline">\(\Psi \in \Gamma(\mathcal{W})\)</span>, let <span class="math inline">\(\mathcal{L}\in \Gamma(\mathcal{Y})\)</span>, and let <span class="math inline">\(V: \mathcal{W}\to \mathcal{Y}\)</span> be a bounded linear operator. Consider the primal problem</p>
 <p><span class="math display">\[\label{eq:FRDT_primal} \tag{P}
 \min_{w \in \mathcal{W}} \Psi(w) + \mathcal{L}(V w) =: P(w)
@@ -280,7 +272,7 @@ V w \in \partial \mathcal{L}^*(a)
 <li><p><span class="math inline">\(w \in S_P\)</span> iff there exists <span class="math inline">\(a \in \mathcal{Y}^*\)</span> such that <span class="math inline">\(\eqref{eq:FRDT_KKT_Psi}\)</span> and <span class="math inline">\(\eqref{eq:FRDT_KKT_L}\)</span>, iff there exists <span class="math inline">\(a \in S_D\)</span> such that <span class="math inline">\(\eqref{eq:FRDT_KKT_L}\)</span>.</p></li>
 </ul>
 </div>
-<div class="legacy-proof legacy-statement page-columns page-full">
+<div class="proof-box page-columns page-full">
 <p><em>Proof (sketched).</em> The actual proof is much more complicated, <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> but hinges on the following calculation which is enough to gain intuition:</p>
 <div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;The proof can be found in Section 31 of Rockafellar’s 1970 book <a href="https://press.princeton.edu/books/paperback/9780691015866/convex-analysis"><em>Convex Analysis</em></a> and on <a href="https://pwacker.com/fenchelrockafellar.html">this webpage</a>, which also contains nice illustrative drawings. Apparently <a href="https://dohmatob.github.io/research/2019/10/31/duality.html">this blog post series</a> was also planning to nicely present the proof, but it hasn’t been updated in a while.</p></div></div><p><span class="math display">\[
 \begin{aligned}
@@ -299,10 +291,10 @@ V w \in \partial \mathcal{L}^*(a)
 <li><p><span class="math inline">\(F(w,a) = D(a)\)</span> i.e <span class="math inline">\(\left\langle w, -V^* a \right\rangle_\mathcal{Y}- \Psi(w) = \Psi^*(-V^*a)\)</span>, i.e <span class="math inline">\(w\)</span> saturates the Fenchel-Young inequality, i.e <span class="math inline">\(w \in \partial \Psi^*(-V^* a)\)</span>.</p></li>
 </ul>
 </div>
-<div class="legacy-remark legacy-statement">
+<div class="remark-box">
 <p><em>Remark.</em> The condition that <span class="math inline">\(0 \in \text{interior}( V(\mathop{\mathrm{dom}}\Psi)- \mathop{\mathrm{dom}}\mathcal{L})\)</span> is morally just a variant of Slater’s condition: “there exists a strictly feasible point”. There are other constraint qualification conditions that imply strong duality.</p>
 </div>
-<div class="legacy-remark legacy-statement">
+<div class="remark-box">
 <p><em>Remark.</em> The adjoint of the evaluation operator, <span class="math inline">\(V^*\)</span>, is simply given by</p>
 <p><span class="math display">\[
 \forall a \in \mathcal{Y}^* = \mathbb{R}^n,~

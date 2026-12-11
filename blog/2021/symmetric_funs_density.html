@@ -76,14 +76,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>
-/* Supplement the shared styles.css only for this migrated post. */
-.symmetric-density .math-statement::before { content: attr(data-label); font-weight: bold; }
-.symmetric-density .density-lemma, .symmetric-density .density-proof { padding: 1em; margin: 1em 0; border-left: 4px solid #aaa; border-radius: 4px; background: #f5f5f5; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
-.symmetric-density .density-lemma { border-left-color: #c9a227; background: #fffbe6; }
-.symmetric-density .density-proof::before { font-weight: normal; font-style: italic; }
-.symmetric-density .density-proof::after { content: "\25FC"; display: block; text-align: right; }
-</style>
+<script>
+  window.MathJax = {
+    output: { displayOverflow: "scroll" }
+  };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -118,7 +115,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed symmetric-density quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -227,8 +224,9 @@ window.Quarto = {
 </section>
 <section id="the-result-and-why-it-looks-surprising-to-me" class="level3 page-columns page-full">
 <h3 class="anchored" data-anchor-id="the-result-and-why-it-looks-surprising-to-me">The result and why it looks surprising to me</h3>
-<div class="proposition math-statement page-columns page-full" data-label="Proposition (main result). ">
-<p>Let <span class="math inline">\(1 \leq p &lt; \infty\)</span>. The set <span class="math inline">\(\left\lbrace f^{\otimes n}(\boldsymbol{t}) ;~ f \in L^p(\mathbb{R}) \right\rbrace\)</span> has its linear span dense in <span class="math inline">\(L^p_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span>.</p>
+<div class="proposition-box page-columns page-full">
+<p><strong>Proposition (main result).</strong><br>
+Let <span class="math inline">\(1 \leq p &lt; \infty\)</span>. The set <span class="math inline">\(\left\lbrace f^{\otimes n}(\boldsymbol{t}) ;~ f \in L^p(\mathbb{R}) \right\rbrace\)</span> has its linear span dense in <span class="math inline">\(L^p_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span>.</p>
 <p>The set <span class="math inline">\(\left\lbrace f^{\otimes n}(\boldsymbol{t}) ;~ f \in C_0(\mathbb{R}) \right\rbrace\)</span> has its linear span dense in <span class="math inline">\(C_{0 \mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 <div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;I’m pretty sure the same holds if <span class="math inline">\(C_0\)</span> is replaced by <span class="math inline">\(C_b\)</span>, i.e, if we consider bounded continuous functions, instead of vanishing continuous.</p></div></div></div>
 <p>More explicitly: <em>any <span class="math inline">\(g(\boldsymbol{t}) \in C_{0 \mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span> is arbitrarily-well uniformly approximated by finite sums of the form <span class="math inline">\(\sum_{i \leq m} f_i(t_1)...f_i(t_n)\)</span></em> (<span class="math inline">\(m &lt; \infty\)</span>, <span class="math inline">\(f_i \in C_0(\mathbb{R})\)</span>).</p>
@@ -238,12 +236,14 @@ window.Quarto = {
 <p>If in addition <span class="math inline">\(g(\boldsymbol{t})\)</span> is permutation-invariant, then the lemma below shows that <span class="math inline">\(\mathop{\mathrm{Sym}}P(\boldsymbol{t})\)</span> is also an <span class="math inline">\(\varepsilon\)</span>-approximation of <span class="math inline">\(g(\boldsymbol{t})\)</span>, and it can be written as <span class="math inline">\(\mathop{\mathrm{Sym}}P(\boldsymbol{t}) = \sum_{\alpha \in \mathbb{N}^n} a_\alpha \mathop{\mathrm{Sym}}\boldsymbol{t}^\alpha = \sum_{\alpha \in \mathbb{N}^n} \sum_{\sigma \in \mathfrak{S}_n} \frac{a_\alpha}{n!} t_1^{\alpha_{\sigma(1)}} ... t_n^{\alpha_{\sigma(n)}}.\)</span></p>
 </blockquote>
 <p>This does not show that <span class="math inline">\(g(\boldsymbol{t})\)</span> can be approximated by a finite combination of symmetric tensor functions, as the reasoning may yield approximators such as <span class="math inline">\(t_1 t_2^3 + t_1^3 t_2\)</span> (if <span class="math inline">\(n=2\)</span>), which are not of the required form.</p>
-<div class="density-lemma math-statement" data-label="Lemma (the aforementioned lemma). ">
-<p>For any function <span class="math inline">\(g(\boldsymbol{t})\)</span> over <span class="math inline">\(\mathbb{R}^n\)</span> and any <span class="math inline">\(1 \leq p \leq \infty\)</span>, it holds: <span class="math inline">\(\left\lVert \mathop{\mathrm{Sym}}g \right\rVert_{L^p} \leq \left\lVert g \right\rVert_{L^p}\)</span>.</p>
+<div class="lemma-box">
+<p><strong>Lemma (the aforementioned lemma).</strong><br>
+For any function <span class="math inline">\(g(\boldsymbol{t})\)</span> over <span class="math inline">\(\mathbb{R}^n\)</span> and any <span class="math inline">\(1 \leq p \leq \infty\)</span>, it holds: <span class="math inline">\(\left\lVert \mathop{\mathrm{Sym}}g \right\rVert_{L^p} \leq \left\lVert g \right\rVert_{L^p}\)</span>.</p>
 <p>For any permutation-invariant <span class="math inline">\(g(\boldsymbol{t})\)</span> and any function <span class="math inline">\(h(\boldsymbol{t})\)</span>, if <span class="math inline">\(\left\lVert g - h \right\rVert_{L^p} \leq \varepsilon\)</span>, then <span class="math inline">\(\left\lVert g - \mathop{\mathrm{Sym}}h \right\rVert_{L^p} \leq \varepsilon\)</span>.</p>
 </div>
-<div class="density-proof math-statement" data-label="Proof. ">
-<p>Let any function <span class="math inline">\(g(\boldsymbol{t})\)</span> over <span class="math inline">\(\mathbb{R}^n\)</span> and any <span class="math inline">\(1 \leq p \leq \infty\)</span>. By definition of the <span class="math inline">\(L^p\)</span> norm,</p>
+<div class="proof-box">
+<p><em>Proof.</em><br>
+Let any function <span class="math inline">\(g(\boldsymbol{t})\)</span> over <span class="math inline">\(\mathbb{R}^n\)</span> and any <span class="math inline">\(1 \leq p \leq \infty\)</span>. By definition of the <span class="math inline">\(L^p\)</span> norm,</p>
 <p><span class="math display">\[
 \left\lVert \mathop{\mathrm{Sym}}g \right\rVert_{L^p} = \left\lVert  \frac{1}{n!} \sum_{\sigma \in \mathfrak{S}_n} g(\boldsymbol{t}_\sigma)  \right\rVert_{L^p}
         \leq \frac{1}{n!} \sum_{\sigma \in \mathfrak{S}_n} \left\lVert g(\boldsymbol{t}_\sigma) \right\rVert_{L^p}
@@ -262,17 +262,20 @@ window.Quarto = {
 <h3 class="anchored" data-anchor-id="brief-proof-of-the-result">Brief proof of the result</h3>
 <p>In this section we prove the <span class="math inline">\(L^p/L^q\)</span> (<span class="math inline">\(1 \leq p &lt; \infty\)</span>) part of the proposition; the <span class="math inline">\(C_0/\mathcal{M}\)</span> part can be proved by the same arguments, with minor modifications.</p>
 <p>I assume the reader is familiar with the basics of functional analysis and duality in Banach spaces. Recall the following density criterion, which is a consequence of the Hahn-Banach theorem (as are many things):</p>
-<div class="density-lemma math-statement" data-label="Lemma (density criterion). ">
-<p>Let <span class="math inline">\(E\)</span> be a Banach space and <span class="math inline">\(A\)</span> a subset. <span class="math inline">\(\begin{aligned} \mathop{\mathrm{span}}(A) \text{ is dense in } E &amp;&amp; \iff &amp;&amp; \left\lbrace X \in E';~ \forall a \in A, \left\langle a, X \right\rangle_E = 0 \right\rbrace = \{ 0_{E'} \}. \end{aligned}\)</span></p>
+<div class="lemma-box">
+<p><strong>Lemma (density criterion).</strong><br>
+Let <span class="math inline">\(E\)</span> be a Banach space and <span class="math inline">\(A\)</span> a subset. <span class="math inline">\(\begin{aligned} \mathop{\mathrm{span}}(A) \text{ is dense in } E &amp;&amp; \iff &amp;&amp; \left\lbrace X \in E';~ \forall a \in A, \left\langle a, X \right\rangle_E = 0 \right\rbrace = \{ 0_{E'} \}. \end{aligned}\)</span></p>
 </div>
 <p>The set on the right is sometimes denoted <span class="math inline">\(A^\perp\)</span> and called the <em>annihilator</em> of <span class="math inline">\(A\)</span>. Note that <span class="math inline">\(A^\perp = (\mathop{\mathrm{span}}(A))^\perp\)</span>. In the case where <span class="math inline">\(E\)</span> is a Euclidean space, <span class="math inline">\(A^\perp\)</span> is just (up to isometry) the orthogonal complement of <span class="math inline">\(\mathop{\mathrm{span}}(A)\)</span>.</p>
 <p>The proposition will be proved by applying the above density criterion. To do so we will need the following intuitively obvious lemma, characterizing the dual of <span class="math inline">\(L^p_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span>. A formal and rather uninteresting proof can be found in appendix of the <a href="https://guillaumew16.github.io/assets/pdf/symmetric_funs_density.pdf">LaTeX version</a>.</p>
-<div class="density-lemma math-statement" data-label="Lemma. ">
-<p>The dual of <span class="math inline">\(L^p_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span> is isometrically isomorphic to <span class="math inline">\(L^q_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span>.</p>
+<div class="lemma-box">
+<p><strong>Lemma.</strong><br>
+The dual of <span class="math inline">\(L^p_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span> is isometrically isomorphic to <span class="math inline">\(L^q_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span>.</p>
 </div>
 <p>We can now prove the proposition. The main argument is extracted from (Boyd Chua Desoer 1984, Theorem 2.5.2) in the context of Volterra series.</p>
-<div class="density-proof math-statement" data-label="Proof (of proposition). ">
-<p>To apply the density criterion to <span class="math inline">\(A = \left\lbrace f^{\otimes n}(\boldsymbol{t}) ;~ f \in L^p(\mathbb{R}) \right\rbrace\)</span> and <span class="math inline">\(E = L^p_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span>, let <span class="math inline">\(h \in E' \simeq L^q_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span> such that <span class="math inline">\(\left\langle f^{\otimes n}, h \right\rangle_{L^p} = 0\)</span> for all <span class="math inline">\(f \in L^p(\mathbb{R})\)</span>. Let us show that <span class="math inline">\(h=0\)</span>, from which the proposition will follow.</p>
+<div class="proof-box">
+<p><em>Proof (of proposition).</em><br>
+To apply the density criterion to <span class="math inline">\(A = \left\lbrace f^{\otimes n}(\boldsymbol{t}) ;~ f \in L^p(\mathbb{R}) \right\rbrace\)</span> and <span class="math inline">\(E = L^p_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span>, let <span class="math inline">\(h \in E' \simeq L^q_{\mathop{\mathrm{Sym}}}(\mathbb{R}^n)\)</span> such that <span class="math inline">\(\left\langle f^{\otimes n}, h \right\rangle_{L^p} = 0\)</span> for all <span class="math inline">\(f \in L^p(\mathbb{R})\)</span>. Let us show that <span class="math inline">\(h=0\)</span>, from which the proposition will follow.</p>
 <p>Denote <span class="math inline">\(\Phi_h: L^p(\mathbb{R}) \to \mathbb{R}\)</span> the <span class="math inline">\(n\)</span>-homogeneous map</p>
 <p><span class="math display">\[
 \Phi_h[f]

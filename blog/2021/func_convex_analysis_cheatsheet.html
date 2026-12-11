@@ -76,18 +76,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>
-/* Keep wide equations within the article column. */
-.post-func-convex-analysis-cheatsheet .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-/* Box styles for statements without a suitable shared class. */
-.post-func-convex-analysis-cheatsheet .legacy-lemma,
-.post-func-convex-analysis-cheatsheet .legacy-remark {
-  border-left: 4px solid #b0b0b0; background: #f5f5f560;
-  padding: 1em; margin: 1em 0; border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0,0,0,.1);
-}
-.post-func-convex-analysis-cheatsheet .legacy-lemma { border-left-color: #c9a227; background: #fffbe6; }
-</style>
+<script>
+  window.MathJax = {
+    output: { displayOverflow: "scroll" }
+  };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -122,7 +115,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed post-func-convex-analysis-cheatsheet quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -221,7 +214,7 @@ window.Quarto = {
 <section id="functional-analysis-banach-duality" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="functional-analysis-banach-duality">Functional analysis (Banach duality)</h2>
 <p>Beyond finite dimension, Banach spaces are a simple and natural level of abstraction for discussing convex analysis. This section is mostly extracted from the appendix of my <a href="https://guillaumew16.github.io/assets/pdf/Master_s_thesis_report-final.pdf">Master’s thesis</a>.</p>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition (Banach space).</strong> A metric space <span class="math inline">\((E,d)\)</span> is called <em>complete</em> if all Cauchy sequences <span class="math inline">\((u_n)_n \in E^\mathbb{N}\)</span> converge in <span class="math inline">\(E\)</span>.</p>
 <p>A <em>Banach space</em> <span class="math inline">\((E, \left\lVert \cdot \right\rVert_E)\)</span> is a vector space equipped with a norm for which it is a complete space.</p>
 <p>A <em>Hilbert space</em> <span class="math inline">\((H, \left\langle \cdot, \cdot \right\rangle_H)\)</span> is a vector space equipped with an inner product that is complete for the induced norm <span class="math inline">\(\left\lVert x \right\rVert_H^2 = \left\langle x, x \right\rangle_H\)</span>.</p>
@@ -231,21 +224,21 @@ window.Quarto = {
 </div>
 <section id="duality-in-banach-spaces" class="level3">
 <h3 class="anchored" data-anchor-id="duality-in-banach-spaces">Duality in Banach spaces</h3>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition (dual space).</strong> The <em>(topological) dual</em> of a Banach space <span class="math inline">\(E\)</span> is the space of bounded linear forms <span class="math inline">\(E' = \mathcal{L}_b(E, \mathbb{R})\)</span>. It is equipped with the norm <span class="math inline">\(\left\lVert X \right\rVert_{E'} := \sup_{\left\lVert x \right\rVert_E \leq 1} \left\lvert X(x) \right\rvert\)</span>. <span class="math inline">\(E'\)</span> is itself a Banach space.</p>
 <p>The <em>duality bracket</em> of <span class="math inline">\(E\)</span> is the bilinear operator <span class="math inline">\(\left\langle \cdot, \cdot \right\rangle_E: E \times E' \to \mathbb{R}\)</span> defined by <span class="math inline">\(\left\langle x, X \right\rangle_E = X(x)\)</span>.</p>
 <p>The <em>bidual</em> of <span class="math inline">\(E\)</span> is the space <span class="math inline">\(E'' = (E')'\)</span>. <span class="math inline">\(E\)</span> can be embedded into <span class="math inline">\(E''\)</span> by <span class="math inline">\(x \mapsto x''\)</span>, where <span class="math inline">\(x''\)</span> is defined by: <span class="math inline">\(\forall X \in E',~ \left\langle X, x'' \right\rangle_{E'} = \left\langle x, X \right\rangle_E = X(x)\)</span>. It is not hard to show (using existence of norming functionals, see below) that this embedding is isometric i.e <span class="math inline">\(\left\lVert x \right\rVert_{(E')'} = \left\lVert x \right\rVert_E\)</span>.</p>
 <p><span class="math inline">\(E\)</span> is called a <em>reflexive</em> Banach space if the converse holds, i.e if any element of the bidual can also be seen as an element of the primal, i.e if <span class="math inline">\(E'' \simeq E\)</span>.</p>
 </div>
 <p>In this section, elements of the primal space will typically be denoted by lowercase letters e.g <span class="math inline">\(x \in E, y \in F\)</span>, and elements of the dual by uppercase letters e.g <span class="math inline">\(X \in E', Y \in F'\)</span>.</p>
-<div class="legacy-remark legacy-statement">
+<div class="remark-box">
 <p><em>Remark (bra-ket).</em> The duality bracket is very similar to the physicists’ bra-ket notation; except that here the primal is on the left and the dual is on the right, instead of the opposite.</p>
 <p>When <span class="math inline">\(E\)</span> is reflexive, then all the shorthands from the bra-ket notation can be used. That is, a dual element <span class="math inline">\(X\)</span> can be denoted without ambiguity as <span class="math inline">\(\left\langle \cdot, X \right\rangle_E\)</span>&nbsp;, and a primal element <span class="math inline">\(x = x''\)</span> as <span class="math inline">\(\left\langle x, \cdot \right\rangle_E\)</span>&nbsp;. Moreover, for a bounded operator <span class="math inline">\(T: E \to F\)</span>, we can write without ambiguity <span class="math inline">\(\left\langle Tx, Y \right\rangle_F = \left\langle x| T |Y \right\rangle\)</span>&nbsp;. However since there are many interesting Banach spaces that are not reflexive, we will not use such shorthands.</p>
 </div>
 </section>
 <section id="hahn-banach-theorem-and-useful-consequences" class="level3 page-columns page-full">
 <h3 class="anchored" data-anchor-id="hahn-banach-theorem-and-useful-consequences">Hahn-Banach theorem and useful consequences</h3>
-<div class="theorem legacy-statement">
+<div class="theorem-box">
 <p><strong>Theorem (Hahn-Banach).</strong> Let <span class="math inline">\(\underline{E}\)</span> be a linear subspace of a normed vector space <span class="math inline">\((E, \left\lVert \cdot \right\rVert)\)</span> and let <span class="math inline">\(f: \underline{E}\to \mathbb{R}\)</span> be a bounded linear form on <span class="math inline">\((\underline{E}, \left\lVert \cdot \right\rVert)\)</span>.</p>
 <p>Then there exists <span class="math inline">\(g: E \to \mathbb{R}\)</span> a bounded linear form on all of <span class="math inline">\(E\)</span>, such that</p>
 <ul>
@@ -255,17 +248,17 @@ window.Quarto = {
 <p>(Here the operator norms are with respect to their respective domains: <span class="math inline">\({\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert f \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert} = \sup_{x \in \underline{E}; \left\lVert x \right\rVert \leq 1} \left\lvert f(x) \right\rvert\)</span>, <span class="math inline">\({\left\vert\kern-0.25ex\left\vert\kern-0.25ex\left\vert g \right\vert\kern-0.25ex\right\vert\kern-0.25ex\right\vert} = \sup_{x \in E; \left\lVert x \right\rVert \leq 1} \left\lvert g(x) \right\rvert\)</span>.)</p>
 </div>
 <p>As one of the many important consequences of that theorem, we have the existence of norming functionals.</p>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition (norming functional).</strong> Let <span class="math inline">\(E\)</span> be a Banach space.</p>
 <p>For all <span class="math inline">\(x \in E \setminus \{0_E\}\)</span>, there exists <span class="math inline">\(X \in E'\)</span> such that <span class="math inline">\(X(x) = \left\langle x, X \right\rangle_E = \left\lVert x \right\rVert_E\)</span> and <span class="math inline">\(\left\lVert X \right\rVert_{E'} = 1\)</span>. <span class="math inline">\(X\)</span> is then called a <em>norming functional</em> of <span class="math inline">\(x\)</span>.</p>
 <p>By convention, any <span class="math inline">\(X \in B^{(E')}\)</span> will be called a norming functional of <span class="math inline">\(0_E\)</span>.</p>
 </div>
 <p>Importantly, the norming functional <span class="math inline">\(X\)</span> is not unique in general, and there is no generic way to construct it – the proof is not constructive. <a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> (This stands in contrast with the case of Hilbert spaces, where the norming functional is unique and given by the Riesz representation theorem.)</p>
-<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Or rather, to the pure functional analyst there is no satisfying way to construct a norming functional, but to the convex analyst there is... See below.</p></div></div><div class="proposition legacy-statement">
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Or rather, to the pure functional analyst there is no satisfying way to construct a norming functional, but to the convex analyst there is... See below.</p></div></div><div class="proposition-box">
 <p><strong>Proposition.</strong> The primal <span class="math inline">\(E\)</span> injects isometrically into the bidual <span class="math inline">\(E''\)</span>. Namely, <span class="math inline">\(x \in E\)</span> is canonically associated to <span class="math inline">\(x'' \in E''\)</span> defined by <span class="math inline">\(\forall X \in E', \left\langle X, x'' \right\rangle_{E'} = \left\langle x, X \right\rangle_E\)</span>.</p>
 </div>
 <p>Another important consequence of the Hahn-Banach theorem is the following density criterion.</p>
-<div class="legacy-lemma legacy-statement">
+<div class="lemma-box">
 <p><strong>Lemma (Hahn-Banach density criterion).</strong> Let <span class="math inline">\(E\)</span> be a Banach space. Let <span class="math inline">\(\underline{E}\)</span> be any subspace and <span class="math inline">\(A\)</span> any subset.</p>
 <p><span class="math inline">\(\begin{aligned} \underline{E}\text{ is dense in } E &amp;&amp; \iff &amp;&amp; \underline{E}^\perp := \left\lbrace X \in E';~ \forall x \in \underline{E}, \left\langle x, X \right\rangle_E = 0 \right\rbrace = \{ 0_{E'} \} \\ \mathop{\mathrm{span}}(A) \text{ is dense in } E &amp;&amp; \iff &amp;&amp; A^\perp := \left\lbrace X \in E';~ \forall a \in A, \left\langle a, X \right\rangle_E = 0 \right\rbrace = \{ 0_{E'} \} \end{aligned}\)</span></p>
 </div>
@@ -275,7 +268,7 @@ window.Quarto = {
 <section id="convex-analysis-convex-duality" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="convex-analysis-convex-duality">Convex analysis (convex duality)</h2>
 <p>For the rest of this subsection, fix a Banach space <span class="math inline">\(E\)</span>.</p>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition.</strong> A function <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span> is called <em>convex</em> if</p>
 <p><span class="math display">\[
 \forall x, y \in E, \forall t \in [0,1],~ f \left( tx + (1-t) y \right) \leq t f(x) + (1-t) f(y).
@@ -287,7 +280,7 @@ window.Quarto = {
 </ul>
 <p>Denote <span class="math inline">\(\Gamma(E)\)</span> the set of proper l.s.c convex functions over <span class="math inline">\(E\)</span>.</p>
 </div>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition.</strong> For any proper convex function <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span>,</p>
 <ul>
 <li><p>The <em>subdifferential</em> of <span class="math inline">\(f\)</span> at a point <span class="math inline">\(x_0 \in E\)</span> is the set</p>
@@ -299,7 +292,7 @@ window.Quarto = {
 </ul>
 </div>
 <p>Note that the definitions of “subdifferential” and “differential” above look different from the usual ones, since they only apply to convex functions. It can be shown that our definitions are compatible with the usual ones from real analysis. <a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;In other words, in this document we are only concerned with content covered in Rockafellar’s 1970 book <a href="#ref-rockafellar-convex-analysis"><em>Convex Analysis</em></a>, whereas in other contexts <a href="#ref-rockafellar-wets-variational-analysis"><em>Variational Analysis</em></a> by Rockafellar and Wets (1998) may be a better reference.</p></div></div><div class="proposition legacy-statement">
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;In other words, in this document we are only concerned with content covered in Rockafellar’s 1970 book <a href="#ref-rockafellar-convex-analysis"><em>Convex Analysis</em></a>, whereas in other contexts <a href="#ref-rockafellar-wets-variational-analysis"><em>Variational Analysis</em></a> by Rockafellar and Wets (1998) may be a better reference.</p></div></div><div class="proposition-box">
 <p><strong>Proposition.</strong> For any proper l.s.c function <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span> such that <span class="math inline">\(\mathop{\mathrm{dom}}(f)\)</span> is open,</p>
 <ul>
 <li><p><span class="math inline">\(f\)</span> is convex iff <span class="math inline">\(\mathop{\mathrm{dom}}(f)\)</span> is convex and <span class="math inline">\(\partial f(x_0) \neq \varnothing\)</span> for all <span class="math inline">\(x_0 \in \mathop{\mathrm{dom}}(f)\)</span>.</p></li>
@@ -308,16 +301,16 @@ window.Quarto = {
 </div>
 <section id="convex-conjugate" class="level3">
 <h3 class="anchored" data-anchor-id="convex-conjugate">Convex conjugate</h3>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition.</strong> For any proper function <span class="math inline">\(f: E \to \mathbb{R}\cup \{+\infty\}\)</span>, the <em>convex conjugate</em> of <span class="math inline">\(f\)</span> (a.k.a Fenchel-Legendre a.k.a Legendre-Fenchel a.k.a Fenchel a.k.a Legendre transform) is the function</p>
 <p><span class="math inline">\(f^*: \left[ E' \to \mathbb{R}\cup \{+\infty\}, X \mapsto \sup_{x \in E} \left\langle x, X \right\rangle_E - f(x) \right].\)</span></p>
 </div>
-<div class="proposition legacy-statement">
+<div class="proposition-box">
 <p><strong>Proposition (Fenchel-Moreau theorem).</strong> For any proper function <span class="math inline">\(f\)</span>, <span class="math inline">\(f^*\)</span> is a proper l.s.c convex function.</p>
 <p>A function <span class="math inline">\(f\)</span> is a proper l.s.c convex function iff <span class="math inline">\(f^{**} = f\)</span>.</p>
 </div>
 <p>For any proper function <span class="math inline">\(f\)</span>, <span class="math inline">\(f^{**}\)</span> is the tightest convex relaxation of <span class="math inline">\(f\)</span>, in the sense that the epigraph of <span class="math inline">\(f^{**}\)</span> is the convex hull of the epigraph of <span class="math inline">\(f\)</span>. This is easy to visualize for functions over the real line.</p>
-<div class="legacy-remark legacy-statement">
+<div class="remark-box">
 <p><em>Remark.</em> In the proposition above, <span class="math inline">\(f^{**}\)</span> is understood as a mapping from <span class="math inline">\(E\)</span> to <span class="math inline">\(\mathbb{R}\)</span>. Looking at the definitions, it would be more natural to view <span class="math inline">\(f^{**}\)</span> as a mapping from <span class="math inline">\(E''\)</span> to <span class="math inline">\(\mathbb{R}\)</span> instead, which would be more general since <span class="math inline">\(E\)</span> injects isometrically into <span class="math inline">\(E''\)</span>. However in convex analysis we typically don’t care about what happens outside of <span class="math inline">\(E\)</span>.</p>
 <p>More precisely: to be completely general and consistent with notation, we could define <span class="math inline">\(f^{**} = (f^*)^*\)</span> over <span class="math inline">\(E''\)</span> by <span class="math inline">\(\forall z \in E'',~ f^{**}(z) = \sup_{X \in E'} \left\langle X, z \right\rangle_{E'} - f^*(X).\)</span></p>
 <p>Since <span class="math inline">\(\left\langle X, x'' \right\rangle_{E'} = \left\langle x, X \right\rangle_E\)</span> (where <span class="math inline">\(\left[ E \to E'', x \mapsto x'' \right]\)</span> denotes the canonical injection), the restriction of <span class="math inline">\(f^{**}\)</span> to <span class="math inline">\(E\)</span> is then – and this equation is typically taken as the definition of <span class="math inline">\(f^{**}\)</span>:</p>
@@ -329,7 +322,7 @@ window.Quarto = {
 </section>
 <section id="convex-conjugates-vssubdifferentials" class="level3">
 <h3 class="anchored" data-anchor-id="convex-conjugates-vssubdifferentials">Convex conjugates vs.&nbsp;subdifferentials</h3>
-<div class="proposition legacy-statement">
+<div class="proposition-box">
 <p><strong>Proposition (Fenchel-Young inequality).</strong> Let <span class="math inline">\(f \in \Gamma(E)\)</span>. By definition of the convex conjugate, we have Fenchel-Young’s inequality:</p>
 <p><span class="math display">\[\forall x \in E, \forall x^* \in E',~
         f(x) + f^*(x^*) \geq \left\langle x, x^* \right\rangle_E.\]</span></p>
@@ -340,14 +333,14 @@ window.Quarto = {
 <li><p><span class="math inline">\(x^* \in \partial f(x)\)</span> iff <span class="math inline">\(x \in \partial f^*(x^*)\)</span>.</p></li>
 </ul>
 </div>
-<div class="legacy-remark legacy-statement">
+<div class="remark-box">
 <p><em>Remark (subdifferentials as correspondence).</em> Up to an additive constant, <span class="math inline">\(f \in \Gamma(E)\)</span> is characterized by the binary relation <span class="math inline">\(\mathcal{R}\)</span> given by</p>
 <p><span class="math display">\[
 x \mathcal{R}x^* \iff f(x) + f^*(x^*) = \left\langle x, x^* \right\rangle_E.
 \]</span></p>
 <p>See <a href="#ref-rockafellar-maximal-monotonicity">Rockafellar, Theorem B</a> for the Banach-space result and <a href="#ref-rockafellar-convex-analysis"><em>Convex Analysis</em>, Theorem 24.9</a> for the finite-dimensional version.</p>
 </div>
-<div class="proposition legacy-statement">
+<div class="proposition-box">
 <p><strong>Proposition (norming functionals as subdifferentials).</strong> The norm <span class="math inline">\(\left\lVert \cdot \right\rVert_E\)</span> is a proper continuous convex function by definition.</p>
 <p>For any <span class="math inline">\(x \in E\)</span>, <span class="math inline">\(x^* \in E'\)</span> is a norming functional for <span class="math inline">\(x\)</span> iff <span class="math inline">\(x^* \in \partial \left\lVert \cdot \right\rVert_E(x)\)</span>. In symbols,</p>
 <p><span class="math display">\[
@@ -364,7 +357,7 @@ x^* \in \partial \left\lVert \cdot \right\rVert_E(x)
 </section>
 <section id="convex-conjugacy-swaps-strict-convexity-for-differentiability-and-strong-convexity-for-smoothness" class="level3">
 <h3 class="anchored" data-anchor-id="convex-conjugacy-swaps-strict-convexity-for-differentiability-and-strong-convexity-for-smoothness">Convex conjugacy swaps strict convexity for differentiability, and strong convexity for smoothness</h3>
-<div class="definition legacy-statement">
+<div class="definition-box">
 <p><strong>Definition.</strong> Let <span class="math inline">\(f \in \Gamma(E)\)</span> and let <span class="math inline">\(\mu&gt;0\)</span>, <span class="math inline">\(L&gt;0\)</span>.</p>
 <p><span class="math inline">\(f\)</span> is <em>strictly convex</em> if for all <span class="math inline">\(x_0 \in \mathop{\mathrm{dom}}(f)\)</span>, there exists <span class="math inline">\(g \in \partial f(x_0)\)</span> such that the strict inequalities hold:</p>
 <p><span class="math display">\[\forall x \in E \setminus \{x_0\},~ f(x) &gt; f(x_0) + \left\langle x-x_0, g \right\rangle_E.\]</span></p>
@@ -376,7 +369,7 @@ x^* \in \partial \left\lVert \cdot \right\rVert_E(x)
 <p><span class="math display">\[\forall x \in E,~ f(x) \leq f(x_0) + \left\langle x-x_0, g \right\rangle_E + \frac{L}{2} \left\lVert x-x_0 \right\rVert_E^2.\]</span></p>
 <p>Note that <span class="math inline">\(\mu\)</span>-strong convexity implies strict convexity, and that <span class="math inline">\(L\)</span>-smoothness implies differentiability everywhere.</p>
 </div>
-<div class="proposition legacy-statement">
+<div class="proposition-box">
 <p><strong>Proposition.</strong> Let <span class="math inline">\(f \in \Gamma(E)\)</span>.</p>
 <p><span class="math inline">\(f\)</span> is strictly convex iff <span class="math inline">\(f^*\)</span> is differentiable.</p>
 <p><span class="math inline">\(f\)</span> is <span class="math inline">\(\mu\)</span>-strongly convex iff <span class="math inline">\(f^*\)</span> is <span class="math inline">\(1/\mu\)</span>-smooth (<a href="#ref-kakade-shalev-shwartz-tewari">Kakade, Shalev-Shwartz, and Tewari, 2009, Theorem 6</a>).</p>

@@ -95,6 +95,11 @@ div.csl-indent {
     "search-label": "Search"
   }
 }</script>
+<script>
+  window.MathJax = {
+    output: { displayOverflow: "scroll" }
+  };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -399,7 +404,7 @@ A = \begin{pmatrix}
 <p>Suppose we’re interested in a dynamical system which can be modeled as a linear ODE of the form <span class="math inline">\(\dot{x}_t = -M x_t\)</span>. Furthermore, suppose we know that <span class="math inline">\(M\)</span> is hypocoercive and has a PSD symmetric part, and we would like know <em>how fast</em> this linear system converges to <span class="math inline">\(0\)</span>. (We will see concrete examples of such settings in the next blog post.)</p>
 <p>Given the characterization in <a href="#prp-spectral_abscissa" class="quarto-xref">Proposition&nbsp;2</a>, we know that the convergence is exponential: <span class="math inline">\(\|x_t\| = O(e^{-\alpha(M) t})\)</span>, and that the rate is given by <span class="math inline">\(\alpha(M) = \min_{\lambda \in \mathrm{Sp}(M)} \Re(\lambda)\)</span>. So the question is really: how can we estimate this quantity, as a function of problem parameters? This question is setting-dependent, of course, since it depends on what we mean by “problem parameters”.</p>
 <p>As a curiosity, here is a very general estimate, based on quantifying Kawashima’s condition.</p>
-<div id="prp" class="proposition">
+<div class="proposition-box">
 <p>Let <span class="math inline">\(M=S+A\)</span> satisfying the conditions of <a href="#prp-equiv" class="quarto-xref">Proposition&nbsp;3</a>. Denote by <span class="math inline">\(\mathrm{Eigvecs}(A)\)</span> the set of all eigenvectors of <span class="math inline">\(A\)</span>, and <span class="math inline">\(\mathop{\mathrm{dist}}(U, V) = \inf_{u \in U, z \in V} \| u-z \|\)</span> for any sets <span class="math inline">\(U, V \subset \mathbb{C}^d\)</span>. If <span class="math inline">\(A \neq 0\)</span>, then <span class="math display">\[
     \alpha(M) \geq
     \left( \frac{1}{\sqrt{\sigma_{\min}(S)}} + \frac{2 \sqrt{2 \sigma_{\max}(S)}}{\min\limits_{i\mu \neq i\mu' \in \mathrm{Sp}(A)} \| \mu-\mu' \|} \right)^{-2}

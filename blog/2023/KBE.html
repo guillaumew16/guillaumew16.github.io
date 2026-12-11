@@ -76,18 +76,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>
-/* Keep wide equations within the article column. */
-.post-kbe .math.display { display: block; overflow-x: auto; padding: .2em 0; }
-/* Box styles for statements without a suitable shared class. */
-.post-kbe .legacy-proof {
-  border-left: 4px solid #b0b0b0; background: #f5f5f560;
-  padding: 1em; margin: 1em 0; border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0,0,0,.1);
-}
-.post-kbe .legacy-proof { border-left-color: #aaa; background: #f5f5f5; }
-.post-kbe .legacy-proof::after { content: "\25fc"; display: block; text-align: right; }
-</style>
+<script>
+  window.MathJax = {
+    output: { displayOverflow: "scroll" }
+  };
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -122,7 +115,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed post-kbe quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -240,7 +233,7 @@ dX_t = b_t(X_t) + \sigma_t(X_t) dW_t.
 ~~~~\text{with initial condition}~~~~
 \mu_0.
 \]</span></p>
-<div class="legacy-proof legacy-statement">
+<div class="proof-box">
 <p><em>Proof (sketched).</em> By definition of distributional solutions, it suffices to check that for any <span class="math inline">\(\varphi \in C^\infty_c(\mathbb{R}^d)\)</span> it holds</p>
 <p><span class="math display">\[
 \frac{d}{dt} \mathbb{E}\varphi(X_t)
@@ -264,7 +257,7 @@ dX_t = b_t(X_t) + \sigma_t(X_t) dW_t.
     ~~~~\text{with final condition}~~~~
     u(\cdot, t) = \varphi(\cdot).
 \]</span></p>
-<div class="legacy-proof legacy-statement">
+<div class="proof-box">
 <p><em>Proof (informal).</em> Let us check that <span class="math inline">\(u(y, s) := \mathbb{E}[\varphi(X_t) | X_s = y]\)</span> satisfies <span class="math inline">\(\eqref{eq:setting:KBE}\)</span>. The final condition <span class="math inline">\(u(\cdot, t) = \varphi(\cdot)\)</span> is immediate from the definition of <span class="math inline">\(u\)</span>. Next consider the process <span class="math inline">\(u(X_\tau, \tau)\)</span> for <span class="math inline">\(0 \leq \tau \leq t\)</span>, which by Ito’s formula evolves as</p>
 <p><span class="math display">\[
 du(X_\tau, \tau) = \left[
