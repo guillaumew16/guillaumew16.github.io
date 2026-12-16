@@ -268,7 +268,7 @@ window.Quarto = {
         \forall i \leq m,~ \sum_{j=1}^n \pi_{ij} = \mu_i \\
         \forall j \leq n,~ \sum_{i=1}^m \pi_{ij} = \nu_j.
     \end{cases}\]</span></p>
-<p>We will assume throughout that <span class="math inline">\(\mu_i&gt;0\)</span> and <span class="math inline">\(\nu_j&gt;0\)</span> for all <span class="math inline">\(i, j\)</span>, since the second term wouldn’t be well-defined otherwise.</p>
+<p>We will assume throughout that <span class="math inline">\(\mu_i&gt;0\)</span> and <span class="math inline">\(\nu_j&gt;0\)</span> for all <span class="math inline">\(i, j\)</span>. <!-- , since the second term wouldn’t be well-defined otherwise. --></p>
 <p>To lighten the notations, introduce the shorthand <span class="math inline">\(\left\langle a, b \right\rangle = \sum_I a_I b_I\)</span> for the inner product of any vectors or matrices <span class="math inline">\(a, b\)</span> of the same size, define</p>
 <p><span class="math display">\[\forall \pi \in \mathbb{R}_+^{m \times n},~
     H_{\mu \otimes \nu}(\pi)
@@ -291,10 +291,10 @@ window.Quarto = {
     = \sum_{ij} \pi_{ij} \log \frac{\pi_{ij}}{\mu_i\nu_j}.\]</span></p>
 <p><strong>Motivation and interpretation.</strong> In elementary mathematical programming terms, this problem is just a particular linear program, but with an added entropy term <span class="math inline">\(\tau H_{\mu \otimes \nu}\)</span> which makes it strictly convex. Quite a lot is known—and has been known for a long time—about such problems in general.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> But what makes this particular problem interesting is the special structure of its constraints. To get some intuition on them, let’s recall their interpretation in terms of <em>optimal transport</em>, the field where this problem originates.</p>
 <div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;See, e.g., <a href="#ref-cominetti1994asymptotic">Cominetti and San Martin</a> and references therein.</p></div></div><p>In optimal transport terms, <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\nu\)</span> represent probability distributions on the finite spaces <span class="math inline">\(\mathcal{I}= \{1, \dots, m\}\)</span> and <span class="math inline">\(\mathcal{J}= \{1, \dots, n\}\)</span> respectively, and any <span class="math inline">\(\pi \in \mathbb{R}_+^{m \times n}\)</span> such that <span class="math inline">\(\sum_{ij} \pi_{ij} = 1\)</span> represents a joint probability distribution on the product space <span class="math inline">\(\mathcal{I}\times \mathcal{J}\)</span>. Then, the constraint that <span class="math inline">\(\pi {\boldsymbol{1}}_n = \mu\)</span>, i.e., <span class="math inline">\(\forall i, \sum_{j=1}^n \pi_{ij} = \mu_i\)</span>, precisely expresses that the first marginal of <span class="math inline">\(\pi\)</span> must be equal to <span class="math inline">\(\mu\)</span>. Likewise, the second constraint expresses that the second marginal of <span class="math inline">\(\pi\)</span> must equal <span class="math inline">\(\nu\)</span>.</p>
-<p>The feasible <span class="math inline">\(\pi\)</span>’s for <a href="#eot-primal">(P)</a> are thus precisely the joint distributions on <span class="math inline">\(\mathcal{I}\times \mathcal{J}\)</span> whose first and second marginals are <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\nu\)</span> respectively. In optimal transport jargon, these are called the <em>admissible transport plans</em> from <span class="math inline">\(\mu\)</span> to <span class="math inline">\(\nu\)</span>. The idea is that each <span class="math inline">\(\mu_i\)</span> might represent the production capacity of a factory at a location <span class="math inline">\(x_i\)</span>, and each <span class="math inline">\(\nu_j\)</span> the amount of demand of a town at location <span class="math inline">\(y_j\)</span> (and we suppose we are in a situation where the total supply and demand are equal: <span class="math inline">\(\sum_i \mu_i = \sum_j \nu_j\)</span>, and we can renormalize things so that they are equal to <span class="math inline">\(1\)</span>). Then a transport plan <span class="math inline">\(\pi\)</span> is a valid way of prescribing the amount of goods that should be transported from <span class="math inline">\(x_i\)</span> to <span class="math inline">\(y_j\)</span> for each <span class="math inline">\(i,j\)</span>, such that all of the production gets distributed (<span class="math inline">\(\forall i, \sum_j \pi_{ij} = \mu_i\)</span>) and all of the demand gets met (<span class="math inline">\(\forall j, \sum_i \pi_{ij} = \nu_j\)</span>).</p>
+<p>The feasible <span class="math inline">\(\pi\)</span>’s for <a href="#eot-primal">(P)</a> are thus precisely the joint distributions on <span class="math inline">\(\mathcal{I}\times \mathcal{J}\)</span> whose first and second marginals are <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\nu\)</span> respectively. In optimal transport jargon, these are called the <em>admissible transport plans</em> from <span class="math inline">\(\mu\)</span> to <span class="math inline">\(\nu\)</span>. The idea is that each <span class="math inline">\(\mu_i\)</span> might represent the production capacity of a factory at a location <span class="math inline">\(x_i\)</span>, and each <span class="math inline">\(\nu_j\)</span> the amount of demand of a town at location <span class="math inline">\(y_j\)</span> (and we suppose we are in a situation where the total supply and demand are equal: <span class="math inline">\(\sum_i \mu_i = \sum_j \nu_j\)</span>, and we can renormalize things so that they are equal to <span class="math inline">\(1\)</span>). Then a transport plan <span class="math inline">\(\pi\)</span> is a valid way of prescribing the amount of goods that should be transported from <span class="math inline">\(x_i\)</span> to <span class="math inline">\(y_j\)</span> for each <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, such that all of the production gets distributed (<span class="math inline">\(\forall i, \sum_j \pi_{ij} = \mu_i\)</span>) and all of the demand gets met (<span class="math inline">\(\forall j, \sum_i \pi_{ij} = \nu_j\)</span>).</p>
 <p>As for the objective function, we may interpret the entries <span class="math inline">\(C_{ij}\)</span> of <span class="math inline">\(C\)</span> as the cost of transporting one unit of goods from <span class="math inline">\(x_i\)</span> to <span class="math inline">\(y_j\)</span>, so the linear term <span class="math inline">\(\sum_{ij} C_{ij} \pi_{ij}\)</span> represents the total cost of the transport operation. The additional entropy term <span class="math inline">\(\tau H_{\mu\otimes \nu}\)</span> is added for algorithmic regularization purposes.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
-<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;In fact, besides algorithmic regularization, there are other good reasons why one might want to include the entropy term in the EOT problem. I’ll discuss them briefly in part 4 of this series.</p></div></div><p><strong>Properties of the (relative) entropy.</strong> The relative entropy function <span class="math inline">\(H_{\mu \otimes \nu}\)</span>, or more generally the relative entropy between any two probability distributions <span class="math inline">\((\pi_I)_I, (\gamma_I)_I\)</span> on the same finite space: <span class="math inline">\(H_\gamma(\pi) = \sum_I \pi_I \log \frac{\pi_I}{\gamma_I}\)</span>, is a classical concept in information theory. It also turns out to play an important role in constrained optimization over the standard simplex, because it is strictly convex and it can act as a “barrier” function: it satisfies <span class="math inline">\(H_\gamma(\pi) \to \infty\)</span> when <span class="math inline">\(\pi\)</span> approaches the boundary of the simplex, i.e., when one of its entries tends to zero.</p>
-<p>In particular, we can note that the objective function of <a href="#eot-primal">(P)</a> assigns a value of <span class="math inline">\(+\infty\)</span> to any <span class="math inline">\(\pi \in \mathbb{R}_+^{m \times n}\)</span> that has a zero entry, no matter how small the entropy-regularization parameter <span class="math inline">\(\tau\)</span> is. In other words, the entropy term encourages “well-spreaded-ness” of the transport plan in a rather strong way.</p>
+<div class="no-row-height column-margin column-container"><div id="fn4"><p><sup>4</sup>&nbsp;In fact, besides algorithmic regularization, there are other good reasons why one might want to include the entropy term in the EOT problem. I’ll discuss them briefly in part 4 of this series.</p></div></div><p><strong>Properties of the (relative) entropy.</strong> The relative entropy function <span class="math inline">\(H_{\mu \otimes \nu}\)</span>, or more generally the relative entropy between any two probability distributions <span class="math inline">\((\pi_I)_I, (\gamma_I)_I\)</span> on the same finite space: <span class="math inline">\(H_\gamma(\pi) = \sum_I \pi_I \log \frac{\pi_I}{\gamma_I}- \pi_I + \gamma_I\)</span>, is a classical concept in information theory. It also turns out to play an important role in constrained optimization over the standard simplex, because it is strictly convex and it can act as a “barrier” function: it satisfies <span class="math inline">\(\frac{\partial H_\gamma(\pi)}{\partial \pi_I} = \log \frac{\pi_I}{\gamma_I} \to -\infty\)</span> as <span class="math inline">\(\pi_I \to 0^+\)</span>.</p>
+<p>In particular, the minimizer of <a href="#eot-primal">(P)</a> necessarily lies in the interior of the simplex, no matter how small the entropy-regularization parameter <span class="math inline">\(\tau\)</span> is. In other words, the entropy term encourages well-spreaded-ness of the transport plan in a rather strong way.</p>
 <p>For the most part, we assume the reader already has some familiarity with the concept of relative entropy, though this is not strictly required. The unfamiliar reader should still be able to follow along, it’s just that some of the steps may appear a bit magical or miraculous.</p>
 <section id="derivation-of-the-dual-problem-and-the-kkt-conditions" class="level2 page-columns page-full" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="derivation-of-the-dual-problem-and-the-kkt-conditions"><span class="header-section-number">1.1</span> Derivation of “the” dual problem and the KKT conditions</h2>
@@ -313,7 +313,7 @@ window.Quarto = {
     + \tau H_{\mu\otimes \nu}(\pi)
     + \max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
     \left\langle f, \mu - \pi{\boldsymbol{1}}_n \right\rangle
-    + \left\langle g, \nu - \pi^\top {\boldsymbol{1}}_n \right\rangle \\
+    + \left\langle g, \nu - \pi^\top {\boldsymbol{1}}_m \right\rangle \\
     \iff &amp; \min_{\pi \in \mathbb{R}_+^{m \times n}}~
     \max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
     \left\langle C, \pi \right\rangle
@@ -390,10 +390,10 @@ window.Quarto = {
 </section>
 <section id="one-dimensional-gauge-invariance-of-the-dual-eq1dual_pb" class="level2 page-columns page-full" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="one-dimensional-gauge-invariance-of-the-dual-eq1dual_pb"><span class="header-section-number">1.2</span> One-dimensional gauge invariance of the dual&nbsp;(<a href="#eot-dual">D</a>)</h2>
-<p>In the spirit of making EOT and Sinkhorn as unconfusing as possible, let’s point out right away a slight subtlety with the dual EOT problem. Contrary to the primal problem, technically the dual problem <a href="#eot-dual">(D)</a> is not strictly convex. In fact its objective function is constant along any set of the form <span class="math inline">\(\left\{ (f + c {\boldsymbol{1}}_m, g - c {\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}\)</span>, as you can easily check.</p>
-<p>But this is in some sense the only obstacle to strict convexity. One way to see this is that the objective only depends on <span class="math inline">\((f,g)\)</span> through the matrix <span class="math inline">\((f_i + g_j)_{ij}\)</span>—indeed, the last two terms can be rewritten as <span class="math inline">\(\left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
-= \sum_{ij} (f_i + g_j) \mu_i \nu_j\)</span>—and that the objective is strictly convex as a function of <span class="math inline">\((f_i + g_j)_{ij}\)</span>. In particular, the solution set of <a href="#eot-dual">(D)</a> is an affine set of dimension one: it can be written as <span class="math inline">\(\left\{ (f^*, g^*) + c ({\boldsymbol{1}}_m, -{\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}\)</span> for any optimal dual solution <span class="math inline">\((f^*, g^*)\)</span>.</p>
-<p>This subtlety can make rigorous proof-writing a bit annoying, so some authors prefer to artificially add a constraint in the dual problem, to make it strictly convex. This is sometimes referred to as fixing the gauge.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>In the spirit of making EOT and Sinkhorn as unconfusing as possible, let’s point out right away a slight subtlety with the dual EOT problem. Contrary to the primal problem, technically the dual problem <a href="#eot-dual">(D)</a> is not strictly concave. In fact its objective function is constant along any set of the form <span class="math inline">\(\left\{ (f + c {\boldsymbol{1}}_m, g - c {\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}\)</span>, as you can easily check.</p>
+<p>But this is in some sense the only obstacle to strict concavity. One way to see this is that the objective only depends on <span class="math inline">\((f,g)\)</span> through the matrix <span class="math inline">\((f_i + g_j)_{ij}\)</span>—indeed, the last two terms can be rewritten as <span class="math inline">\(\left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
+= \sum_{ij} (f_i + g_j) \mu_i \nu_j\)</span>—and that the objective is strictly concave as a function of <span class="math inline">\((f_i + g_j)_{ij}\)</span>. In particular, the solution set of <a href="#eot-dual">(D)</a> is an affine set of dimension one: it can be written as <span class="math inline">\(\left\{ (f^*, g^*) + c ({\boldsymbol{1}}_m, -{\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}\)</span> for any optimal dual solution <span class="math inline">\((f^*, g^*)\)</span>.</p>
+<p>This subtlety can make rigorous proof-writing a bit annoying, so some authors prefer to artificially add a constraint in the dual problem, to make it strictly concave. This is sometimes referred to as fixing the gauge.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
 <div class="no-row-height column-margin column-container"><div id="fn6"><p><sup>6</sup>&nbsp;For example, <a href="#ref-carlier2022linear">the paper on linear convergence of multi-marginal Sinkhorn by Carlier</a>, as well as <a href="#ref-nutz2022introduction">the exposition paper by Nutz</a>, use the constraint <span class="math inline">\(\left\langle f, \mu \right\rangle = 0\)</span>.</p></div></div></section>
 </section>
 <section id="the-other-primal-and-dual-eot-problems" class="level1 page-columns page-full" data-number="2">
@@ -434,7 +434,7 @@ window.Quarto = {
     0 ~\text{if}~ \pi \in \Delta_{m \times n} \\
     +\infty ~\text{otherwise}.
 \end{cases}\)</span></p>
-<p>We can again compute the bracketed term explicitly: by introducing a scalar Langrangian multipler <span class="math inline">\(\lambda\)</span> for the constraint <span class="math inline">\(\sum_{ij} \pi_{ij} = 1\)</span>, we find that for any fixed <span class="math inline">\(f, g\)</span>, the max is attained at <span class="math inline">\(\pi\)</span> such that</p>
+<p>We can again compute the bracketed term explicitly: by introducing a scalar Lagrangian multiplier <span class="math inline">\(\lambda\)</span> for the constraint <span class="math inline">\(\sum_{ij} \pi_{ij} = 1\)</span>, we find that for any fixed <span class="math inline">\(f, g\)</span>, the max is attained at <span class="math inline">\(\pi\)</span> such that</p>
 <p><span class="math display">\[\begin{aligned}
     \exists \lambda \in \mathbb{R},~~
     \forall i,j,~~
@@ -493,7 +493,7 @@ window.Quarto = {
     \geq
     \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
     - \tau \sum_{ij} \mu_i \nu_j \left( e^{\frac1\tau [-C_{ij} + f_i + g_j]} - 1 \right).\]</span></p>
-<p>(You can check that this follows from the elementary inequality <span class="math inline">\(\log(x) \leq x-1\)</span>.) So for the purpose of developing primal-dual algorithms, for example, it would always give a better lower bound on the optimal value, and a better bound on the duality gap. But this fact doesn’t seem to matter much in practice, because all of the algorithms for EOT that I know preserve the invariant <span class="math inline">\(\sum_{ij} \mu_i \nu_j~ e^{\frac1\tau [-C_{ij} + f^k_i + g^k_j]} = 1\)</span>, and so the two dual objective functions actually coincide at the iterates <span class="math inline">\((f^k, g^k)\)</span>.</p>
+<p>(You can check that this follows from the elementary inequality <span class="math inline">\(\log(x) \leq x-1\)</span>.) So for the purpose of developing primal-dual algorithms, for example, it would always give a better lower bound on the optimal value, and a better bound on the duality gap. But this doesn't really matter much in practice, because Sinkhorn preserves the invariant <span class="math inline">\(\sum_{ij} \mu_i \nu_j~ e^{\frac1\tau [-C_{ij} + f^k_i + g^k_j]} = 1\)</span>, and so the two dual objective functions actually coincide at the iterates <span class="math inline">\((f^k, g^k)\)</span>.</p>
 <section id="two-dimensional-gauge-invariance-of-the-other-dual-eq1other_dual_pb" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="two-dimensional-gauge-invariance-of-the-other-dual-eq1other_dual_pb"><span class="header-section-number">2.1</span> Two-dimensional gauge invariance of the “other” dual&nbsp;(<a href="#eot-other-dual">D’</a>)</h2>
 <p>We saw that the objective function of <a href="#eot-dual">(D)</a> is invariant to transformations of the form <span class="math inline">\((f, g) \leftrightarrow (f+c {\boldsymbol{1}}_m, g-c {\boldsymbol{1}}_n)\)</span>, for any <span class="math inline">\(c \in \mathbb{R}\)</span>. The objective function of <a href="#eot-other-dual">(D’)</a> satisfies the same property, but we have even more: it is invariant to transformations <span class="math inline">\((f, g) \leftrightarrow (f+c {\boldsymbol{1}}_m, g+c' {\boldsymbol{1}}_n)\)</span>, for all <span class="math inline">\(c, c' \in \mathbb{R}\)</span>, as you can check for yourself.</p>
@@ -523,7 +523,7 @@ window.Quarto = {
 \end{aligned}\]</span></p>
 <p>So, substituting this expression back into the dual problem, we find that we can equivalently rewrite it as</p>
 <div id="eot-semidual" class="equation-anchor">
-<p><span class="math display">\[\begin{aligned}
+<p><span class="math display">\[\begin{aligned}[b]
     \eqref{eq:1:dual_pb}
     &amp;\iff \max_{g \in \mathbb{R}^n} \left[ \max_{f \in \mathbb{R}^m} -\tau \sum_{ij} \mu_i \nu_j \left( e^{\frac1\tau [-C_{ij} + f_i + g_j]} -1 \right) + \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle \right] \\
     &amp;\iff \max_{g \in \mathbb{R}^n}
@@ -531,7 +531,7 @@ window.Quarto = {
     &amp;\iff \max_{g \in \mathbb{R}^n}~
     -\tau \sum_i \mu_i\, \log \sum_j \nu_j ~ e^{\frac1\tau [-C_{ij} + g_j]} + \left\langle g, \nu \right\rangle.
 \end{aligned}
-\tag{SD}\label{eq:1:semidual_pb}\]</span></p>
+\tag{SD} \label{eq:1:semidual_pb}\]</span></p>
 </div>
 <p>This last optimization problem is known as the semi-dual EOT problem.</p>
 <p>We could do the same reasoning starting from the “other” dual problem <a href="#eot-other-dual">(D’)</a> instead, but this turns out to lead to the exact same semi-dual problem. You can check this yourself by similar explicit computations.</p>
@@ -546,7 +546,7 @@ window.Quarto = {
         \pi^\top {\boldsymbol{1}}_m = \nu + s.
     \end{cases}\]</span></p>
 <p>For the <span class="math inline">\(s\)</span>’s such that <span class="math inline">\(\nu+s\)</span> is not a probability vector, there is no feasible <span class="math inline">\(\pi\)</span>, so by convention we set <span class="math inline">\(E(s) = \infty\)</span>. (Note that we only perturb <span class="math inline">\(\nu\)</span> in the constraint, and we keep <span class="math inline">\(H_{\mu\otimes\nu}(\pi)\)</span> in the objective.)</p>
-<p>It turns out that, up to a sign flip, the objective function of <a href="#eot-dual">(D)</a> is precisely the convex conjugate of <span class="math inline">\(E\)</span>. Indeed, by the same Lagrangian dual derivation as before, we can express <span class="math inline">\(E(s)\)</span> for any <span class="math inline">\(s\)</span> as</p>
+<p>It turns out that, up to a sign flip, the objective function of <a href="#eot-semidual">(SD)</a> is precisely the convex conjugate of <span class="math inline">\(E\)</span>. Indeed, by the same Lagrangian dual derivation as before, we can express <span class="math inline">\(E(s)\)</span> for any <span class="math inline">\(s\)</span> as</p>
 <p><span class="math display">\[\begin{aligned}
     E(s) &amp;= \min_{\pi \in \mathbb{R}_+^{m \times n}}~
     \left\langle C, \pi \right\rangle + \tau H_{\mu\otimes \nu}(\pi)
@@ -557,7 +557,7 @@ window.Quarto = {
     \end{cases} \\
     &amp;= \min_{\pi \in \mathbb{R}_+^{m \times n}}~
     \max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
-    \sum_{ij} \pi_{ij} (-C_{ij} + f_i + g_j) - \tau H_{\mu\otimes \nu}(\pi)
+    \sum_{ij} \pi_{ij} (C_{ij} - f_i - g_j) + \tau H_{\mu\otimes \nu}(\pi)
     + \left\langle f, \mu \right\rangle + \left\langle g, \nu + s \right\rangle \\
     &amp;= \max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
     -\tau \sum_{ij} \mu_i \nu_j \left( e^{\frac1\tau [-C_{ij} + f_i + g_j]} -1 \right) + \left\langle f, \mu \right\rangle + \left\langle g, \nu+s \right\rangle.
@@ -595,7 +595,7 @@ window.Quarto = {
         \qquad \text{for some vectors}\qquad
         f \in \mathbb{R}^m ~\text{and}~ g \in \mathbb{R}^n.\]</span></p></li>
 </ul>
-<p>Now, by examining the second condition more carefully, one can see that it can be simplified a bit: by a change of variables <span class="math inline">\(f'_i = f_i - \tau \log \mu_i\)</span> and <span class="math inline">\(g'_j = g_j - \tau \log \nu_j\)</span>, we see it is equivalent to asking that</p>
+<p>Now, by examining the second condition more carefully, one can see that it can be simplified a bit: by a change of variables <span class="math inline">\(f'_i = f_i + \tau \log \mu_i\)</span> and <span class="math inline">\(g'_j = g_j + \tau \log \nu_j\)</span>, we see it is equivalent to asking that</p>
 <p><span class="math display">\[\forall i,j,~ \pi^*_{ij} = e^{\frac1\tau [-C_{ij} + f_i + g_j]}
     \qquad \text{for some vectors}\qquad
     f \in \mathbb{R}^m ~\text{and}~ g \in \mathbb{R}^n.\]</span></p>
@@ -622,7 +622,7 @@ window.Quarto = {
 <p>As we will see in the next blog posts, the quantity <span class="math inline">\(\left\lVert C \right\rVert_\infty = \max_{ij} \left\lvert C_{ij} \right\rvert\)</span> appears quite naturally in the analysis of the Sinkhorn algorithm. For instance, one of the convergence results we will show says that the <span class="math inline">\(k\)</span>-th primal iterate <span class="math inline">\(\pi^k\)</span> satisfies <span class="math inline">\(\left\lVert \pi^k - \pi^* \right\rVert_1^2 \leq O(\frac{\left\lVert C \right\rVert_\infty}{\tau k})\)</span>. This quantity also appears when analyzing algorithms for EOT other than Sinkhorn, though we won’t be discussing them at all in these blog posts (or at least not until part 4).</p>
 <p>But note that this quantity <span class="math inline">\(\left\lVert C \right\rVert_\infty\)</span> is <em>not</em> shift-invariant in the same way that the EOT problem is. So it is possible to improve our convergence bound for free, by running our algorithm on the problem with a modified cost matrix <span class="math inline">\(\widetilde{C}= C + \alpha {\boldsymbol{1}}_n^\top + {\boldsymbol{1}}_m \beta^\top\)</span> for well-chosen <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>. Namely, the best constant that one can obtain in this way is</p>
 <p><span class="math display">\[\min_{\alpha \in \mathbb{R}^m, \beta \in \mathbb{R}^n}
-    \left\lVert C + \alpha {\boldsymbol{1}}_n^\top + {\boldsymbol{1}}_m \beta^\top \right\rVert
+    \left\lVert C + \alpha {\boldsymbol{1}}_n^\top + {\boldsymbol{1}}_m \beta^\top \right\rVert_\infty
     = \min_{\alpha \in \mathbb{R}^m, \beta \in \mathbb{R}^n}
     \max_{ij}
     \left\lvert C_{ij} + \alpha_i + \beta_j \right\rvert,\]</span></p>
@@ -652,11 +652,12 @@ window.Quarto = {
     &amp;= \frac12 \max_j \max_{ii'}~ (B_{ij} - B_{i'j}).
 \end{aligned}\]</span></p>
 <p>Now for any <span class="math inline">\(j, i, i'\)</span>,</p>
-<p><span class="math display">\[B_{ij} - B_{i'j} = C_{ij} - C_{i'j} - \frac1n \sum_{j'} (C_{ij'} - C_{i'j'})
-    \leq \frac1n \sum_{j'} (C_{ij} - C_{i'j} - C_{ij'} + C_{i'j'})
-        \leq T,\]</span></p>
+<p><span class="math display">\[B_{ij} - B_{i'j}
+= C_{ij} - C_{i'j} - \frac1n \sum_{j'} (C_{ij'} - C_{i'j'})
+= \frac1n \sum_{j'} (C_{ij} - C_{i'j} - C_{ij'} + C_{i'j'})
+\leq T,\]</span></p>
 <p>hence <span class="math inline">\(S \leq \frac12 T\)</span>.</p>
-<p>For the lower bound <span class="math inline">\(\frac14 T \leq S\)</span>, let any <span class="math inline">\(\alpha \in \mathbb{R}^m, \beta \in \mathbb{R}^n\)</span> and denote <span class="math inline">\(\widetilde{C}_{ij} = C_{ij} + \alpha_i + \beta_j\)</span>. Then for any <span class="math inline">\(i,j\)</span>, we have <span class="math inline">\(C_{ij} - C_{i'j} - C_{ij'} + C_{i'j'}
+<p>For the lower bound <span class="math inline">\(\frac14 T \leq S\)</span>, let any <span class="math inline">\(\alpha \in \mathbb{R}^m, \beta \in \mathbb{R}^n\)</span> and denote <span class="math inline">\(\widetilde{C}_{ij} = C_{ij} + \alpha_i + \beta_j\)</span>. Then for any <span class="math inline">\(i,j,i',j'\)</span>, we have <span class="math inline">\(C_{ij} - C_{i'j} - C_{ij'} + C_{i'j'}
 = \widetilde{C}_{ij} - \widetilde{C}_{i'j} - \widetilde{C}_{ij'} + \widetilde{C}_{i'j'}\)</span>. Hence</p>
 <p><span class="math display">\[T = \max_{iji'j'} \left\lvert \widetilde{C}_{ij} - \widetilde{C}_{i'j} - \widetilde{C}_{ij'} + \widetilde{C}_{i'j'} \right\rvert
     \leq 4 \max_{ij} \left\lvert \widetilde{C}_{ij} \right\rvert
