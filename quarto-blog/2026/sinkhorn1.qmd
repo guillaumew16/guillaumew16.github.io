@@ -71,7 +71,8 @@ $$\min_{\pi \in \mathbb{R}_+^{m \times n}}~
         \forall j \leq n,~ \sum_{i=1}^m \pi_{ij} = \nu_j.
     \end{cases}$$
 
-We will assume throughout that $\mu_i>0$ and $\nu_j>0$ for all $i, j$, since the second term wouldn’t be well-defined otherwise.
+We will assume throughout that $\mu_i>0$ and $\nu_j>0$ for all $i, j$.
+<!-- , since the second term wouldn’t be well-defined otherwise. -->
 
 To lighten the notations, introduce the shorthand $\left\langle a, b \right\rangle = \sum_I a_I b_I$ for the inner product of any vectors or matrices $a, b$ of the same size, define
 
@@ -104,13 +105,14 @@ $$H_{\mu\otimes\nu}(\pi) = \sum_{ij} \pi_{ij} \log \frac{\pi_{ij}}{\mu_i\nu_j} -
 
 In optimal transport terms, $\mu$ and $\nu$ represent probability distributions on the finite spaces $\mathcal{I}= \{1, \dots, m\}$ and $\mathcal{J}= \{1, \dots, n\}$ respectively, and any $\pi \in \mathbb{R}_+^{m \times n}$ such that $\sum_{ij} \pi_{ij} = 1$ represents a joint probability distribution on the product space $\mathcal{I}\times \mathcal{J}$. Then, the constraint that $\pi {\boldsymbol{1}}_n = \mu$, i.e., $\forall i, \sum_{j=1}^n \pi_{ij} = \mu_i$, precisely expresses that the first marginal of $\pi$ must be equal to $\mu$. Likewise, the second constraint expresses that the second marginal of $\pi$ must equal $\nu$.
 
-The feasible $\pi$’s for [(P)](#eot-primal) are thus precisely the joint distributions on $\mathcal{I}\times \mathcal{J}$ whose first and second marginals are $\mu$ and $\nu$ respectively. In optimal transport jargon, these are called the *admissible transport plans* from $\mu$ to $\nu$. The idea is that each $\mu_i$ might represent the production capacity of a factory at a location $x_i$, and each $\nu_j$ the amount of demand of a town at location $y_j$ (and we suppose we are in a situation where the total supply and demand are equal: $\sum_i \mu_i = \sum_j \nu_j$, and we can renormalize things so that they are equal to $1$). Then a transport plan $\pi$ is a valid way of prescribing the amount of goods that should be transported from $x_i$ to $y_j$ for each $i,j$, such that all of the production gets distributed ($\forall i, \sum_j \pi_{ij} = \mu_i$) and all of the demand gets met ($\forall j, \sum_i \pi_{ij} = \nu_j$).
+The feasible $\pi$’s for [(P)](#eot-primal) are thus precisely the joint distributions on $\mathcal{I}\times \mathcal{J}$ whose first and second marginals are $\mu$ and $\nu$ respectively. In optimal transport jargon, these are called the *admissible transport plans* from $\mu$ to $\nu$. The idea is that each $\mu_i$ might represent the production capacity of a factory at a location $x_i$, and each $\nu_j$ the amount of demand of a town at location $y_j$ (and we suppose we are in a situation where the total supply and demand are equal: $\sum_i \mu_i = \sum_j \nu_j$, and we can renormalize things so that they are equal to $1$). Then a transport plan $\pi$ is a valid way of prescribing the amount of goods that should be transported from $x_i$ to $y_j$ for each $i$ and $j$, such that all of the production gets distributed ($\forall i, \sum_j \pi_{ij} = \mu_i$) and all of the demand gets met ($\forall j, \sum_i \pi_{ij} = \nu_j$).
 
 As for the objective function, we may interpret the entries $C_{ij}$ of $C$ as the cost of transporting one unit of goods from $x_i$ to $y_j$, so the linear term $\sum_{ij} C_{ij} \pi_{ij}$ represents the total cost of the transport operation. The additional entropy term $\tau H_{\mu\otimes \nu}$ is added for algorithmic regularization purposes.[^4]
 
-**Properties of the (relative) entropy.** The relative entropy function $H_{\mu \otimes \nu}$, or more generally the relative entropy between any two probability distributions $(\pi_I)_I, (\gamma_I)_I$ on the same finite space: $H_\gamma(\pi) = \sum_I \pi_I \log \frac{\pi_I}{\gamma_I}$, is a classical concept in information theory. It also turns out to play an important role in constrained optimization over the standard simplex, because it is strictly convex and it can act as a “barrier” function: it satisfies $H_\gamma(\pi) \to \infty$ when $\pi$ approaches the boundary of the simplex, i.e., when one of its entries tends to zero.
+**Properties of the (relative) entropy.** The relative entropy function $H_{\mu \otimes \nu}$, or more generally the relative entropy between any two probability distributions $(\pi_I)_I, (\gamma_I)_I$ on the same finite space: $H_\gamma(\pi) = \sum_I \pi_I \log \frac{\pi_I}{\gamma_I}- \pi_I + \gamma_I$, is a classical concept in information theory. It also turns out to play an important role in constrained optimization over the standard simplex, because it is strictly convex and it can act as a “barrier” function: it satisfies 
+$\frac{\partial H_\gamma(\pi)}{\partial \pi_I} = \log \frac{\pi_I}{\gamma_I} \to -\infty$ as $\pi_I \to 0^+$.
 
-In particular, we can note that the objective function of [(P)](#eot-primal) assigns a value of $+\infty$ to any $\pi \in \mathbb{R}_+^{m \times n}$ that has a zero entry, no matter how small the entropy-regularization parameter $\tau$ is. In other words, the entropy term encourages “well-spreaded-ness” of the transport plan in a rather strong way.
+In particular, the minimizer of [(P)](#eot-primal) necessarily lies in the interior of the simplex, no matter how small the entropy-regularization parameter $\tau$ is. In other words, the entropy term encourages well-spreaded-ness of the transport plan in a rather strong way.
 
 For the most part, we assume the reader already has some familiarity with the concept of relative entropy, though this is not strictly required. The unfamiliar reader should still be able to follow along, it’s just that some of the steps may appear a bit magical or miraculous.
 
@@ -132,7 +134,7 @@ $$\begin{aligned}
     + \tau H_{\mu\otimes \nu}(\pi) 
     + \max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
     \left\langle f, \mu - \pi{\boldsymbol{1}}_n \right\rangle
-    + \left\langle g, \nu - \pi^\top {\boldsymbol{1}}_n \right\rangle \\
+    + \left\langle g, \nu - \pi^\top {\boldsymbol{1}}_m \right\rangle \\
     \iff & \min_{\pi \in \mathbb{R}_+^{m \times n}}~
     \max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
     \left\langle C, \pi \right\rangle
@@ -220,12 +222,12 @@ That is,
 
 ## One-dimensional gauge invariance of the dual ([D](#eot-dual)) {#one-dimensional-gauge-invariance-of-the-dual-eq1dual_pb}
 
-In the spirit of making EOT and Sinkhorn as unconfusing as possible, let’s point out right away a slight subtlety with the dual EOT problem. Contrary to the primal problem, technically the dual problem [(D)](#eot-dual) is not strictly convex. In fact its objective function is constant along any set of the form $\left\{ (f + c {\boldsymbol{1}}_m, g - c {\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}$, as you can easily check.
+In the spirit of making EOT and Sinkhorn as unconfusing as possible, let’s point out right away a slight subtlety with the dual EOT problem. Contrary to the primal problem, technically the dual problem [(D)](#eot-dual) is not strictly concave. In fact its objective function is constant along any set of the form $\left\{ (f + c {\boldsymbol{1}}_m, g - c {\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}$, as you can easily check.
 
-But this is in some sense the only obstacle to strict convexity. One way to see this is that the objective only depends on $(f,g)$ through the matrix $(f_i + g_j)_{ij}$—indeed, the last two terms can be rewritten as $\left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
-= \sum_{ij} (f_i + g_j) \mu_i \nu_j$—and that the objective is strictly convex as a function of $(f_i + g_j)_{ij}$. In particular, the solution set of [(D)](#eot-dual) is an affine set of dimension one: it can be written as $\left\{ (f^*, g^*) + c ({\boldsymbol{1}}_m, -{\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}$ for any optimal dual solution $(f^*, g^*)$.
+But this is in some sense the only obstacle to strict concavity. One way to see this is that the objective only depends on $(f,g)$ through the matrix $(f_i + g_j)_{ij}$—indeed, the last two terms can be rewritten as $\left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
+= \sum_{ij} (f_i + g_j) \mu_i \nu_j$—and that the objective is strictly concave as a function of $(f_i + g_j)_{ij}$. In particular, the solution set of [(D)](#eot-dual) is an affine set of dimension one: it can be written as $\left\{ (f^*, g^*) + c ({\boldsymbol{1}}_m, -{\boldsymbol{1}}_n),~ c \in \mathbb{R}\right\}$ for any optimal dual solution $(f^*, g^*)$.
 
-This subtlety can make rigorous proof-writing a bit annoying, so some authors prefer to artificially add a constraint in the dual problem, to make it strictly convex. This is sometimes referred to as fixing the gauge.[^6]
+This subtlety can make rigorous proof-writing a bit annoying, so some authors prefer to artificially add a constraint in the dual problem, to make it strictly concave. This is sometimes referred to as fixing the gauge.[^6]
 
 # “The other” primal and dual EOT problems
 
@@ -274,7 +276,7 @@ Note that the bracketed term is different from before. Formally, we can say it i
     +\infty ~\text{otherwise}.
 \end{cases}$
 
-We can again compute the bracketed term explicitly: by introducing a scalar Langrangian multipler $\lambda$ for the constraint $\sum_{ij} \pi_{ij} = 1$, we find that for any fixed $f, g$, the max is attained at $\pi$ such that
+We can again compute the bracketed term explicitly: by introducing a scalar Lagrangian multiplier $\lambda$ for the constraint $\sum_{ij} \pi_{ij} = 1$, we find that for any fixed $f, g$, the max is attained at $\pi$ such that
 
 $$\begin{aligned}
     \exists \lambda \in \mathbb{R},~~
@@ -351,7 +353,7 @@ $$\forall f,g,~
     \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle
     - \tau \sum_{ij} \mu_i \nu_j \left( e^{\frac1\tau [-C_{ij} + f_i + g_j]} - 1 \right).$$
 
-(You can check that this follows from the elementary inequality $\log(x) \leq x-1$.) So for the purpose of developing primal-dual algorithms, for example, it would always give a better lower bound on the optimal value, and a better bound on the duality gap. But this fact doesn’t seem to matter much in practice, because all of the algorithms for EOT that I know preserve the invariant $\sum_{ij} \mu_i \nu_j~ e^{\frac1\tau [-C_{ij} + f^k_i + g^k_j]} = 1$, and so the two dual objective functions actually coincide at the iterates $(f^k, g^k)$.
+(You can check that this follows from the elementary inequality $\log(x) \leq x-1$.) So for the purpose of developing primal-dual algorithms, for example, it would always give a better lower bound on the optimal value, and a better bound on the duality gap. But this doesn't really matter much in practice, because Sinkhorn preserves the invariant $\sum_{ij} \mu_i \nu_j~ e^{\frac1\tau [-C_{ij} + f^k_i + g^k_j]} = 1$, and so the two dual objective functions actually coincide at the iterates $(f^k, g^k)$.
 
 ## Two-dimensional gauge invariance of the “other” dual ([D’](#eot-other-dual)) {#two-dimensional-gauge-invariance-of-the-other-dual-eq1other_dual_pb}
 
@@ -388,15 +390,15 @@ $$\begin{aligned}
 So, substituting this expression back into the dual problem, we find that we can equivalently rewrite it as
 
 ::: {#eot-semidual .equation-anchor}
-$$\begin{aligned}
+$$\begin{aligned}[b]
     \eqref{eq:1:dual_pb}
     &\iff \max_{g \in \mathbb{R}^n} \left[ \max_{f \in \mathbb{R}^m} -\tau \sum_{ij} \mu_i \nu_j \left( e^{\frac1\tau [-C_{ij} + f_i + g_j]} -1 \right) + \left\langle f, \mu \right\rangle + \left\langle g, \nu \right\rangle \right] \\
     &\iff \max_{g \in \mathbb{R}^n} 
     \left[ 0 + \sum_i \mu_i \left( -\tau \log \sum_j \nu_j~ e^{\frac1\tau [-C_{ij} + g_j]} \right) + \left\langle g, \nu \right\rangle \right] \\
     &\iff \max_{g \in \mathbb{R}^n}~
-    -\tau \sum_i \mu_i\, \log \sum_j \nu_j ~ e^{\frac1\tau [-C_{ij} + g_j]} + \left\langle g, \nu \right\rangle.
+    -\tau \sum_i \mu_i\, \log \sum_j \nu_j ~ e^{\frac1\tau [-C_{ij} + g_j]} + \left\langle g, \nu \right\rangle. 
 \end{aligned}
-\tag{SD}\label{eq:1:semidual_pb}$$
+\tag{SD} \label{eq:1:semidual_pb}$$
 :::
 
 This last optimization problem is known as the semi-dual EOT problem.
@@ -418,7 +420,7 @@ $$\forall s \in \mathbb{R}^n,~~
 
 For the $s$’s such that $\nu+s$ is not a probability vector, there is no feasible $\pi$, so by convention we set $E(s) = \infty$. (Note that we only perturb $\nu$ in the constraint, and we keep $H_{\mu\otimes\nu}(\pi)$ in the objective.)
 
-It turns out that, up to a sign flip, the objective function of [(D)](#eot-dual) is precisely the convex conjugate of $E$. Indeed, by the same Lagrangian dual derivation as before, we can express $E(s)$ for any $s$ as
+It turns out that, up to a sign flip, the objective function of [(SD)](#eot-semidual) is precisely the convex conjugate of $E$. Indeed, by the same Lagrangian dual derivation as before, we can express $E(s)$ for any $s$ as
 
 $$\begin{aligned}
     E(s) &= \min_{\pi \in \mathbb{R}_+^{m \times n}}~
@@ -430,7 +432,7 @@ $$\begin{aligned}
     \end{cases} \\
     &= \min_{\pi \in \mathbb{R}_+^{m \times n}}~
     \max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
-    \sum_{ij} \pi_{ij} (-C_{ij} + f_i + g_j) - \tau H_{\mu\otimes \nu}(\pi) 
+    \sum_{ij} \pi_{ij} (C_{ij} - f_i - g_j) + \tau H_{\mu\otimes \nu}(\pi) 
     + \left\langle f, \mu \right\rangle + \left\langle g, \nu + s \right\rangle \\
     &= \max_{f \in \mathbb{R}^m, g \in \mathbb{R}^n}~
     -\tau \sum_{ij} \mu_i \nu_j \left( e^{\frac1\tau [-C_{ij} + f_i + g_j]} -1 \right) + \left\langle f, \mu \right\rangle + \left\langle g, \nu+s \right\rangle.
@@ -478,7 +480,7 @@ To explain it, let’s go back to the KKT conditions for the primal/dual pair [(
             \qquad \text{for some vectors}\qquad
             f \in \mathbb{R}^m ~\text{and}~ g \in \mathbb{R}^n.$$
 
-Now, by examining the second condition more carefully, one can see that it can be simplified a bit: by a change of variables $f'_i = f_i - \tau \log \mu_i$ and $g'_j = g_j - \tau \log \nu_j$, we see it is equivalent to asking that
+Now, by examining the second condition more carefully, one can see that it can be simplified a bit: by a change of variables $f'_i = f_i + \tau \log \mu_i$ and $g'_j = g_j + \tau \log \nu_j$, we see it is equivalent to asking that
 
 $$\forall i,j,~ \pi^*_{ij} = e^{\frac1\tau [-C_{ij} + f_i + g_j]}
     \qquad \text{for some vectors}\qquad
@@ -520,7 +522,7 @@ As we will see in the next blog posts, the quantity $\left\lVert C \right\rVert_
 But note that this quantity $\left\lVert C \right\rVert_\infty$ is *not* shift-invariant in the same way that the EOT problem is. So it is possible to improve our convergence bound for free, by running our algorithm on the problem with a modified cost matrix $\widetilde{C}= C + \alpha {\boldsymbol{1}}_n^\top + {\boldsymbol{1}}_m \beta^\top$ for well-chosen $\alpha$ and $\beta$. Namely, the best constant that one can obtain in this way is
 
 $$\min_{\alpha \in \mathbb{R}^m, \beta \in \mathbb{R}^n}
-    \left\lVert C + \alpha {\boldsymbol{1}}_n^\top + {\boldsymbol{1}}_m \beta^\top \right\rVert
+    \left\lVert C + \alpha {\boldsymbol{1}}_n^\top + {\boldsymbol{1}}_m \beta^\top \right\rVert_\infty
     = \min_{\alpha \in \mathbb{R}^m, \beta \in \mathbb{R}^n}
     \max_{ij}
     \left\lvert C_{ij} + \alpha_i + \beta_j \right\rvert,$$
@@ -563,13 +565,14 @@ $$\begin{aligned}
 
 Now for any $j, i, i'$,
 
-$$B_{ij} - B_{i'j} = C_{ij} - C_{i'j} - \frac1n \sum_{j'} (C_{ij'} - C_{i'j'})
-    \leq \frac1n \sum_{j'} (C_{ij} - C_{i'j} - C_{ij'} + C_{i'j'})
-        \leq T,$$
+$$B_{ij} - B_{i'j} 
+= C_{ij} - C_{i'j} - \frac1n \sum_{j'} (C_{ij'} - C_{i'j'})
+= \frac1n \sum_{j'} (C_{ij} - C_{i'j} - C_{ij'} + C_{i'j'})
+\leq T,$$
 
 hence $S \leq \frac12 T$.
 
-For the lower bound $\frac14 T \leq S$, let any $\alpha \in \mathbb{R}^m, \beta \in \mathbb{R}^n$ and denote $\widetilde{C}_{ij} = C_{ij} + \alpha_i + \beta_j$. Then for any $i,j$, we have $C_{ij} - C_{i'j} - C_{ij'} + C_{i'j'}
+For the lower bound $\frac14 T \leq S$, let any $\alpha \in \mathbb{R}^m, \beta \in \mathbb{R}^n$ and denote $\widetilde{C}_{ij} = C_{ij} + \alpha_i + \beta_j$. Then for any $i,j,i',j'$, we have $C_{ij} - C_{i'j} - C_{ij'} + C_{i'j'}
 = \widetilde{C}_{ij} - \widetilde{C}_{i'j} - \widetilde{C}_{ij'} + \widetilde{C}_{i'j'}$. Hence
 
 $$T = \max_{iji'j'} \left\lvert \widetilde{C}_{ij} - \widetilde{C}_{i'j} - \widetilde{C}_{ij'} + \widetilde{C}_{i'j'} \right\rvert
